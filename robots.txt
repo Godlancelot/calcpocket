@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://godlancelot.github.io/calcpocket/sitemap.xml
