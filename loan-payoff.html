@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google-site-verification" content="5unMwfFfhpNmuynWJIul8D0esvsNcZUxgCc_HeOCJAs" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extra Loan Payment Calculator — everydaytally.org</title>
+  <meta name="description" content="See how much interest and how many months you save by adding an extra monthly payment to your mortgage or loan." />
+  <link rel="canonical" href="https://everydaytally.org/loan-payoff.html" />
+  <meta property="og:title" content="Extra Loan Payment Calculator — everydaytally.org" />
+  <meta property="og:description" content="See how much interest and how many months you save by adding an extra monthly payment to your mortgage or loan." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://everydaytally.org/loan-payoff.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Extra Loan Payment Calculator",
+    "url": "https://everydaytally.org/loan-payoff.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "See how much interest and how many months you save by adding an extra monthly payment to your mortgage or loan.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550865208441576"
+     crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f6f4ef; --surface: #ffffff; --surface-soft: #faf9f6;
+      --ink: #1c1917; --ink-muted: #57534e; --ink-faint: #78716c;
+      --border: #dfdad0; --border-strong: #c8c1b4;
+      --accent: #1b4332; --accent-mid: #2d6a4f; --accent-soft: #edf3ef;
+      --warm: #b45309; --warm-soft: #fcf4ea; --danger: #9f1239;
+      --radius: 6px;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    .masthead { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .masthead-inner { max-width: 1080px; margin: 0 auto; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-name { font-family: var(--serif); font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-name span { color: var(--accent); }
+    .brand-note { font-size: 0.82rem; color: var(--ink-faint); }
+    select.currency-select { font-family: var(--sans); font-size: 0.85rem; font-weight: 500; color: var(--ink); background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 6px 10px; cursor: pointer; }
+    .nav-bar { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: 1080px; margin: 0 auto; padding: 0 20px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-link { text-decoration: none; border-bottom: 2px solid transparent; padding: 12px 13px; margin-bottom: -1px; font-size: 0.88rem; font-weight: 500; color: var(--ink-muted); white-space: nowrap; }
+    .nav-link:hover { color: var(--ink); }
+    .nav-link.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+    .container { max-width: 900px; margin: 0 auto; padding: 28px 20px 48px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 28px; }
+    @media (max-width: 560px) { .panel { padding: 20px 18px; } .brand-note { display: none; } }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .panel-title { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; margin: 0; line-height: 1.25; }
+    .panel-sub { font-size: 0.92rem; color: var(--ink-muted); margin: 4px 0 0; }
+    .copy-btn { font-family: var(--sans); font-size: 0.8rem; font-weight: 500; color: var(--ink-muted); background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 6px 12px; cursor: pointer; }
+    .copy-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 6px; }
+    input[type="number"] { width: 100%; font-family: var(--mono); font-size: 1rem; color: var(--ink); background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 9px 12px; font-variant-numeric: tabular-nums; }
+    input[type="number"]:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--surface); }
+    .results-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 22px 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface-soft); }
+    @media (max-width: 560px) { .results-strip { grid-template-columns: 1fr; } .result-cell + .result-cell { border-left: none !important; border-top: 1px solid var(--border); } }
+    .result-cell { padding: 15px 16px; }
+    .result-cell + .result-cell { border-left: 1px solid var(--border); }
+    .result-cell.highlight { background: var(--accent-soft); }
+    .result-cell.warm { background: var(--warm-soft); }
+    .result-label { font-size: 0.76rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); }
+    .result-val { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-top: 4px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .result-cell.highlight .result-val { color: var(--accent); }
+    .result-cell.warm .result-val { color: var(--warm); }
+    .formula-note { margin-top: 16px; padding: 12px 14px; background: var(--surface-soft); border-left: 3px solid var(--border-strong); font-size: 0.84rem; color: var(--ink-muted); }
+    .formula-note code { font-family: var(--mono); font-size: 0.8rem; color: var(--ink); }
+    .notes-section { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); }
+    .notes-section h2 { font-family: var(--serif); font-size: 1.25rem; margin: 0 0 12px; }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item summary { font-weight: 600; font-size: 0.92rem; cursor: pointer; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::before { content: "+ "; font-family: var(--mono); color: var(--accent); font-weight: 700; }
+    .faq-item[open] summary::before { content: "− "; }
+    .faq-item p { margin: 8px 0 0; font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6; }
+    .footer { border-top: 1px solid var(--border); background: var(--surface); margin-top: 32px; }
+    .footer-inner { max-width: 1080px; margin: 0 auto; padding: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; color: var(--ink-faint); }
+    .footer-inner a { color: var(--ink-muted); text-decoration: none; }
+    .footer-inner a:hover { text-decoration: underline; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: var(--ink); color: #fff; font-size: 0.82rem; padding: 10px 15px; border-radius: var(--radius); opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity 0.18s, transform 0.18s; z-index: 60; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-name">everyday<span>tally</span>.</span>
+        <span class="brand-note">Simple tools for everyday numbers</span>
+      </a>
+      <select id="currencySelect" class="currency-select" aria-label="Currency">
+        <option value="$">USD ($)</option>
+        <option value="RM ">MYR (RM)</option>
+        <option value="€">EUR (€)</option>
+        <option value="£">GBP (£)</option>
+        <option value="S$">SGD (S$)</option>
+      </select>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Calculators">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-link">Home &amp; Core Tools</a>
+      <a href="savings-goal.html" class="nav-link">Savings Goal</a>
+      <a href="freelance-rate.html" class="nav-link">Freelance Rate</a>
+      <a href="roi-calculator.html" class="nav-link">ROI Calculator</a>
+      <a href="loan-payoff.html" class="nav-link active">Extra Loan Payment</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h1 class="panel-title">Extra Loan Payment Calculator</h1>
+          <p class="panel-sub">Find out how many years and how much interest a small extra monthly payment cuts off your loan.</p>
+        </div>
+        <button type="button" id="copyBtn" class="copy-btn">Copy summary</button>
+      </div>
+      
+      <div class="grid-2">
+        <div class="field"><label for="lpBalance">Remaining loan balance</label><input id="lpBalance" type="number" min="0" step="1000" value="300000" /></div>
+        <div class="field"><label for="lpRate">Annual interest rate (%)</label><input id="lpRate" type="number" min="0" max="40" step="0.05" value="4.5" /></div>
+        <div class="field"><label for="lpYears">Remaining term (years)</label><input id="lpYears" type="number" min="1" max="50" step="1" value="25" /></div>
+        <div class="field"><label for="lpExtra">Extra monthly payment</label><input id="lpExtra" type="number" min="0" step="50" value="250" /></div>
+      </div>
+      <div class="results-strip">
+        <div class="result-cell highlight"><div class="result-label">Interest Saved</div><div id="lpSaved" class="result-val">$0</div></div>
+        <div class="result-cell"><div class="result-label">Time Shaved Off</div><div id="lpTime" class="result-val">0 yrs</div></div>
+        <div class="result-cell warm"><div class="result-label">New Payoff Time</div><div id="lpNew" class="result-val">0 yrs</div></div>
+      </div>
+      <div class="formula-note" id="lpBaseNote">Base monthly payment: $0</div>
+    
+      <section class="notes-section" aria-label="Frequently asked questions">
+        <h2>How it works &amp; common questions</h2>
+        
+      <details class="faq-item" open><summary>Why do extra payments save so much interest?</summary><p>Every extra dollar paid directly toward principal immediately stops generating future compounding interest for the rest of the loan term.</p></details>
+      <details class="faq-item"><summary>Check for early-settlement penalties first</summary><p>Some fixed-rate mortgages charge lock-in period fees if you prepay above an annual threshold (often 10%–20% per year). Always confirm with your lender that extra payments go straight to principal.</p></details>
+    
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>© <span id="yearNow"></span> everydaytally.org</div>
+      <div><a href="index.html">All calculators</a></div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+  <script>
+    let cur = '$';
+    function fmt(num, dec = 0) {
+      if (!Number.isFinite(num)) num = 0;
+      return (num < 0 ? '−' : '') + cur + Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard')).catch(() => fallbackCopy(text));
+      } else fallbackCopy(text);
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('Copied to clipboard'); } catch (e) { showToast('Select text manually'); }
+      document.body.removeChild(ta);
+    }
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+    document.getElementById('currencySelect').addEventListener('change', (e) => { cur = e.target.value; calc(); });
+    
+    function sim(bal, r, pmt) {
+      let m = 0, interest = 0;
+      while (bal > 0.01 && m < 1200) {
+        const i = bal * r;
+        const pay = Math.min(bal + i, pmt);
+        if (pay <= i && r > 0) return { months: 1200, interest: Infinity };
+        interest += i;
+        bal = bal + i - pay;
+        m++;
+      }
+      return { months: m, interest };
+    }
+    function fmtDur(m) {
+      const y = Math.floor(m / 12), rem = m % 12;
+      if (y === 0) return rem + ' mo';
+      if (rem === 0) return y + ' yrs';
+      return y + 'y ' + rem + 'm';
+    }
+    function calc() {
+      const P = Math.max(0, parseFloat(document.getElementById('lpBalance').value) || 0);
+      const rate = Math.max(0, parseFloat(document.getElementById('lpRate').value) || 0);
+      const years = Math.max(1, Math.min(50, parseFloat(document.getElementById('lpYears').value) || 1));
+      const extra = Math.max(0, parseFloat(document.getElementById('lpExtra').value) || 0);
+      const n = Math.round(years * 12);
+      const r = rate / 100 / 12;
+      const basePmt = r === 0 ? (n > 0 ? P / n : 0) : P * ((r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1));
+      const base = sim(P, r, basePmt);
+      const faster = sim(P, r, basePmt + extra);
+      const savedInt = Math.max(0, base.interest - faster.interest);
+      const savedMos = Math.max(0, base.months - faster.months);
+      document.getElementById('lpSaved').textContent = fmt(savedInt, 0);
+      document.getElementById('lpTime').textContent = fmtDur(savedMos);
+      document.getElementById('lpNew').textContent = fmtDur(faster.months);
+      document.getElementById('lpBaseNote').textContent = `Base monthly payment: ${fmt(basePmt, 2)} · With extra: ${fmt(basePmt + extra, 2)}/month.`;
+    }
+    ['lpBalance','lpRate','lpYears','lpExtra'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+    document.getElementById('copyBtn').addEventListener('click', () => copyText(`Loan Payoff: Save ${document.getElementById('lpSaved').textContent} in interest and ${document.getElementById('lpTime').textContent} off your loan.`));
+    
+    calc();
+  </script>
+</body>
+</html>
