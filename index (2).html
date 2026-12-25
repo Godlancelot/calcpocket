@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>calcpocket — Practical Money & Everyday Calculators</title>
+  <meta name="description" content="Fast, no-clutter calculators for compound interest, home loans, discounts, percentages, and website ad revenue. Runs locally in your browser." />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #faf9f6;
+      --ink: #1c1917;
+      --ink-muted: #57534e;
+      --ink-faint: #78716c;
+      --border: #dfdad0;
+      --border-strong: #c8c1b4;
+      --accent: #1b4332;
+      --accent-mid: #2d6a4f;
+      --accent-soft: #edf3ef;
+      --warm: #b45309;
+      --warm-soft: #fcf4ea;
+      --danger: #9f1239;
+      --radius: 6px;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header / Masthead */
+    .masthead {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .masthead-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand-name span { color: var(--accent); }
+    .brand-note {
+      font-size: 0.82rem;
+      color: var(--ink-faint);
+    }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    select.currency-select {
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    select.currency-select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* Underline Tabs */
+    .nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 12px 14px;
+      margin-bottom: -1px;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn[aria-selected="true"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    /* Cards & Typography */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+    }
+    @media (max-width: 560px) {
+      .panel { padding: 20px 18px; }
+      .brand-note { display: none; }
+    }
+    .panel.hidden { display: none; }
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-title {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .panel-sub {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 4px 0 0;
+    }
+    .copy-btn {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    /* Form Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 600px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .label-row label { margin: 0; }
+    .label-val {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    input[type="number"] {
+      width: 100%;
+      font-family: var(--mono);
+      font-size: 1rem;
+      color: var(--ink);
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 9px 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="number"]:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      background: var(--surface);
+    }
+    input[type="range"] {
+      width: 100%;
+      margin-top: 6px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .preset-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 0.78rem;
+    }
+    .preset-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--ink-faint);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+    }
+    .preset-btn:hover { color: var(--accent); }
+
+    /* Ledger Readouts */
+    .results-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 22px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface-soft);
+    }
+    @media (max-width: 560px) {
+      .results-strip { grid-template-columns: 1fr; }
+      .result-cell + .result-cell { border-left: none !important; border-top: 1px solid var(--border); }
+    }
+    .result-cell {
+      padding: 15px 16px;
+    }
+    .result-cell + .result-cell {
+      border-left: 1px solid var(--border);
+    }
+    .result-cell.highlight { background: var(--accent-soft); }
+    .result-cell.warm { background: var(--warm-soft); }
+    .result-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+    .result-val {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .result-cell.highlight .result-val { color: var(--accent); }
+    .result-cell.warm .result-val { color: var(--warm); }
+
+    .chart-box {
+      position: relative;
+      height: 280px;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    /* Percentage sub-boxes */
+    .sub-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: var(--surface-soft);
+    }
+    .sub-box h3 {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      margin: 0 0 12px;
+    }
+    .inline-result {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .mono-big {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .text-pos { color: var(--accent); }
+    .text-neg { color: var(--danger); }
+
+    /* Formula note & FAQ article */
+    .formula-note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border-left: 3px solid var(--border-strong);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+    .formula-note code {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+
+    .notes-section {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .notes-section h2 {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      margin: 0 0 12px;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item summary {
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      color: var(--ink);
+      list-style: none;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::before {
+      content: "+ ";
+      font-family: var(--mono);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .faq-item[open] summary::before { content: "− "; }
+    .faq-item p {
+      margin: 8px 0 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* Sidebar */
+    .side-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .side-card h3 {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      margin: 0 0 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .example-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .example-list li {
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.85rem;
+    }
+    .example-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .example-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .example-btn:hover { color: var(--ink); }
+    .example-desc {
+      display: block;
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+    .side-note {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Quiet AdSense containers (hidden until user enables Preview OR pastes real AdSense tags) */
+    .ad-unit {
+      display: none;
+      text-align: center;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: #efece4;
+      color: var(--ink-faint);
+      padding: 12px;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 3px;
+    }
+    body.show-ad-guides .ad-unit {
+      display: flex;
+    }
+    .ad-top { min-height: 90px; margin-bottom: 22px; }
+    .ad-mid { min-height: 96px; margin-top: 22px; }
+    .ad-side { min-height: 250px; margin-bottom: 20px; }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: 32px;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: var(--ink-faint);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .footer-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .footer-links button:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .footer-links button.subtle-toggle {
+      color: var(--ink-faint);
+      font-size: 0.76rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.hidden { display: none; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      max-width: 520px;
+      width: 100%;
+      padding: 24px 26px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h3 {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      margin: 0;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+      line-height: 1;
+    }
+    .modal-body {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+    .modal-body p { margin: 0 0 10px; }
+    .modal-body p:last-child { margin-bottom: 0; }
+    .modal-foot {
+      margin-top: 18px;
+      text-align: right;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 8px 16px;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--accent-mid); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.82rem;
+      padding: 10px 15px;
+      border-radius: var(--radius);
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+      z-index: 60;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="#top" id="homeLink" class="brand">
+        <span class="brand-name">calc<span>pocket</span>.</span>
+        <span class="brand-note">Simple tools for everyday numbers</span>
+      </a>
+      <div class="header-controls">
+        <label for="currencySelect" class="sr-only" style="position:absolute;left:-9999px;">Currency</label>
+        <select id="currencySelect" class="currency-select" aria-label="Currency">
+          <option value="$">USD ($)</option>
+          <option value="RM ">MYR (RM)</option>
+          <option value="€">EUR (€)</option>
+          <option value="£">GBP (£)</option>
+          <option value="S$">SGD (S$)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Calculator tools">
+    <div class="nav-inner">
+      <button type="button" role="tab" aria-selected="true" data-tab="compound" class="tab-btn">Compound Interest</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="loan" class="tab-btn">Loan &amp; Mortgage</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="percent" class="tab-btn">Discount &amp; %</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="adsense" class="tab-btn">Ad Revenue</button>
+    </div>
+  </nav>
+
+  <main id="top" class="container">
+
+    <!-- Optional Ad Slot: Top Leaderboard (paste AdSense <ins> tag here) -->
+    <div class="ad-unit ad-top" aria-label="Advertisement slot top">
+      <span>Advertisement · Top Responsive (728 × 90)</span>
+    </div>
+
+    <div class="layout">
+      <!-- Primary Column -->
+      <div>
+
+        <!-- Compound Interest -->
+        <section id="panel-compound" class="panel">
+          <div class="panel-head">
+            <div>
+              <h1 class="panel-title">Compound Interest Calculator</h1>
+              <p class="panel-sub">See how regular monthly savings grow when interest compounds over time.</p>
+            </div>
+            <button type="button" id="copyCompoundBtn" class="copy-btn">Copy summary</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="ciPrincipal">Starting amount</label>
+              <input id="ciPrincipal" type="number" min="0" step="100" value="10000" />
+            </div>
+            <div class="field">
+              <label for="ciMonthly">Added every month</label>
+              <input id="ciMonthly" type="number" min="0" step="50" value="500" />
+            </div>
+            <div class="field">
+              <div class="label-row">
+                <label for="ciRate">Annual return (%)</label>
+                <span id="ciRateVal" class="label-val">7.0%</span>
+              </div>
+              <input id="ciRate" type="range" min="0" max="20" step="0.1" value="7" />
+            </div>
+            <div class="field">
+              <div class="label-row">
+                <label for="ciYears">Time period</label>
+                <span id="ciYearsVal" class="label-val">15 yrs</span>
+              </div>
+              <input id="ciYears" type="range" min="1" max="50" step="1" value="15" />
+            </div>
+          </div>
+
+          <div class="results-strip">
+            <div class="result-cell highlight">
+              <div class="result-label">Final Balance</div>
+              <div id="ciTotalOut" class="result-val">$0</div>
+            </div>
+            <div class="result-cell">
+              <div class="result-label">Put In</div>
+              <div id="ciContribOut" class="result-val">$0</div>
+            </div>
+            <div class="result-cell warm">
+              <div class="result-label">Interest Earned</div>
+              <div id="ciInterestOut" class="result-val">$0</div>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <canvas id="compoundChart"></canvas>
+          </div>
+
+          <div class="formula-note">
+            Calculated using monthly compounding: each month adds interest on the running balance, then adds your monthly contribution. Taxes and fund fees aren't deducted.
+          </div>
+        </section>
+
+        <!-- Loan & Mortgage -->
+        <section id="panel-loan" class="panel hidden">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Loan &amp; Mortgage Calculator</h2>
+              <p class="panel-sub">Work out fixed monthly repayments and how much goes to interest over the full term.</p>
+            </div>
+            <button type="button" id="copyLoanBtn" class="copy-btn">Copy summary</button>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="lnAmount">Loan amount</label>
+              <input id="lnAmount" type="number" min="0" step="1000" value="350000" />
+            </div>
+            <div class="field">
+              <label for="lnRate">Interest rate (% / yr)</label>
+              <input id="lnRate" type="number" min="0" max="40" step="0.05" value="4.5" />
+            </div>
+            <div class="field">
+              <label for="lnYears">Term (years)</label>
+              <input id="lnYears" type="number" min="1" max="50" step="1" value="30" />
+            </div>
+          </div>
+
+          <div class="results-strip">
+            <div class="result-cell highlight">
+              <div class="result-label">Monthly Payment</div>
+              <div id="lnMonthlyOut" class="result-val">$0</div>
+            </div>
+            <div class="result-cell">
+              <div class="result-label">Total Repaid</div>
+              <div id="lnTotalOut" class="result-val">$0</div>
+            </div>
+            <div class="result-cell warm">
+              <div class="result-label">Total Interest</div>
+              <div id="lnInterestOut" class="result-val">$0</div>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <canvas id="loanChart"></canvas>
+          </div>
+
+          <div class="formula-note">
+            Standard fixed-rate amortizing payment: <code>M = P · [r(1+r)ⁿ] / [(1+r)ⁿ − 1]</code>. Excludes property tax, insurance, or early-repayment fees.
+          </div>
+        </section>
+
+        <!-- Discount & Percentage -->
+        <section id="panel-percent" class="panel hidden">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Discount &amp; Percentage Calculator</h2>
+              <p class="panel-sub">Quick checks for sale prices, tax, percentage jumps, and everyday ratios.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="sub-box">
+              <h3>Price after discount &amp; tax</h3>
+              <div class="field" style="margin-bottom:12px;">
+                <label for="pcPrice">Original price</label>
+                <input id="pcPrice" type="number" min="0" step="1" value="120" />
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="field">
+                  <label for="pcDiscount">Discount (%)</label>
+                  <input id="pcDiscount" type="number" min="0" max="100" step="1" value="25" />
+                </div>
+                <div class="field">
+                  <label for="pcTax">Tax (%)</label>
+                  <input id="pcTax" type="number" min="0" max="50" step="0.5" value="6" />
+                </div>
+              </div>
+              <div class="inline-result">
+                <div>
+                  <div class="result-label">You pay</div>
+                  <div id="pcFinalOut" class="mono-big">$0.00</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="result-label">Saved</div>
+                  <div id="pcSaveOut" class="mono-big text-pos" style="font-size:1.05rem;">$0.00</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-box">
+              <h3>Percentage change</h3>
+              <div class="grid-2" style="gap:10px;">
+                <div class="field">
+                  <label for="pcFrom">From</label>
+                  <input id="pcFrom" type="number" step="1" value="80" />
+                </div>
+                <div class="field">
+                  <label for="pcTo">To</label>
+                  <input id="pcTo" type="number" step="1" value="100" />
+                </div>
+              </div>
+              <div class="inline-result" style="margin-bottom:18px;">
+                <span class="result-label">Change</span>
+                <span id="pcChangeOut" class="mono-big text-pos">+25.00%</span>
+              </div>
+
+              <h3>What is X% of Y?</h3>
+              <div class="grid-2" style="gap:10px;">
+                <div class="field">
+                  <label for="pcX">Percent (%)</label>
+                  <input id="pcX" type="number" step="1" value="15" />
+                </div>
+                <div class="field">
+                  <label for="pcY">Of</label>
+                  <input id="pcY" type="number" step="1" value="240" />
+                </div>
+              </div>
+              <div class="inline-result">
+                <span class="result-label">Answer</span>
+                <span id="pcXYOut" class="mono-big">36.00</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ad Revenue -->
+        <section id="panel-adsense" class="panel hidden">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Website Ad Revenue Estimator</h2>
+              <p class="panel-sub">Rough ballparks for display ad earnings based on monthly pageviews and RPM.</p>
+            </div>
+            <button type="button" id="copyAdBtn" class="copy-btn">Copy summary</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="adViews">Monthly pageviews</label>
+              <input id="adViews" type="number" min="0" step="1000" value="50000" />
+            </div>
+            <div class="field">
+              <div class="label-row">
+                <label for="adRpm">Page RPM (per 1,000 views)</label>
+                <span id="adRpmVal" class="label-val">$10.00</span>
+              </div>
+              <input id="adRpm" type="range" min="0.5" max="45" step="0.5" value="10" />
+              <div class="preset-links">
+                <button type="button" data-rpm="2.5" class="preset-btn">SEA / general (~2.5)</button>
+                <button type="button" data-rpm="10" class="preset-btn">Global avg (~10)</button>
+                <button type="button" data-rpm="22" class="preset-btn">Finance / B2B (~22)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-strip">
+            <div class="result-cell">
+              <div class="result-label">Per Day</div>
+              <div id="adDailyOut" class="result-val">$0</div>
+            </div>
+            <div class="result-cell highlight">
+              <div class="result-label">Per Month</div>
+              <div id="adMonthlyOut" class="result-val">$0</div>
+            </div>
+            <div class="result-cell warm">
+              <div class="result-label">Per Year</div>
+              <div id="adYearlyOut" class="result-val">$0</div>
+            </div>
+          </div>
+
+          <div class="formula-note">
+            Formula: <code>(Monthly Pageviews ÷ 1,000) × RPM</code>. Real payouts move with visitor country, device mix, ad blocker rates, and Q4 advertiser demand.
+          </div>
+        </section>
+
+        <!-- Optional Ad Slot: Below Calculator (paste AdSense <ins> tag here) -->
+        <div class="ad-unit ad-mid" aria-label="Advertisement slot in-content">
+          <span>Advertisement · In-Content Responsive</span>
+        </div>
+
+        <!-- Helpful Notes / FAQ -->
+        <section class="notes-section" aria-label="Frequently asked questions">
+          <h2>Notes &amp; common questions</h2>
+          <details class="faq-item" open>
+            <summary>Why is my real savings or loan number slightly different from a bank quote?</summary>
+            <p>Banks sometimes compound interest daily or annually rather than monthly, and mortgages frequently bundle stamp duty, fire insurance, or legal fees into the upfront cost. Treat these figures as a clean baseline before comparing specific offers.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Are the numbers I type stored anywhere?</summary>
+            <p>No. Every calculation runs directly inside your browser using plain JavaScript. Nothing you type leaves your device.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does switching the currency convert exchange rates?</summary>
+            <p>Switching between USD, MYR, EUR, GBP, and SGD only changes the displayed symbol so you can work directly in your local numbers without stale FX rates getting in the way.</p>
+          </details>
+        </section>
+      </div>
+
+      <!-- Sidebar -->
+      <aside>
+        <!-- Optional Ad Slot: Sidebar 300x250 -->
+        <div class="ad-unit ad-side" aria-label="Advertisement slot sidebar">
+          <span>Advertisement · 300 × 250</span>
+        </div>
+
+        <div class="side-card">
+          <h3>Quick examples</h3>
+          <ul class="example-list">
+            <li>
+              <button type="button" class="example-btn" data-preset="retire">Steady 20-year savings</button>
+              <span class="example-desc">5,000 start · 400/mo · 6.5% return</span>
+            </li>
+            <li>
+              <button type="button" class="example-btn" data-preset="home">First home loan (30 yrs)</button>
+              <span class="example-desc">450,000 loan · 4.2% fixed rate</span>
+            </li>
+            <li>
+              <button type="button" class="example-btn" data-preset="car">5-year car loan</button>
+              <span class="example-desc">65,000 loan · 3.5% rate</span>
+            </li>
+            <li>
+              <button type="button" class="example-btn" data-preset="blog">Growing niche site</button>
+              <span class="example-desc">100,000 views/mo at 12 RPM</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="side-card">
+          <h3>About this site</h3>
+          <p class="side-note">
+            Built to be quick on mobile and free of pop-ups or sign-up walls. Bookmark whichever tab you use most—everything updates live as you type.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>© <span id="yearNow"></span> calcpocket</div>
+      <div class="footer-links">
+        <button type="button" data-modal="about">About</button>
+        <button type="button" data-modal="privacy">Privacy</button>
+        <button type="button" data-modal="contact">Contact</button>
+        <button type="button" id="toggleAdGuidesBtn" class="subtle-toggle">Show ad slots</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="infoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">About</h3>
+        <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-foot">
+        <button type="button" id="okModalBtn" class="btn-primary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+  <script>
+    const state = {
+      currency: '$',
+      showAdGuides: false,
+      activeTab: 'compound'
+    };
+
+    let compoundChart = null;
+    let loanChart = null;
+
+    function fmt(num, decimals = 0) {
+      if (!Number.isFinite(num)) num = 0;
+      const formatted = Math.abs(num).toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+      return (num < 0 ? '−' : '') + state.currency + formatted;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied to clipboard');
+      } catch (e) {
+        showToast('Could not copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function setTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false');
+      });
+      document.querySelectorAll('.panel').forEach(p => {
+        p.classList.toggle('hidden', p.id !== 'panel-' + tab);
+      });
+      if (tab === 'compound') updateCompound();
+      if (tab === 'loan') updateLoan();
+      if (tab === 'percent') updatePercent();
+      if (tab === 'adsense') updateAdSense();
+    }
+
+    function updateCompound() {
+      const P = Math.max(0, parseFloat(document.getElementById('ciPrincipal').value) || 0);
+      const PMT = Math.max(0, parseFloat(document.getElementById('ciMonthly').value) || 0);
+      const rate = Math.max(0, parseFloat(document.getElementById('ciRate').value) || 0);
+      const years = Math.max(1, Math.min(50, parseInt(document.getElementById('ciYears').value, 10) || 1));
+
+      document.getElementById('ciRateVal').textContent = rate.toFixed(1) + '%';
+      document.getElementById('ciYearsVal').textContent = years + (years === 1 ? ' yr' : ' yrs');
+
+      const r = rate / 100 / 12;
+      const labels = [];
+      const contrib = [];
+      const interest = [];
+
+      let bal = P;
+      let paid = P;
+      for (let y = 0; y <= years; y++) {
+        labels.push('Yr ' + y);
+        contrib.push(Math.round(paid));
+        interest.push(Math.round(Math.max(0, bal - paid)));
+        for (let m = 0; m < 12; m++) {
+          bal = bal * (1 + r) + PMT;
+          paid += PMT;
+        }
+      }
+
+      const finalContrib = contrib[contrib.length - 1];
+      const finalInterest = interest[interest.length - 1];
+      document.getElementById('ciTotalOut').textContent = fmt(finalContrib + finalInterest, 0);
+      document.getElementById('ciContribOut').textContent = fmt(finalContrib, 0);
+      document.getElementById('ciInterestOut').textContent = fmt(finalInterest, 0);
+
+      const ctx = document.getElementById('compoundChart').getContext('2d');
+      if (compoundChart) compoundChart.destroy();
+      compoundChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Contributions', data: contrib, backgroundColor: '#9ca3af', borderRadius: 2 },
+            { label: 'Interest', data: interest, backgroundColor: '#1b4332', borderRadius: 2 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, color: '#57534e' } },
+            tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmt(c.parsed.y, 0)}` } }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { color: '#78716c', maxTicksLimit: 10 } },
+            y: {
+              stacked: true,
+              grid: { color: '#ece8df' },
+              ticks: { color: '#78716c', callback: v => state.currency + (v >= 1000 ? (v / 1000).toFixed(0) + 'k' : v) }
+            }
+          }
+        }
+      });
+    }
+
+    function updateLoan() {
+      const P = Math.max(0, parseFloat(document.getElementById('lnAmount').value) || 0);
+      const rate = Math.max(0, parseFloat(document.getElementById('lnRate').value) || 0);
+      const years = Math.max(1, Math.min(50, parseInt(document.getElementById('lnYears').value, 10) || 1));
+
+      const n = years * 12;
+      const r = rate / 100 / 12;
+      const monthly = r === 0 ? (n > 0 ? P / n : 0) : P * ((r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1));
+      const totalPaid = monthly * n;
+      const totalInterest = Math.max(0, totalPaid - P);
+
+      document.getElementById('lnMonthlyOut').textContent = fmt(monthly, 2);
+      document.getElementById('lnTotalOut').textContent = fmt(totalPaid, 0);
+      document.getElementById('lnInterestOut').textContent = fmt(totalInterest, 0);
+
+      const ctx = document.getElementById('loanChart').getContext('2d');
+      if (loanChart) loanChart.destroy();
+      loanChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Principal', 'Total Interest'],
+          datasets: [{
+            data: [Math.round(P), Math.round(totalInterest)],
+            backgroundColor: ['#1b4332', '#b45309'],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, color: '#57534e' } },
+            tooltip: { callbacks: { label: c => `${c.label}: ${fmt(c.parsed, 0)}` } }
+          }
+        }
+      });
+    }
+
+    function updatePercent() {
+      const price = Math.max(0, parseFloat(document.getElementById('pcPrice').value) || 0);
+      const disc = Math.max(0, Math.min(100, parseFloat(document.getElementById('pcDiscount').value) || 0));
+      const tax = Math.max(0, parseFloat(document.getElementById('pcTax').value) || 0);
+
+      const saved = price * (disc / 100);
+      const finalPrice = (price - saved) * (1 + tax / 100);
+      document.getElementById('pcFinalOut').textContent = fmt(finalPrice, 2);
+      document.getElementById('pcSaveOut').textContent = fmt(saved, 2);
+
+      const fromV = parseFloat(document.getElementById('pcFrom').value) || 0;
+      const toV = parseFloat(document.getElementById('pcTo').value) || 0;
+      const chEl = document.getElementById('pcChangeOut');
+      if (fromV === 0) {
+        chEl.textContent = 'N/A';
+        chEl.className = 'mono-big';
+      } else {
+        const pct = ((toV - fromV) / Math.abs(fromV)) * 100;
+        chEl.textContent = (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
+        chEl.className = 'mono-big ' + (pct >= 0 ? 'text-pos' : 'text-neg');
+      }
+
+      const x = parseFloat(document.getElementById('pcX').value) || 0;
+      const y = parseFloat(document.getElementById('pcY').value) || 0;
+      document.getElementById('pcXYOut').textContent = ((x / 100) * y).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function updateAdSense() {
+      const views = Math.max(0, parseFloat(document.getElementById('adViews').value) || 0);
+      const rpm = Math.max(0, parseFloat(document.getElementById('adRpm').value) || 0);
+      document.getElementById('adRpmVal').textContent = fmt(rpm, 2);
+
+      const monthly = (views / 1000) * rpm;
+      document.getElementById('adDailyOut').textContent = fmt(monthly / 30, 2);
+      document.getElementById('adMonthlyOut').textContent = fmt(monthly, 0);
+      document.getElementById('adYearlyOut').textContent = fmt(monthly * 12, 0);
+    }
+
+    function applyPreset(name) {
+      if (name === 'retire') {
+        document.getElementById('ciPrincipal').value = 5000;
+        document.getElementById('ciMonthly').value = 400;
+        document.getElementById('ciRate').value = 6.5;
+        document.getElementById('ciYears').value = 20;
+        setTab('compound');
+      } else if (name === 'home') {
+        document.getElementById('lnAmount').value = 450000;
+        document.getElementById('lnRate').value = 4.2;
+        document.getElementById('lnYears').value = 30;
+        setTab('loan');
+      } else if (name === 'car') {
+        document.getElementById('lnAmount').value = 65000;
+        document.getElementById('lnRate').value = 3.5;
+        document.getElementById('lnYears').value = 5;
+        setTab('loan');
+      } else if (name === 'blog') {
+        document.getElementById('adViews').value = 100000;
+        document.getElementById('adRpm').value = 12;
+        setTab('adsense');
+      }
+      showToast('Example loaded');
+    }
+
+    const modalInfo = {
+      about: {
+        title: 'About calcpocket',
+        html: '<p>calcpocket is a small collection of fast, straightforward calculators for personal finance, shopping math, and estimating website ad revenue.</p><p>Everything runs locally in your browser without accounts, pop-ups, or tracking bloat.</p>'
+      },
+      privacy: {
+        title: 'Privacy Policy',
+        html: '<p><strong>Calculator inputs:</strong> All figures you enter are processed client-side in your browser and are never transmitted to any server.</p><p><strong>Cookies &amp; advertising:</strong> If third-party advertising (such as Google AdSense) is enabled on this site, ad vendors may use cookies to serve ads based on your prior visits to this and other websites. You can manage or opt out of personalized ads anytime in Google Ads Settings.</p>'
+      },
+      contact: {
+        title: 'Contact',
+        html: '<p>Spotted a bug or want another calculator added? Reach out via the repository issues page on GitHub at <strong>github.com/Godlancelot/calcpocket</strong>.</p>'
+      }
+    };
+
+    function openModal(key) {
+      const m = modalInfo[key];
+      if (!m) return;
+      document.getElementById('modalTitle').textContent = m.title;
+      document.getElementById('modalBody').innerHTML = m.html;
+      document.getElementById('infoModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('infoModal').classList.add('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+      document.getElementById('homeLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        setTab('compound');
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => setTab(btn.dataset.tab));
+      });
+
+      document.getElementById('currencySelect').addEventListener('change', (e) => {
+        state.currency = e.target.value;
+        updateCompound();
+        updateLoan();
+        updatePercent();
+        updateAdSense();
+      });
+
+      ['ciPrincipal', 'ciMonthly', 'ciRate', 'ciYears'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateCompound);
+      });
+      ['lnAmount', 'lnRate', 'lnYears'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateLoan);
+      });
+      ['pcPrice', 'pcDiscount', 'pcTax', 'pcFrom', 'pcTo', 'pcX', 'pcY'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updatePercent);
+      });
+      ['adViews', 'adRpm'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateAdSense);
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('adRpm').value = btn.dataset.rpm;
+          updateAdSense();
+        });
+      });
+
+      document.querySelectorAll('.example-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+      });
+
+      document.getElementById('copyCompoundBtn').addEventListener('click', () => {
+        copyText(`Compound Interest — Final balance: ${document.getElementById('ciTotalOut').textContent} (Put in: ${document.getElementById('ciContribOut').textContent}, Interest: ${document.getElementById('ciInterestOut').textContent})`);
+      });
+      document.getElementById('copyLoanBtn').addEventListener('click', () => {
+        copyText(`Loan Estimate — Monthly: ${document.getElementById('lnMonthlyOut').textContent} | Total repaid: ${document.getElementById('lnTotalOut').textContent} | Interest: ${document.getElementById('lnInterestOut').textContent}`);
+      });
+      document.getElementById('copyAdBtn').addEventListener('click', () => {
+        copyText(`Ad Revenue Estimate — ${document.getElementById('adMonthlyOut').textContent}/month (${document.getElementById('adYearlyOut').textContent}/year)`);
+      });
+
+      document.getElementById('toggleAdGuidesBtn').addEventListener('click', () => {
+        state.showAdGuides = !state.showAdGuides;
+        document.body.classList.toggle('show-ad-guides', state.showAdGuides);
+        document.getElementById('toggleAdGuidesBtn').textContent = state.showAdGuides ? 'Hide ad slots' : 'Show ad slots';
+      });
+
+      document.querySelectorAll('[data-modal]').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.dataset.modal));
+      });
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('okModalBtn').addEventListener('click', closeModal);
+      document.getElementById('infoModal').addEventListener('click', (e) => {
+        if (e.target.id === 'infoModal') closeModal();
+      });
+
+      updateCompound();
+      updateLoan();
+      updatePercent();
+      updateAdSense();
+    });
+  </script>
+</body>
+</html>
