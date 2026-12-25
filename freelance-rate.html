@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google-site-verification" content="5unMwfFfhpNmuynWJIul8D0esvsNcZUxgCc_HeOCJAs" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance Hourly & Day Rate Calculator — everydaytally.org</title>
+  <meta name="description" content="Work out the minimum hourly and day rate you should charge as a freelancer based on target income, expenses, tax, and weeks off." />
+  <link rel="canonical" href="https://everydaytally.org/freelance-rate.html" />
+  <meta property="og:title" content="Freelance Hourly & Day Rate Calculator — everydaytally.org" />
+  <meta property="og:description" content="Work out the minimum hourly and day rate you should charge as a freelancer based on target income, expenses, tax, and weeks off." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://everydaytally.org/freelance-rate.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Freelance Hourly & Day Rate Calculator",
+    "url": "https://everydaytally.org/freelance-rate.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Work out the minimum hourly and day rate you should charge as a freelancer based on target income, expenses, tax, and weeks off.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550865208441576"
+     crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f6f4ef; --surface: #ffffff; --surface-soft: #faf9f6;
+      --ink: #1c1917; --ink-muted: #57534e; --ink-faint: #78716c;
+      --border: #dfdad0; --border-strong: #c8c1b4;
+      --accent: #1b4332; --accent-mid: #2d6a4f; --accent-soft: #edf3ef;
+      --warm: #b45309; --warm-soft: #fcf4ea; --danger: #9f1239;
+      --radius: 6px;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    .masthead { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .masthead-inner { max-width: 1080px; margin: 0 auto; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-name { font-family: var(--serif); font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-name span { color: var(--accent); }
+    .brand-note { font-size: 0.82rem; color: var(--ink-faint); }
+    select.currency-select { font-family: var(--sans); font-size: 0.85rem; font-weight: 500; color: var(--ink); background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 6px 10px; cursor: pointer; }
+    .nav-bar { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: 1080px; margin: 0 auto; padding: 0 20px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-link { text-decoration: none; border-bottom: 2px solid transparent; padding: 12px 13px; margin-bottom: -1px; font-size: 0.88rem; font-weight: 500; color: var(--ink-muted); white-space: nowrap; }
+    .nav-link:hover { color: var(--ink); }
+    .nav-link.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+    .container { max-width: 900px; margin: 0 auto; padding: 28px 20px 48px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 28px; }
+    @media (max-width: 560px) { .panel { padding: 20px 18px; } .brand-note { display: none; } }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .panel-title { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; margin: 0; line-height: 1.25; }
+    .panel-sub { font-size: 0.92rem; color: var(--ink-muted); margin: 4px 0 0; }
+    .copy-btn { font-family: var(--sans); font-size: 0.8rem; font-weight: 500; color: var(--ink-muted); background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 6px 12px; cursor: pointer; }
+    .copy-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 6px; }
+    input[type="number"] { width: 100%; font-family: var(--mono); font-size: 1rem; color: var(--ink); background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 9px 12px; font-variant-numeric: tabular-nums; }
+    input[type="number"]:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--surface); }
+    .results-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 22px 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface-soft); }
+    @media (max-width: 560px) { .results-strip { grid-template-columns: 1fr; } .result-cell + .result-cell { border-left: none !important; border-top: 1px solid var(--border); } }
+    .result-cell { padding: 15px 16px; }
+    .result-cell + .result-cell { border-left: 1px solid var(--border); }
+    .result-cell.highlight { background: var(--accent-soft); }
+    .result-cell.warm { background: var(--warm-soft); }
+    .result-label { font-size: 0.76rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); }
+    .result-val { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-top: 4px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .result-cell.highlight .result-val { color: var(--accent); }
+    .result-cell.warm .result-val { color: var(--warm); }
+    .formula-note { margin-top: 16px; padding: 12px 14px; background: var(--surface-soft); border-left: 3px solid var(--border-strong); font-size: 0.84rem; color: var(--ink-muted); }
+    .formula-note code { font-family: var(--mono); font-size: 0.8rem; color: var(--ink); }
+    .notes-section { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); }
+    .notes-section h2 { font-family: var(--serif); font-size: 1.25rem; margin: 0 0 12px; }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item summary { font-weight: 600; font-size: 0.92rem; cursor: pointer; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::before { content: "+ "; font-family: var(--mono); color: var(--accent); font-weight: 700; }
+    .faq-item[open] summary::before { content: "− "; }
+    .faq-item p { margin: 8px 0 0; font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6; }
+    .footer { border-top: 1px solid var(--border); background: var(--surface); margin-top: 32px; }
+    .footer-inner { max-width: 1080px; margin: 0 auto; padding: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; color: var(--ink-faint); }
+    .footer-inner a { color: var(--ink-muted); text-decoration: none; }
+    .footer-inner a:hover { text-decoration: underline; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: var(--ink); color: #fff; font-size: 0.82rem; padding: 10px 15px; border-radius: var(--radius); opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity 0.18s, transform 0.18s; z-index: 60; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-name">everyday<span>tally</span>.</span>
+        <span class="brand-note">Simple tools for everyday numbers</span>
+      </a>
+      <select id="currencySelect" class="currency-select" aria-label="Currency">
+        <option value="$">USD ($)</option>
+        <option value="RM ">MYR (RM)</option>
+        <option value="€">EUR (€)</option>
+        <option value="£">GBP (£)</option>
+        <option value="S$">SGD (S$)</option>
+      </select>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Calculators">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-link">Home &amp; Core Tools</a>
+      <a href="savings-goal.html" class="nav-link">Savings Goal</a>
+      <a href="freelance-rate.html" class="nav-link active">Freelance Rate</a>
+      <a href="roi-calculator.html" class="nav-link">ROI Calculator</a>
+      <a href="loan-payoff.html" class="nav-link">Extra Loan Payment</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h1 class="panel-title">Freelance Hourly & Day Rate Calculator</h1>
+          <p class="panel-sub">Turn your desired take-home income into a realistic billable hourly and day rate.</p>
+        </div>
+        <button type="button" id="copyBtn" class="copy-btn">Copy summary</button>
+      </div>
+      
+      <div class="grid-3">
+        <div class="field"><label for="frIncome">Target annual take-home</label><input id="frIncome" type="number" min="0" step="1000" value="60000" /></div>
+        <div class="field"><label for="frExpenses">Annual business expenses</label><input id="frExpenses" type="number" min="0" step="500" value="6000" /></div>
+        <div class="field"><label for="frTax">Estimated tax rate (%)</label><input id="frTax" type="number" min="0" max="60" step="1" value="20" /></div>
+      </div>
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="field"><label for="frWeeksOff">Weeks off per year (holidays/sick)</label><input id="frWeeksOff" type="number" min="0" max="40" step="1" value="4" /></div>
+        <div class="field"><label for="frHours">Billable hours per week</label><input id="frHours" type="number" min="1" max="80" step="1" value="25" /></div>
+      </div>
+      <div class="results-strip">
+        <div class="result-cell highlight"><div class="result-label">Hourly Rate</div><div id="frHourly" class="result-val">$0</div></div>
+        <div class="result-cell"><div class="result-label">Day Rate (8 hrs)</div><div id="frDay" class="result-val">$0</div></div>
+        <div class="result-cell warm"><div class="result-label">Gross Annual Revenue</div><div id="frGross" class="result-val">$0</div></div>
+      </div>
+      <div class="formula-note">Formula: <code>Gross Needed = (Take-Home ÷ (1 − Tax Rate)) + Expenses</code>, divided by <code>(52 − Weeks Off) × Billable Hours/Week</code>.</div>
+    
+      <section class="notes-section" aria-label="Frequently asked questions">
+        <h2>How it works &amp; common questions</h2>
+        
+      <details class="faq-item" open><summary>Why use 25 billable hours instead of 40?</summary><p>Independent contractors spend roughly 25%–40% of their workweek on non-billable tasks like proposals, client calls, invoicing, and marketing. Basing your rate on 25 billable hours keeps you from undercharging.</p></details>
+      <details class="faq-item"><summary>What expenses should I include?</summary><p>Add software subscriptions, laptop depreciation, internet, accounting fees, co-working desks, and self-funded health insurance or retirement contributions.</p></details>
+      <details class="faq-item"><summary>Day rate vs. hourly rate—which is better?</summary><p>Many experienced freelancers prefer day rates or fixed project fees so they aren't penalized for finishing work faster as they gain skill.</p></details>
+    
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>© <span id="yearNow"></span> everydaytally.org</div>
+      <div><a href="index.html">All calculators</a></div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+  <script>
+    let cur = '$';
+    function fmt(num, dec = 0) {
+      if (!Number.isFinite(num)) num = 0;
+      return (num < 0 ? '−' : '') + cur + Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard')).catch(() => fallbackCopy(text));
+      } else fallbackCopy(text);
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('Copied to clipboard'); } catch (e) { showToast('Select text manually'); }
+      document.body.removeChild(ta);
+    }
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+    document.getElementById('currencySelect').addEventListener('change', (e) => { cur = e.target.value; calc(); });
+    
+    function calc() {
+      const income = Math.max(0, parseFloat(document.getElementById('frIncome').value) || 0);
+      const expenses = Math.max(0, parseFloat(document.getElementById('frExpenses').value) || 0);
+      const tax = Math.max(0, Math.min(80, parseFloat(document.getElementById('frTax').value) || 0)) / 100;
+      const weeksOff = Math.max(0, Math.min(51, parseFloat(document.getElementById('frWeeksOff').value) || 0));
+      const billableHrs = Math.max(1, parseFloat(document.getElementById('frHours').value) || 1);
+      const workWeeks = 52 - weeksOff;
+      const grossNeeded = (income / (1 - tax)) + expenses;
+      const totalHours = workWeeks * billableHrs;
+      const hourly = grossNeeded / totalHours;
+      document.getElementById('frHourly').textContent = fmt(hourly, 2);
+      document.getElementById('frDay').textContent = fmt(hourly * 8, 0);
+      document.getElementById('frGross').textContent = fmt(grossNeeded, 0);
+    }
+    ['frIncome','frExpenses','frTax','frWeeksOff','frHours'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+    document.getElementById('copyBtn').addEventListener('click', () => copyText(`Freelance Rate: ${document.getElementById('frHourly').textContent}/hr (${document.getElementById('frDay').textContent}/day) to hit ${document.getElementById('frGross').textContent} gross/yr`));
+    
+    calc();
+  </script>
+</body>
+</html>
