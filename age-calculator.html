@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Age Calculator: Exact Years, Months, Days &amp; Next Birthday — everydaytally.org</title>
+<meta name="description" content="Calculate your exact age in years, months, and days, plus total days lived, total weeks, total months, day of the week born, and days until your next birthday." />
+<meta name="google-site-verification" content="5unMwfFfhpNmuynWJIul8D0esvsNcZUxgCc_HeOCJAs" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550865208441576" crossorigin="anonymous"></script>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --panel: #fff;
+    --ink: #1f2421;
+    --muted: #5c6660;
+    --border: #dcd7cc;
+    --accent: #1b4332;
+    --accent-soft: #e9f0ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+  }
+  .brand {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.9rem;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  nav a:hover, nav a.active {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  main { padding: 32px 0 48px; }
+  h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+    margin-top: 0;
+  }
+  h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 10px; }
+  h2 { font-size: 1.4rem; margin-bottom: 12px; }
+  .subtitle { color: var(--muted); margin-top: 0; margin-bottom: 24px; }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  input[type="date"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: #fff;
+    color: var(--ink);
+  }
+  input[type="date"]:focus {
+    outline: 2px solid var(--accent);
+    border-color: var(--accent);
+  }
+  .hint { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+  .hero-result {
+    background: var(--accent-soft);
+    border: 1px solid #c7d8cf;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+    text-align: center;
+  }
+  .hero-label {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .hero-value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .stat-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    background: var(--bg);
+  }
+  .stat-label { font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+  .stat-value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .error-msg {
+    margin-top: 14px;
+    color: #9b2226;
+    font-size: 0.92rem;
+    font-weight: 600;
+    display: none;
+  }
+  .faq-item {
+    border-top: 1px solid var(--border);
+    padding: 14px 0;
+  }
+  .faq-item:first-of-type { border-top: none; padding-top: 0; }
+  .faq-item h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .faq-item p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 0 32px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+  footer a { color: var(--accent); text-decoration: none; margin: 0 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav-bar">
+    <a class="brand" href="index.html">everydaytally.org</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="calculator.html">Calculator</a>
+      <a href="age-calculator.html" class="active">Age</a>
+      <a href="savings-goal.html">Savings Goal</a>
+      <a href="freelance-rate.html">Freelance Rate</a>
+      <a href="roi-calculator.html">ROI</a>
+      <a href="loan-payoff.html">Loan Payoff</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Age Calculator</h1>
+  <p class="subtitle">Find your exact age in years, months, and days—plus total days lived, weeks, months, day of the week born, and countdown to your next birthday.</p>
+
+  <section class="panel" aria-label="Age calculator tool">
+    <div class="grid-2">
+      <div>
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" />
+      </div>
+      <div>
+        <label for="targetDate">Age at Date (optional)</label>
+        <input type="date" id="targetDate" />
+        <div class="hint">Defaults to today's date.</div>
+      </div>
+    </div>
+
+    <div id="error" class="error-msg" role="alert"></div>
+
+    <div class="hero-result" aria-live="polite">
+      <div class="hero-label">Exact Age</div>
+      <div class="hero-value" id="exactAge">—</div>
+    </div>
+
+    <div class="stats-grid" aria-live="polite">
+      <div class="stat-card">
+        <div class="stat-label">Total Days Lived</div>
+        <div class="stat-value" id="totalDays">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Weeks</div>
+        <div class="stat-value" id="totalWeeks">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Months</div>
+        <div class="stat-value" id="totalMonths">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Day of Week Born</div>
+        <div class="stat-value" id="birthWeekday">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Days Until Next Birthday</div>
+        <div class="stat-value" id="nextBirthday">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Frequently asked questions">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>How is exact age calculated across months of different lengths?</h3>
+      <p>Exact age counts full calendar years first, then full calendar months, and finally remaining days based on the actual number of days in the preceding month. Leap years (such as February 29) are handled accurately.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How does the calculator handle leap-day birthdays (February 29)?</h3>
+      <p>If a birthday falls on February 29, the next birthday countdown uses February 28 in non-leap years and February 29 in leap years.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I calculate my age on a past or future date?</h3>
+      <p>Yes. Enter any date in the optional "Age at Date" field to see how old you were on a past date or will be on a future date. Leaving it unchanged uses today's date.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <a href="index.html">Home</a>
+      <a href="calculator.html">Calculator</a>
+      <a href="savings-goal.html">Savings Goal</a>
+      <a href="freelance-rate.html">Freelance Rate</a>
+      <a href="roi-calculator.html">ROI Calculator</a>
+      <a href="loan-payoff.html">Loan Payoff</a>
+    </p>
+    <p>&copy; everydaytally.org</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    const dobInput = document.getElementById("dob");
+    const targetInput = document.getElementById("targetDate");
+    const errorEl = document.getElementById("error");
+    const exactAgeEl = document.getElementById("exactAge");
+    const totalDaysEl = document.getElementById("totalDays");
+    const totalWeeksEl = document.getElementById("totalWeeks");
+    const totalMonthsEl = document.getElementById("totalMonths");
+    const birthWeekdayEl = document.getElementById("birthWeekday");
+    const nextBirthdayEl = document.getElementById("nextBirthday");
+
+    const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const msPerDay = 86400000;
+
+    function toDateInputValue(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + day;
+    }
+
+    function parseUTC(str) {
+      if (!str) return null;
+      const parts = str.split("-").map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return null;
+      return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+    }
+
+    function isLeapYear(y) {
+      return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+    }
+
+    function nextBirthdayDate(birthUTC, refUTC) {
+      const bMonth = birthUTC.getUTCMonth();
+      const bDay = birthUTC.getUTCDate();
+      let y = refUTC.getUTCFullYear();
+      let day = (bMonth === 1 && bDay === 29 && !isLeapYear(y)) ? 28 : bDay;
+      let candidate = new Date(Date.UTC(y, bMonth, day));
+      if (candidate.getTime() < refUTC.getTime()) {
+        y += 1;
+        day = (bMonth === 1 && bDay === 29 && !isLeapYear(y)) ? 28 : bDay;
+        candidate = new Date(Date.UTC(y, bMonth, day));
+      }
+      return candidate;
+    }
+
+    function calculate() {
+      errorEl.style.display = "none";
+      const birth = parseUTC(dobInput.value);
+      const ref = parseUTC(targetInput.value) || parseUTC(toDateInputValue(new Date()));
+
+      if (!birth || !ref) {
+        exactAgeEl.textContent = "—";
+        totalDaysEl.textContent = "—";
+        totalWeeksEl.textContent = "—";
+        totalMonthsEl.textContent = "—";
+        birthWeekdayEl.textContent = "—";
+        nextBirthdayEl.textContent = "—";
+        return;
+      }
+
+      if (birth.getTime() > ref.getTime()) {
+        errorEl.textContent = "Date of Birth cannot be after the selected reference date.";
+        errorEl.style.display = "block";
+        exactAgeEl.textContent = "—";
+        totalDaysEl.textContent = "—";
+        totalWeeksEl.textContent = "—";
+        totalMonthsEl.textContent = "—";
+        birthWeekdayEl.textContent = weekdays[birth.getUTCDay()];
+        nextBirthdayEl.textContent = "—";
+        return;
+      }
+
+      let years = ref.getUTCFullYear() - birth.getUTCFullYear();
+      let months = ref.getUTCMonth() - birth.getUTCMonth();
+      let days = ref.getUTCDate() - birth.getUTCDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonthDays = new Date(Date.UTC(ref.getUTCFullYear(), ref.getUTCMonth(), 0)).getUTCDate();
+        days += prevMonthDays;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      const totalDays = Math.round((ref.getTime() - birth.getTime()) / msPerDay);
+      const totalWeeks = Math.floor(totalDays / 7);
+      const remDays = totalDays % 7;
+      const totalMonths = years * 12 + months;
+      const nextBday = nextBirthdayDate(birth, ref);
+      const daysUntilBday = Math.round((nextBday.getTime() - ref.getTime()) / msPerDay);
+
+      exactAgeEl.textContent = years + "y " + months + "m " + days + "d";
+      totalDaysEl.textContent = totalDays.toLocaleString();
+      totalWeeksEl.textContent = totalWeeks.toLocaleString() + "w " + remDays + "d";
+      totalMonthsEl.textContent = totalMonths.toLocaleString() + " mo";
+      birthWeekdayEl.textContent = weekdays[birth.getUTCDay()];
+      nextBirthdayEl.textContent = daysUntilBday === 0 ? "Today!" : daysUntilBday.toLocaleString() + " days";
+    }
+
+    const todayStr = toDateInputValue(new Date());
+    targetInput.value = todayStr;
+    dobInput.value = "1995-01-01";
+    dobInput.addEventListener("input", calculate);
+    targetInput.addEventListener("input", calculate);
+    calculate();
+  })();
+</script>
+</body>
+</html>
