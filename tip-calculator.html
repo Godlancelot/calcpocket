@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="5unMwfFfhpNmuynWJIul8D0esvsNcZUxgCc_HeOCJAs">
+<title>Tip &amp; Bill Split Calculator: Fast Group Total — everydaytally.org</title>
+<meta name="description" content="Calculate tip amount, total bill, and exact per-person split in seconds with multi-currency support.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550865208441576" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#f6f4ef;--panel:#fff;--accent:#1b4332;--accent-soft:#e8f0ec;--text:#1f2421;--muted:#5c635e;--border:#dedad0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3{font-family:Georgia,serif;color:var(--accent);margin:0 0 8px}
+nav{display:flex;flex-wrap:wrap;gap:8px 14px;padding-bottom:14px;margin-bottom:20px;border-bottom:1px solid var(--border);font-size:14px}
+nav a{color:var(--accent);text-decoration:none}
+nav a:hover{text-decoration:underline}
+.subtitle{color:var(--muted);margin:0 0 20px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:var(--text)}
+input[type=number],select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:15px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;background:#fff;color:var(--text)}
+.field{margin-bottom:14px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.presets button{border:1px solid var(--border);background:#faf9f6;color:var(--text);padding:6px 10px;border-radius:6px;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;cursor:pointer}
+.presets button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tip-row{display:flex;gap:10px;align-items:center}
+.tip-row input[type=range]{flex:1;accent-color:var(--accent)}
+.tip-row input[type=number]{width:84px}
+.hero{background:var(--accent-soft);border:1px solid #c7d9cf;border-radius:10px;padding:16px;margin-bottom:14px;text-align:center}
+.hero .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);font-weight:600}
+.hero .val{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;font-size:34px;font-weight:700;color:var(--accent)}
+.stat{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--border);font-size:15px}
+.stat:last-of-type{border-bottom:none}
+.stat .num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600}
+.btn{width:100%;margin-top:14px;padding:11px 16px;border:none;border-radius:8px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.btn:hover{opacity:.93}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s ease;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.toast.show{opacity:1}
+.faq h2{font-size:22px;margin-bottom:12px}
+.faq h3{font-size:16px;margin:14px 0 4px}
+.faq p{margin:0 0 8px;color:var(--muted);font-size:14px}
+footer{text-align:center;font-size:13px;color:var(--muted);margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main navigation">
+<a href="index.html">Home</a>
+<a href="calculator.html">Calculator</a>
+<a href="age-calculator.html">Age</a>
+<a href="unit-converter.html">Unit Converter</a>
+<a href="bmi-calculator.html">BMI</a>
+<a href="date-difference.html">Date Difference</a>
+<a href="savings-goal.html">Savings Goal</a>
+<a href="freelance-rate.html">Freelance Rate</a>
+<a href="roi-calculator.html">ROI</a>
+<a href="loan-payoff.html">Loan Payoff</a>
+</nav>
+<h1>Tip &amp; Bill Split Calculator</h1>
+<p class="subtitle">Fast group total, tip breakdown, and per-person split across multiple currencies.</p>
+<div class="panel grid">
+<div>
+<div class="field">
+<label for="currency">Currency</label>
+<select id="currency">
+<option value="USD">USD ($)</option>
+<option value="MYR">MYR (RM)</option>
+<option value="EUR">EUR (&euro;)</option>
+<option value="GBP">GBP (&pound;)</option>
+<option value="SGD">SGD (S$)</option>
+</select>
+</div>
+<div class="field">
+<label for="bill">Bill amount</label>
+<input id="bill" type="number" min="0" step="0.01" value="120.00">
+</div>
+<div class="field">
+<label for="tipNum">Tip %</label>
+<div class="presets" id="presets">
+<button type="button" data-tip="0">0%</button>
+<button type="button" data-tip="5">5%</button>
+<button type="button" data-tip="10">10%</button>
+<button type="button" data-tip="15" class="active">15%</button>
+<button type="button" data-tip="18">18%</button>
+<button type="button" data-tip="20">20%</button>
+</div>
+<div class="tip-row">
+<input id="tipRange" type="range" min="0" max="50" step="1" value="15">
+<input id="tipNum" type="number" min="0" max="100" step="0.5" value="15">
+</div>
+</div>
+<div class="field">
+<label for="people">Number of people splitting</label>
+<input id="people" type="number" min="1" step="1" value="4">
+</div>
+</div>
+<div>
+<div class="hero">
+<div class="lbl">Total per person</div>
+<div class="val" id="perPerson">$34.50</div>
+</div>
+<div class="stat"><span>Tip per person</span><span class="num" id="tipPerPerson">$4.50</span></div>
+<div class="stat"><span>Tip amount total</span><span class="num" id="tipTotal">$18.00</span></div>
+<div class="stat"><span>Total bill</span><span class="num" id="grandTotal">$138.00</span></div>
+<button type="button" class="btn" id="copyBtn">Copy summary</button>
+</div>
+</div>
+<section class="panel faq">
+<h2>Frequently Asked Questions</h2>
+<h3>How is the tip calculated?</h3>
+<p>The total tip is the bill amount multiplied by your selected tip percentage. The grand total adds the tip to the original bill, then divides evenly by the number of people splitting.</p>
+<h3>Which currencies are supported?</h3>
+<p>You can format results in USD, MYR, EUR, GBP, or SGD. Currency selection changes the display symbol only and does not convert exchange rates.</p>
+<h3>Should I tip before or after tax?</h3>
+<p>Etiquette varies by region. In many places people tip on the pre-tax subtotal, while group bills often use the final total shown on the receipt for simplicity.</p>
+</section>
+<footer>everydaytally.org &middot; Fast, private everyday calculators.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Summary copied to clipboard</div>
+<script>
+const symbols={USD:"$",MYR:"RM",EUR:"\u20ac",GBP:"\u00a3",SGD:"S$"};
+const currency=document.getElementById("currency");
+const bill=document.getElementById("bill");
+const tipRange=document.getElementById("tipRange");
+const tipNum=document.getElementById("tipNum");
+const people=document.getElementById("people");
+const presetBtns=[...document.querySelectorAll("#presets button")];
+const perPerson=document.getElementById("perPerson");
+const tipPerPerson=document.getElementById("tipPerPerson");
+const tipTotal=document.getElementById("tipTotal");
+const grandTotal=document.getElementById("grandTotal");
+const copyBtn=document.getElementById("copyBtn");
+const toast=document.getElementById("toast");
+let toastTimer=null;
+function fmt(v){const s=symbols[currency.value]||"$";return s+v.toFixed(2);}
+function syncPresets(val){presetBtns.forEach(b=>b.classList.toggle("active",Number(b.dataset.tip)===Number(val)));}
+function calc(){
+const b=Math.max(0,parseFloat(bill.value)||0);
+const t=Math.max(0,parseFloat(tipNum.value)||0);
+const p=Math.max(1,Math.floor(parseFloat(people.value)||1));
+const tip=b*(t/100);
+const total=b+tip;
+tipTotal.textContent=fmt(tip);
+grandTotal.textContent=fmt(total);
+tipPerPerson.textContent=fmt(tip/p);
+perPerson.textContent=fmt(total/p);
+syncPresets(t);
+}
+presetBtns.forEach(btn=>btn.addEventListener("click",()=>{tipNum.value=btn.dataset.tip;tipRange.value=Math.min(50,Number(btn.dataset.tip));calc();}));
+tipRange.addEventListener("input",()=>{tipNum.value=tipRange.value;calc();});
+tipNum.addEventListener("input",()=>{tipRange.value=Math.min(50,Math.max(0,parseFloat(tipNum.value)||0));calc();});
+[currency,bill,people].forEach(el=>el.addEventListener("input",calc));
+currency.addEventListener("change",calc);
+copyBtn.addEventListener("click",async()=>{
+const p=Math.max(1,Math.floor(parseFloat(people.value)||1));
+const text=`Bill Split Summary (${currency.value})\nBill: ${fmt(Math.max(0,parseFloat(bill.value)||0))}\nTip (${parseFloat(tipNum.value)||0}%): ${tipTotal.textContent}\nTotal bill: ${grandTotal.textContent}\nPeople: ${p}\nTip per person: ${tipPerPerson.textContent}\nTotal per person: ${perPerson.textContent}`;
+try{await navigator.clipboard.writeText(text);}catch(e){}
+toast.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>toast.classList.remove("show"),2200);
+});
+calc();
+</script>
+</body>
+</html>
