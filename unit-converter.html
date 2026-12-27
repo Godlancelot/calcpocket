@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit Converter: Length, Weight, Temperature &amp; Speed — everydaytally.org</title>
+  <meta name="description" content="Convert length, weight, temperature, speed, and volume units instantly with two-way live calculations.">
+  <meta name="google-site-verification" content="5unMwfFfhpNmuynWJIul8D0esvsNcZUxgCc_HeOCJAs">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550865208441576" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --panel: #fff;
+      --accent: #1b4332;
+      --accent-hover: #143326;
+      --text: #1c1f1d;
+      --muted: #5a625e;
+      --border: #ddd8ce;
+      --tint: #edf3ef;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --serif: Georgia, "Times New Roman", Times, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+    }
+    .nav-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.9rem;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    nav a:hover, nav a.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    main {
+      max-width: 780px;
+      margin: 2rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+    h1, h2 {
+      font-family: var(--serif);
+      color: var(--accent);
+      margin-top: 0;
+    }
+    h1 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 1.5rem;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 10px rgba(27, 67, 50, 0.04);
+      margin-bottom: 1.5rem;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .converter-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
+      align-items: end;
+    }
+    @media (max-width: 640px) {
+      .converter-grid {
+        grid-template-columns: 1fr;
+      }
+      .swap-wrap {
+        display: flex;
+        justify-content: center;
+      }
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    input[type="number"], select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #fff;
+      color: var(--text);
+    }
+    input[type="number"] {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 0.55rem;
+      font-size: 1.15rem;
+    }
+    input[type="number"]:focus, select:focus {
+      outline: 2px solid rgba(27, 67, 50, 0.25);
+      border-color: var(--accent);
+    }
+    .swap-btn {
+      background: var(--tint);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      margin-bottom: 0.55rem;
+    }
+    .swap-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .formula-box {
+      margin-top: 1.25rem;
+      padding: 0.85rem 1rem;
+      background: var(--tint);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92rem;
+      color: var(--accent);
+    }
+    .faq-item {
+      border-top: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+    .faq-item:first-of-type {
+      border-top: none;
+      padding-top: 0.25rem;
+    }
+    .faq-item h3 {
+      margin: 0 0 0.35rem;
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .faq-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 1rem 1.25rem 2.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">everydaytally.org</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="calculator.html">Calculator</a>
+        <a href="age-calculator.html">Age</a>
+        <a href="savings-goal.html">Savings Goal</a>
+        <a href="freelance-rate.html">Freelance Rate</a>
+        <a href="roi-calculator.html">ROI</a>
+        <a href="loan-payoff.html">Loan Payoff</a>
+        <a href="unit-converter.html" class="active">Unit Converter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Unit Converter</h1>
+    <p class="subtitle">Instant two-way conversions for length, weight, temperature, speed, and volume.</p>
+
+    <section class="panel" aria-label="Unit converter">
+      <div class="tabs" role="tablist" aria-label="Unit categories">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-cat="length">Length</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-cat="weight">Weight</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-cat="temperature">Temperature</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-cat="speed">Speed</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-cat="volume">Volume</button>
+      </div>
+
+      <div class="converter-grid">
+        <div>
+          <label for="fromValue">From</label>
+          <input id="fromValue" type="number" step="any" value="1" aria-label="From value">
+          <select id="fromUnit" aria-label="From unit"></select>
+        </div>
+
+        <div class="swap-wrap">
+          <button id="swapBtn" class="swap-btn" type="button" title="Swap units">&#8644; Swap</button>
+        </div>
+
+        <div>
+          <label for="toValue">To</label>
+          <input id="toValue" type="number" step="any" aria-label="To value">
+          <select id="toUnit" aria-label="To unit"></select>
+        </div>
+      </div>
+
+      <div id="resultSummary" class="formula-box" aria-live="polite"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Does this converter work in both directions?</h3>
+        <p>Yes. Edit either the From or To field and the opposite field updates immediately. Use the Swap button to reverse the selected units.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How accurate are the conversion factors?</h3>
+        <p>Standard international conversion factors are used (such as 1 inch = 2.54 cm, 1 lb = 0.45359237 kg, and 1 US gallon = 3.785411784 L), rounded cleanly for readability.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How are temperature conversions calculated?</h3>
+        <p>Temperature uses exact affine formulas between Celsius (&deg;C), Fahrenheit (&deg;F), and Kelvin (K) rather than simple multiplication.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; everydaytally.org &middot; Simple, fast everyday calculators.
+  </footer>
+
+  <script>
+    const CATEGORIES = {
+      length: {
+        defaults: ['m', 'ft'],
+        units: {
+          mm: { name: 'Millimeters (mm)', toBase: 0.001 },
+          cm: { name: 'Centimeters (cm)', toBase: 0.01 },
+          m: { name: 'Meters (m)', toBase: 1 },
+          km: { name: 'Kilometers (km)', toBase: 1000 },
+          in: { name: 'Inches (in)', toBase: 0.0254 },
+          ft: { name: 'Feet (ft)', toBase: 0.3048 },
+          yd: { name: 'Yards (yd)', toBase: 0.9144 },
+          mi: { name: 'Miles (mi)', toBase: 1609.344 }
+        }
+      },
+      weight: {
+        defaults: ['kg', 'lb'],
+        units: {
+          mg: { name: 'Milligrams (mg)', toBase: 0.000001 },
+          g: { name: 'Grams (g)', toBase: 0.001 },
+          kg: { name: 'Kilograms (kg)', toBase: 1 },
+          oz: { name: 'Ounces (oz)', toBase: 0.028349523125 },
+          lb: { name: 'Pounds (lb)', toBase: 0.45359237 },
+          st: { name: 'Stones (st)', toBase: 6.35029318 },
+          t: { name: 'Metric Tons (t)', toBase: 1000 }
+        }
+      },
+      temperature: {
+        defaults: ['c', 'f'],
+        units: {
+          c: { name: 'Celsius (°C)' },
+          f: { name: 'Fahrenheit (°F)' },
+          k: { name: 'Kelvin (K)' }
+        }
+      },
+      speed: {
+        defaults: ['kmh', 'mph'],
+        units: {
+          mps: { name: 'Meters / sec (m/s)', toBase: 1 },
+          kmh: { name: 'Kilometers / hr (km/h)', toBase: 1 / 3.6 },
+          mph: { name: 'Miles / hr (mph)', toBase: 0.44704 },
+          kn: { name: 'Knots (kn)', toBase: 0.5144444444 }
+        }
+      },
+      volume: {
+        defaults: ['l', 'gal'],
+        units: {
+          ml: { name: 'Milliliters (mL)', toBase: 0.001 },
+          l: { name: 'Liters (L)', toBase: 1 },
+          tsp: { name: 'US Teaspoons (tsp)', toBase: 0.00492892159375 },
+          tbsp: { name: 'US Tablespoons (tbsp)', toBase: 0.01478676478125 },
+          cup: { name: 'US Cups (cup)', toBase: 0.2365882365 },
+          floz: { name: 'US Fluid Ounces (fl oz)', toBase: 0.0295735295625 },
+          gal: { name: 'US Gallons (gal)', toBase: 3.785411784 }
+        }
+      }
+    };
+
+    let activeCat = 'length';
+    const tabs = document.querySelectorAll('.tab-btn');
+    const fromValue = document.getElementById('fromValue');
+    const toValue = document.getElementById('toValue');
+    const fromUnit = document.getElementById('fromUnit');
+    const toUnit = document.getElementById('toUnit');
+    const swapBtn = document.getElementById('swapBtn');
+    const summary = document.getElementById('resultSummary');
+
+    function formatNum(n) {
+      if (!Number.isFinite(n)) return '';
+      if (n === 0) return '0';
+      const abs = Math.abs(n);
+      if (abs >= 1e9 || abs < 1e-6) return n.toPrecision(6).replace(/\.?0+e/, 'e');
+      return parseFloat(n.toFixed(6)).toString();
+    }
+
+    function convertTemp(val, from, to) {
+      if (from === to) return val;
+      let c = val;
+      if (from === 'f') c = (val - 32) * (5 / 9);
+      if (from === 'k') c = val - 273.15;
+      if (to === 'c') return c;
+      if (to === 'f') return c * (9 / 5) + 32;
+      if (to === 'k') return c + 273.15;
+      return val;
+    }
+
+    function convert(val, from, to, cat) {
+      if (cat === 'temperature') return convertTemp(val, from, to);
+      const units = CATEGORIES[cat].units;
+      return (val * units[from].toBase) / units[to].toBase;
+    }
+
+    function updateSummary() {
+      const f = fromUnit.value;
+      const t = toUnit.value;
+      const v = parseFloat(fromValue.value);
+      const out = parseFloat(toValue.value);
+      if (!Number.isFinite(v) || !Number.isFinite(out)) {
+        summary.textContent = 'Enter a number in either field to convert.';
+        return;
+      }
+      summary.textContent = `${formatNum(v)} ${f} = ${formatNum(out)} ${t}`;
+    }
+
+    function calcFromLeft() {
+      const v = parseFloat(fromValue.value);
+      if (!Number.isFinite(v)) {
+        toValue.value = '';
+      } else {
+        toValue.value = formatNum(convert(v, fromUnit.value, toUnit.value, activeCat));
+      }
+      updateSummary();
+    }
+
+    function calcFromRight() {
+      const v = parseFloat(toValue.value);
+      if (!Number.isFinite(v)) {
+        fromValue.value = '';
+      } else {
+        fromValue.value = formatNum(convert(v, toUnit.value, fromUnit.value, activeCat));
+      }
+      updateSummary();
+    }
+
+    function populateUnits(cat) {
+      activeCat = cat;
+      const data = CATEGORIES[cat];
+      fromUnit.innerHTML = '';
+      toUnit.innerHTML = '';
+      Object.entries(data.units).forEach(([key, meta]) => {
+        const opt1 = document.createElement('option');
+        opt1.value = key;
+        opt1.textContent = meta.name;
+        const opt2 = opt1.cloneNode(true);
+        fromUnit.appendChild(opt1);
+        toUnit.appendChild(opt2);
+      });
+      fromUnit.value = data.defaults[0];
+      toUnit.value = data.defaults[1];
+      if (fromValue.value === '') fromValue.value = '1';
+      calcFromLeft();
+    }
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        populateUnits(btn.dataset.cat);
+      });
+    });
+
+    fromValue.addEventListener('input', calcFromLeft);
+    toValue.addEventListener('input', calcFromRight);
+    fromUnit.addEventListener('change', calcFromLeft);
+    toUnit.addEventListener('change', calcFromLeft);
+    swapBtn.addEventListener('click', () => {
+      const prevFrom = fromUnit.value;
+      fromUnit.value = toUnit.value;
+      toUnit.value = prevFrom;
+      calcFromLeft();
+    });
+
+    populateUnits('length');
+  </script>
+</body>
+</html>
