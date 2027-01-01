@@ -96,6 +96,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8639192798723707" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="styles.css" />
+  <script src="theme.js"></script>
 </head>
 <body>
     <header class="et-masthead">
@@ -105,13 +106,16 @@
         <span class="et-brand-name">everyday<span>tally</span>.</span>
         <span class="et-brand-note">Simple tools for everyday numbers</span>
       </a>
-      <select id="currencySelect" class="currency-select" aria-label="Currency">
-        <option value="$">USD ($)</option>
-        <option value="RM ">MYR (RM)</option>
-        <option value="€">EUR (€)</option>
-        <option value="£">GBP (£)</option>
-        <option value="S$">SGD (S$)</option>
-      </select>
+      <div class="et-masthead-actions">
+        <select id="currencySelect" class="currency-select" aria-label="Currency">
+          <option value="$">USD ($)</option>
+          <option value="RM ">MYR (RM)</option>
+          <option value="€">EUR (€)</option>
+          <option value="£">GBP (£)</option>
+          <option value="S$">SGD (S$)</option>
+        </select>
+        <button type="button" id="themeToggleBtn" class="et-theme-btn" aria-pressed="false" title="Toggle Evening Desk dark mode">&#9790; Dark</button>
+      </div>
     </div>
   </header>
 
@@ -138,7 +142,10 @@
           <h1 class="panel-title">Freelance Hourly & Day Rate Calculator</h1>
           <p class="panel-sub">Turn your desired take-home income into a realistic billable hourly and day rate.</p>
         </div>
-        <button type="button" id="copyBtn" class="copy-btn">Copy summary</button>
+        <div class="et-head-actions">
+          <button type="button" id="shareBtn" class="copy-btn">Copy link</button>
+          <button type="button" id="copyBtn" class="copy-btn">Copy summary</button>
+        </div>
       </div>
       
       <div class="grid-3">
@@ -155,6 +162,22 @@
         <div class="result-cell"><div class="result-label">Day Rate (8 hrs)</div><div id="frDay" class="result-val">$0</div></div>
         <div class="result-cell warm"><div class="result-label">Gross Annual Revenue</div><div id="frGross" class="result-val">$0</div></div>
       </div>
+      <div class="et-breakdown" aria-label="Annual revenue breakdown">
+        <div class="et-bar-head">
+          <span class="et-bar-title">Revenue Breakdown</span>
+          <span id="frBarNote" class="et-bar-note">Where every billed dollar goes</span>
+        </div>
+        <div class="et-bar-track">
+          <div id="frBarTake" class="et-bar-seg et-seg--accent" style="width:70%"></div>
+          <div id="frBarTax" class="et-bar-seg et-seg--warm" style="width:20%"></div>
+          <div id="frBarExp" class="et-bar-seg et-seg--stone" style="width:10%"></div>
+        </div>
+        <div class="et-bar-legend">
+          <span class="et-legend-item"><span class="et-dot et-dot--accent"></span>Take-home <span id="frPctTake" class="et-legend-val">0%</span></span>
+          <span class="et-legend-item"><span class="et-dot et-dot--warm"></span>Tax buffer <span id="frPctTax" class="et-legend-val">0%</span></span>
+          <span class="et-legend-item"><span class="et-dot et-dot--stone"></span>Expenses <span id="frPctExp" class="et-legend-val">0%</span></span>
+        </div>
+      </div>
       <div class="formula-note">Formula: <code>Gross Needed = (Take-Home ÷ (1 − Tax Rate)) + Expenses</code>, divided by <code>(52 − Weeks Off) × Billable Hours/Week</code>.</div>
     
       <section class="notes-section" aria-label="Frequently asked questions">
@@ -164,7 +187,7 @@
       <details class="faq-item"><summary>What expenses should I include?</summary><p>Add software subscriptions, laptop depreciation, internet, accounting fees, co-working desks, and self-funded health insurance or retirement contributions.</p></details>
       <details class="faq-item"><summary>Day rate vs. hourly rate—which is better?</summary><p>Many experienced freelancers prefer day rates or fixed project fees so they aren't penalized for finishing work faster as they gain skill.</p></details>
     
-        <details class="faq-item"><summary>Planning your savings from freelance income?</summary><p>Use the <a href="savings-goal.html" style="color:#1b4332;font-weight:600;">Savings Goal Calculator</a> to set aside a monthly tax and emergency buffer automatically.</p></details>
+        <details class="faq-item"><summary>Planning your savings from freelance income?</summary><p>Use the <a href="savings-goal.html" style="color:var(--accent);font-weight:600;">Savings Goal Calculator</a> to set aside a monthly tax and emergency buffer automatically.</p></details>
         </section>
     </section>
   </main>
@@ -183,7 +206,11 @@
   <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
 
   <script>
+    const CUR_KEY = 'et_currency';
+    const CUR_TO_CODE = { '$': 'USD', 'RM ': 'MYR', '€': 'EUR', '£': 'GBP', 'S$': 'SGD' };
+    const CODE_TO_CUR = { USD: '$', MYR: 'RM ', EUR: '€', GBP: '£', SGD: 'S$' };
     let cur = '$';
+    try { const s = localStorage.getItem(CUR_KEY); if (s && CUR_TO_CODE[s]) cur = s; } catch (e) {}
     function fmt(num, dec = 0) {
       if (!Number.isFinite(num)) num = 0;
       return (num < 0 ? '−' : '') + cur + Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
@@ -195,19 +222,43 @@
       clearTimeout(window.__t);
       window.__t = setTimeout(() => el.classList.remove('show'), 2000);
     }
-    function copyText(text) {
+    function copyText(text, msg = 'Copied to clipboard') {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard')).catch(() => fallbackCopy(text));
-      } else fallbackCopy(text);
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else fallbackCopy(text, msg);
     }
-    function fallbackCopy(text) {
+    function fallbackCopy(text, msg = 'Copied to clipboard') {
       const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); showToast('Copied to clipboard'); } catch (e) { showToast('Select text manually'); }
+      try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('Select text manually'); }
       document.body.removeChild(ta);
     }
+    function setParam(p, k, id, min, max) {
+      if (!p.has(k)) return;
+      let v = parseFloat(p.get(k));
+      if (!Number.isFinite(v)) return;
+      if (typeof min === 'number') v = Math.max(min, v);
+      if (typeof max === 'number') v = Math.min(max, v);
+      document.getElementById(id).value = v;
+    }
+    (function hydrate() {
+      const p = new URLSearchParams(window.location.search);
+      const code = (p.get('c') || '').toUpperCase();
+      if (CODE_TO_CUR[code]) cur = CODE_TO_CUR[code];
+      setParam(p, 'i', 'frIncome', 0);
+      setParam(p, 'e', 'frExpenses', 0);
+      setParam(p, 'tx', 'frTax', 0, 60);
+      setParam(p, 'w', 'frWeeksOff', 0, 40);
+      setParam(p, 'h', 'frHours', 1, 80);
+    })();
     document.getElementById('yearNow').textContent = new Date().getFullYear();
-    document.getElementById('currencySelect').addEventListener('change', (e) => { cur = e.target.value; calc(); });
+    const curSel = document.getElementById('currencySelect');
+    curSel.value = cur;
+    curSel.addEventListener('change', (e) => {
+      cur = e.target.value;
+      try { localStorage.setItem(CUR_KEY, cur); } catch (err) {}
+      calc();
+    });
     
     function calc() {
       const income = Math.max(0, parseFloat(document.getElementById('frIncome').value) || 0);
@@ -216,14 +267,39 @@
       const weeksOff = Math.max(0, Math.min(51, parseFloat(document.getElementById('frWeeksOff').value) || 0));
       const billableHrs = Math.max(1, parseFloat(document.getElementById('frHours').value) || 1);
       const workWeeks = 52 - weeksOff;
-      const grossNeeded = (income / (1 - tax)) + expenses;
+      const preTax = income / (1 - tax);
+      const taxAmt = Math.max(0, preTax - income);
+      const grossNeeded = income + taxAmt + expenses;
       const totalHours = workWeeks * billableHrs;
       const hourly = grossNeeded / totalHours;
       document.getElementById('frHourly').textContent = fmt(hourly, 2);
       document.getElementById('frDay').textContent = fmt(hourly * 8, 0);
       document.getElementById('frGross').textContent = fmt(grossNeeded, 0);
+      const denom = grossNeeded > 0 ? grossNeeded : 1;
+      const pTake = grossNeeded > 0 ? (income / denom) * 100 : 0;
+      const pTax = grossNeeded > 0 ? (taxAmt / denom) * 100 : 0;
+      const pExp = grossNeeded > 0 ? (expenses / denom) * 100 : 0;
+      document.getElementById('frBarTake').style.width = pTake.toFixed(1) + '%';
+      document.getElementById('frBarTax').style.width = pTax.toFixed(1) + '%';
+      document.getElementById('frBarExp').style.width = pExp.toFixed(1) + '%';
+      document.getElementById('frPctTake').textContent = Math.round(pTake) + '%';
+      document.getElementById('frPctTax').textContent = Math.round(pTax) + '%';
+      document.getElementById('frPctExp').textContent = Math.round(pExp) + '%';
+      document.getElementById('frBarNote').textContent = `${totalHours.toLocaleString('en-US')} billable hrs/yr · ${fmt(taxAmt, 0)} tax`;
     }
     ['frIncome','frExpenses','frTax','frWeeksOff','frHours'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+    document.getElementById('shareBtn').addEventListener('click', () => {
+      const base = (window.location.origin && window.location.origin !== 'null') ? window.location.origin + window.location.pathname : 'https://everydaytally.org/freelance-rate.html';
+      const p = new URLSearchParams({
+        i: document.getElementById('frIncome').value,
+        e: document.getElementById('frExpenses').value,
+        tx: document.getElementById('frTax').value,
+        w: document.getElementById('frWeeksOff').value,
+        h: document.getElementById('frHours').value,
+        c: CUR_TO_CODE[cur] || 'USD'
+      });
+      copyText(`${base}?${p.toString()}`, 'Scenario link copied');
+    });
     document.getElementById('copyBtn').addEventListener('click', () => copyText(`Freelance Rate: ${document.getElementById('frHourly').textContent}/hr (${document.getElementById('frDay').textContent}/day) to hit ${document.getElementById('frGross').textContent} gross/yr`));
     
     calc();

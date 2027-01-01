@@ -96,6 +96,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8639192798723707" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="styles.css" />
+  <script src="theme.js"></script>
 </head>
 <body>
     <header class="et-masthead">
@@ -105,13 +106,16 @@
         <span class="et-brand-name">everyday<span>tally</span>.</span>
         <span class="et-brand-note">Simple tools for everyday numbers</span>
       </a>
-      <select id="currencySelect" class="currency-select" aria-label="Currency">
-        <option value="$">USD ($)</option>
-        <option value="RM ">MYR (RM)</option>
-        <option value="€">EUR (€)</option>
-        <option value="£">GBP (£)</option>
-        <option value="S$">SGD (S$)</option>
-      </select>
+      <div class="et-masthead-actions">
+        <select id="currencySelect" class="currency-select" aria-label="Currency">
+          <option value="$">USD ($)</option>
+          <option value="RM ">MYR (RM)</option>
+          <option value="€">EUR (€)</option>
+          <option value="£">GBP (£)</option>
+          <option value="S$">SGD (S$)</option>
+        </select>
+        <button type="button" id="themeToggleBtn" class="et-theme-btn" aria-pressed="false" title="Toggle Evening Desk dark mode">&#9790; Dark</button>
+      </div>
     </div>
   </header>
 
@@ -138,7 +142,10 @@
           <h1 class="panel-title">Savings Goal Calculator</h1>
           <p class="panel-sub">Work backward from any target amount to find the exact monthly deposit you need.</p>
         </div>
-        <button type="button" id="copyBtn" class="copy-btn">Copy summary</button>
+        <div class="et-head-actions">
+          <button type="button" id="shareBtn" class="copy-btn">Copy link</button>
+          <button type="button" id="copyBtn" class="copy-btn">Copy summary</button>
+        </div>
       </div>
       
       <div class="grid-2">
@@ -152,6 +159,22 @@
         <div class="result-cell"><div class="result-label">Total Deposits</div><div id="sgContrib" class="result-val">$0</div></div>
         <div class="result-cell warm"><div class="result-label">Interest Help</div><div id="sgInterest" class="result-val">$0</div></div>
       </div>
+      <div class="et-breakdown" aria-label="Goal funding breakdown">
+        <div class="et-bar-head">
+          <span class="et-bar-title">Goal Breakdown</span>
+          <span id="sgBarNote" class="et-bar-note">Projected total split</span>
+        </div>
+        <div class="et-bar-track">
+          <div id="sgBarStart" class="et-bar-seg et-seg--stone" style="width:10%"></div>
+          <div id="sgBarDeposits" class="et-bar-seg et-seg--accent" style="width:70%"></div>
+          <div id="sgBarInterest" class="et-bar-seg et-seg--warm" style="width:20%"></div>
+        </div>
+        <div class="et-bar-legend">
+          <span class="et-legend-item"><span class="et-dot et-dot--stone"></span>Starting <span id="sgPctStart" class="et-legend-val">0%</span></span>
+          <span class="et-legend-item"><span class="et-dot et-dot--accent"></span>New deposits <span id="sgPctDeposits" class="et-legend-val">0%</span></span>
+          <span class="et-legend-item"><span class="et-dot et-dot--warm"></span>Interest <span id="sgPctInterest" class="et-legend-val">0%</span></span>
+        </div>
+      </div>
       <div class="formula-note">Assumes monthly compounding and equal deposits at the end of each month. If your current savings already grow past the target, required monthly savings shows <code>$0</code>.</div>
     
       <section class="notes-section" aria-label="Frequently asked questions">
@@ -161,7 +184,7 @@
       <details class="faq-item"><summary>What return rate should I use for short-term goals?</summary><p>For goals under 3 years (such as an emergency fund, wedding, or home down payment), keep the return conservative—around 2% to 4% for high-yield savings or fixed deposits—rather than assuming stock-market returns.</p></details>
       <details class="faq-item"><summary>Does this include inflation or taxes?</summary><p>No. If you want your target in today's buying power, subtract roughly 2%–3% from your expected annual return to estimate a real (after-inflation) rate.</p></details>
     
-        <details class="faq-item"><summary>Want to compare saving vs. investing?</summary><p>Try the <a href="/" style="color:#1b4332;font-weight:600;">Compound Interest Calculator</a> on our homepage to see how a fixed monthly deposit grows over time, or check returns with the <a href="roi-calculator.html" style="color:#1b4332;font-weight:600;">ROI &amp; CAGR Calculator</a>.</p></details>
+        <details class="faq-item"><summary>Want to compare saving vs. investing?</summary><p>Try the <a href="/" style="color:var(--accent);font-weight:600;">Compound Interest Calculator</a> on our homepage to see how a fixed monthly deposit grows over time, or check returns with the <a href="roi-calculator.html" style="color:var(--accent);font-weight:600;">ROI &amp; CAGR Calculator</a>.</p></details>
         </section>
     </section>
   </main>
@@ -180,7 +203,11 @@
   <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
 
   <script>
+    const CUR_KEY = 'et_currency';
+    const CUR_TO_CODE = { '$': 'USD', 'RM ': 'MYR', '€': 'EUR', '£': 'GBP', 'S$': 'SGD' };
+    const CODE_TO_CUR = { USD: '$', MYR: 'RM ', EUR: '€', GBP: '£', SGD: 'S$' };
     let cur = '$';
+    try { const s = localStorage.getItem(CUR_KEY); if (s && CUR_TO_CODE[s]) cur = s; } catch (e) {}
     function fmt(num, dec = 0) {
       if (!Number.isFinite(num)) num = 0;
       return (num < 0 ? '−' : '') + cur + Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
@@ -192,19 +219,42 @@
       clearTimeout(window.__t);
       window.__t = setTimeout(() => el.classList.remove('show'), 2000);
     }
-    function copyText(text) {
+    function copyText(text, msg = 'Copied to clipboard') {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard')).catch(() => fallbackCopy(text));
-      } else fallbackCopy(text);
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else fallbackCopy(text, msg);
     }
-    function fallbackCopy(text) {
+    function fallbackCopy(text, msg = 'Copied to clipboard') {
       const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); showToast('Copied to clipboard'); } catch (e) { showToast('Select text manually'); }
+      try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('Select text manually'); }
       document.body.removeChild(ta);
     }
+    function setParam(p, k, id, min, max) {
+      if (!p.has(k)) return;
+      let v = parseFloat(p.get(k));
+      if (!Number.isFinite(v)) return;
+      if (typeof min === 'number') v = Math.max(min, v);
+      if (typeof max === 'number') v = Math.min(max, v);
+      document.getElementById(id).value = v;
+    }
+    (function hydrate() {
+      const p = new URLSearchParams(window.location.search);
+      const code = (p.get('c') || '').toUpperCase();
+      if (CODE_TO_CUR[code]) cur = CODE_TO_CUR[code];
+      setParam(p, 't', 'sgTarget', 0);
+      setParam(p, 's', 'sgStart', 0);
+      setParam(p, 'y', 'sgYears', 1, 50);
+      setParam(p, 'r', 'sgRate', 0, 25);
+    })();
     document.getElementById('yearNow').textContent = new Date().getFullYear();
-    document.getElementById('currencySelect').addEventListener('change', (e) => { cur = e.target.value; calc(); });
+    const curSel = document.getElementById('currencySelect');
+    curSel.value = cur;
+    curSel.addEventListener('change', (e) => {
+      cur = e.target.value;
+      try { localStorage.setItem(CUR_KEY, cur); } catch (err) {}
+      calc();
+    });
     
     function calc() {
       const target = Math.max(0, parseFloat(document.getElementById('sgTarget').value) || 0);
@@ -219,13 +269,37 @@
       if (gap > 0) {
         monthly = r === 0 ? gap / n : gap * (r / (Math.pow(1 + r, n) - 1));
       }
-      const totalDeposits = start + monthly * n;
-      const interestEarned = Math.max(0, Math.max(target, fvStart) - totalDeposits);
+      const newDeposits = monthly * n;
+      const totalDeposits = start + newDeposits;
+      const finalTotal = Math.max(target, fvStart);
+      const interestEarned = Math.max(0, finalTotal - totalDeposits);
       document.getElementById('sgMonthly').textContent = fmt(monthly, 2);
       document.getElementById('sgContrib').textContent = fmt(totalDeposits, 0);
       document.getElementById('sgInterest').textContent = fmt(interestEarned, 0);
+      const denom = finalTotal > 0 ? finalTotal : 1;
+      const pStart = finalTotal > 0 ? (start / denom) * 100 : 0;
+      const pDep = finalTotal > 0 ? (newDeposits / denom) * 100 : 0;
+      const pInt = finalTotal > 0 ? (interestEarned / denom) * 100 : 0;
+      document.getElementById('sgBarStart').style.width = pStart.toFixed(1) + '%';
+      document.getElementById('sgBarDeposits').style.width = pDep.toFixed(1) + '%';
+      document.getElementById('sgBarInterest').style.width = pInt.toFixed(1) + '%';
+      document.getElementById('sgPctStart').textContent = Math.round(pStart) + '%';
+      document.getElementById('sgPctDeposits').textContent = Math.round(pDep) + '%';
+      document.getElementById('sgPctInterest').textContent = Math.round(pInt) + '%';
+      document.getElementById('sgBarNote').textContent = `Total at year ${years}: ${fmt(finalTotal, 0)}`;
     }
     ['sgTarget','sgStart','sgYears','sgRate'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+    document.getElementById('shareBtn').addEventListener('click', () => {
+      const base = (window.location.origin && window.location.origin !== 'null') ? window.location.origin + window.location.pathname : 'https://everydaytally.org/savings-goal.html';
+      const p = new URLSearchParams({
+        t: document.getElementById('sgTarget').value,
+        s: document.getElementById('sgStart').value,
+        y: document.getElementById('sgYears').value,
+        r: document.getElementById('sgRate').value,
+        c: CUR_TO_CODE[cur] || 'USD'
+      });
+      copyText(`${base}?${p.toString()}`, 'Scenario link copied');
+    });
     document.getElementById('copyBtn').addEventListener('click', () => copyText(`Savings Goal: Save ${document.getElementById('sgMonthly').textContent}/month (Total deposits: ${document.getElementById('sgContrib').textContent})`));
     
     calc();

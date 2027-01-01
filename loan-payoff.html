@@ -96,6 +96,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8639192798723707" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="styles.css" />
+  <script src="theme.js"></script>
 </head>
 <body>
     <header class="et-masthead">
@@ -105,13 +106,16 @@
         <span class="et-brand-name">everyday<span>tally</span>.</span>
         <span class="et-brand-note">Simple tools for everyday numbers</span>
       </a>
-      <select id="currencySelect" class="currency-select" aria-label="Currency">
-        <option value="$">USD ($)</option>
-        <option value="RM ">MYR (RM)</option>
-        <option value="€">EUR (€)</option>
-        <option value="£">GBP (£)</option>
-        <option value="S$">SGD (S$)</option>
-      </select>
+      <div class="et-masthead-actions">
+        <select id="currencySelect" class="currency-select" aria-label="Currency">
+          <option value="$">USD ($)</option>
+          <option value="RM ">MYR (RM)</option>
+          <option value="€">EUR (€)</option>
+          <option value="£">GBP (£)</option>
+          <option value="S$">SGD (S$)</option>
+        </select>
+        <button type="button" id="themeToggleBtn" class="et-theme-btn" aria-pressed="false" title="Toggle Evening Desk dark mode">&#9790; Dark</button>
+      </div>
     </div>
   </header>
 
@@ -138,7 +142,10 @@
           <h1 class="panel-title">Extra Loan Payment Calculator</h1>
           <p class="panel-sub">Find out how many years and how much interest a small extra monthly payment cuts off your loan.</p>
         </div>
-        <button type="button" id="copyBtn" class="copy-btn">Copy summary</button>
+        <div class="et-head-actions">
+          <button type="button" id="shareBtn" class="copy-btn">Copy link</button>
+          <button type="button" id="copyBtn" class="copy-btn">Copy summary</button>
+        </div>
       </div>
       
       <div class="grid-2">
@@ -152,6 +159,20 @@
         <div class="result-cell"><div class="result-label">Time Shaved Off</div><div id="lpTime" class="result-val">0 yrs</div></div>
         <div class="result-cell warm"><div class="result-label">New Payoff Time</div><div id="lpNew" class="result-val">0 yrs</div></div>
       </div>
+      <div class="et-breakdown" aria-label="Interest paid vs saved breakdown">
+        <div class="et-bar-head">
+          <span class="et-bar-title">Interest Impact</span>
+          <span id="lpBarNote" class="et-bar-note">Remaining interest vs. eliminated</span>
+        </div>
+        <div class="et-bar-track">
+          <div id="lpBarPaid" class="et-bar-seg et-seg--warm" style="width:75%"></div>
+          <div id="lpBarSaved" class="et-bar-seg et-seg--accent" style="width:25%"></div>
+        </div>
+        <div class="et-bar-legend">
+          <span class="et-legend-item"><span class="et-dot et-dot--warm"></span>Interest paid <span id="lpPctPaid" class="et-legend-val">0%</span></span>
+          <span class="et-legend-item"><span class="et-dot et-dot--accent"></span>Interest saved <span id="lpPctSaved" class="et-legend-val">0%</span></span>
+        </div>
+      </div>
       <div class="formula-note" id="lpBaseNote">Base monthly payment: $0</div>
     
       <section class="notes-section" aria-label="Frequently asked questions">
@@ -160,7 +181,7 @@
       <details class="faq-item" open><summary>Why do extra payments save so much interest?</summary><p>Every extra dollar paid directly toward principal immediately stops generating future compounding interest for the rest of the loan term.</p></details>
       <details class="faq-item"><summary>Check for early-settlement penalties first</summary><p>Some fixed-rate mortgages charge lock-in period fees if you prepay above an annual threshold (often 10%–20% per year). Always confirm with your lender that extra payments go straight to principal.</p></details>
     
-        <details class="faq-item"><summary>Still comparing mortgage offers?</summary><p>Check your baseline monthly payment first on our <a href="/" style="color:#1b4332;font-weight:600;">Loan &amp; Mortgage Calculator</a>, then test extra monthly payments here.</p></details>
+        <details class="faq-item"><summary>Still comparing mortgage offers?</summary><p>Check your baseline monthly payment first on our <a href="/" style="color:var(--accent);font-weight:600;">Loan &amp; Mortgage Calculator</a>, then test extra monthly payments here.</p></details>
         </section>
     </section>
   </main>
@@ -179,7 +200,11 @@
   <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
 
   <script>
+    const CUR_KEY = 'et_currency';
+    const CUR_TO_CODE = { '$': 'USD', 'RM ': 'MYR', '€': 'EUR', '£': 'GBP', 'S$': 'SGD' };
+    const CODE_TO_CUR = { USD: '$', MYR: 'RM ', EUR: '€', GBP: '£', SGD: 'S$' };
     let cur = '$';
+    try { const s = localStorage.getItem(CUR_KEY); if (s && CUR_TO_CODE[s]) cur = s; } catch (e) {}
     function fmt(num, dec = 0) {
       if (!Number.isFinite(num)) num = 0;
       return (num < 0 ? '−' : '') + cur + Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
@@ -191,19 +216,42 @@
       clearTimeout(window.__t);
       window.__t = setTimeout(() => el.classList.remove('show'), 2000);
     }
-    function copyText(text) {
+    function copyText(text, msg = 'Copied to clipboard') {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard')).catch(() => fallbackCopy(text));
-      } else fallbackCopy(text);
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else fallbackCopy(text, msg);
     }
-    function fallbackCopy(text) {
+    function fallbackCopy(text, msg = 'Copied to clipboard') {
       const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); showToast('Copied to clipboard'); } catch (e) { showToast('Select text manually'); }
+      try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('Select text manually'); }
       document.body.removeChild(ta);
     }
+    function setParam(p, k, id, min, max) {
+      if (!p.has(k)) return;
+      let v = parseFloat(p.get(k));
+      if (!Number.isFinite(v)) return;
+      if (typeof min === 'number') v = Math.max(min, v);
+      if (typeof max === 'number') v = Math.min(max, v);
+      document.getElementById(id).value = v;
+    }
+    (function hydrate() {
+      const p = new URLSearchParams(window.location.search);
+      const code = (p.get('c') || '').toUpperCase();
+      if (CODE_TO_CUR[code]) cur = CODE_TO_CUR[code];
+      setParam(p, 'b', 'lpBalance', 0);
+      setParam(p, 'r', 'lpRate', 0, 40);
+      setParam(p, 'y', 'lpYears', 1, 50);
+      setParam(p, 'e', 'lpExtra', 0);
+    })();
     document.getElementById('yearNow').textContent = new Date().getFullYear();
-    document.getElementById('currencySelect').addEventListener('change', (e) => { cur = e.target.value; calc(); });
+    const curSel = document.getElementById('currencySelect');
+    curSel.value = cur;
+    curSel.addEventListener('change', (e) => {
+      cur = e.target.value;
+      try { localStorage.setItem(CUR_KEY, cur); } catch (err) {}
+      calc();
+    });
     
     function sim(bal, r, pmt) {
       let m = 0, interest = 0;
@@ -239,8 +287,36 @@
       document.getElementById('lpTime').textContent = fmtDur(savedMos);
       document.getElementById('lpNew').textContent = fmtDur(faster.months);
       document.getElementById('lpBaseNote').textContent = `Base monthly payment: ${fmt(basePmt, 2)} · With extra: ${fmt(basePmt + extra, 2)}/month.`;
+      const totalBaseInt = Number.isFinite(base.interest) ? base.interest : 0;
+      const paidInt = Math.max(0, totalBaseInt - savedInt);
+      if (totalBaseInt > 0) {
+        const pPaid = (paidInt / totalBaseInt) * 100;
+        const pSaved = (savedInt / totalBaseInt) * 100;
+        document.getElementById('lpBarPaid').style.width = pPaid.toFixed(1) + '%';
+        document.getElementById('lpBarSaved').style.width = pSaved.toFixed(1) + '%';
+        document.getElementById('lpPctPaid').textContent = Math.round(pPaid) + '%';
+        document.getElementById('lpPctSaved').textContent = Math.round(pSaved) + '%';
+        document.getElementById('lpBarNote').textContent = `${fmt(paidInt, 0)} remaining vs. ${fmt(savedInt, 0)} eliminated`;
+      } else {
+        document.getElementById('lpBarPaid').style.width = '0%';
+        document.getElementById('lpBarSaved').style.width = '0%';
+        document.getElementById('lpPctPaid').textContent = '0%';
+        document.getElementById('lpPctSaved').textContent = '0%';
+        document.getElementById('lpBarNote').textContent = 'No interest charged at 0% APR';
+      }
     }
     ['lpBalance','lpRate','lpYears','lpExtra'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+    document.getElementById('shareBtn').addEventListener('click', () => {
+      const base = (window.location.origin && window.location.origin !== 'null') ? window.location.origin + window.location.pathname : 'https://everydaytally.org/loan-payoff.html';
+      const p = new URLSearchParams({
+        b: document.getElementById('lpBalance').value,
+        r: document.getElementById('lpRate').value,
+        y: document.getElementById('lpYears').value,
+        e: document.getElementById('lpExtra').value,
+        c: CUR_TO_CODE[cur] || 'USD'
+      });
+      copyText(`${base}?${p.toString()}`, 'Scenario link copied');
+    });
     document.getElementById('copyBtn').addEventListener('click', () => copyText(`Loan Payoff: Save ${document.getElementById('lpSaved').textContent} in interest and ${document.getElementById('lpTime').textContent} off your loan.`));
     
     calc();

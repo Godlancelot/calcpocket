@@ -14,7 +14,6 @@
   <meta property="og:url" content="https://everydaytally.org/" />
   <meta property="og:image" content="https://everydaytally.org/og-image.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8639192798723707" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script type="application/ld+json">
@@ -852,7 +851,125 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    /* Quick-Jump Calculator Search */
+    .quick-jump {
+      position: relative;
+      margin-top: 14px;
+      max-width: 440px;
+    }
+    .quick-jump-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .quick-jump-input {
+      width: 100%;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 9px 38px 9px 13px;
+      box-shadow: var(--shadow-paper);
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .quick-jump-input::placeholder {
+      color: var(--ink-faint);
+    }
+    .quick-jump-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+    .quick-jump-kbd {
+      position: absolute;
+      right: 10px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      line-height: 1.4;
+      pointer-events: none;
+    }
+    .quick-jump-results {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      margin: 0;
+      padding: 4px;
+      list-style: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+      z-index: 40;
+      max-height: 310px;
+      overflow-y: auto;
+    }
+    .quick-jump-results.hidden {
+      display: none;
+    }
+    .quick-jump-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      color: var(--ink);
+      font-size: 0.88rem;
+      line-height: 1.3;
+    }
+    .quick-jump-item:hover,
+    .quick-jump-item.is-active {
+      background: var(--accent-soft);
+    }
+    .quick-jump-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .quick-jump-tag {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 2px 5px;
+      flex-shrink: 0;
+    }
+    .quick-jump-title {
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .quick-jump-meta {
+      font-size: 0.76rem;
+      color: var(--ink-faint);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 170px;
+    }
+    .quick-jump-empty {
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--ink-faint);
+      text-align: center;
+    }
   </style>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="theme.js"></script>
 </head>
 <body>
 
@@ -872,6 +989,7 @@
           <option value="£">GBP (£)</option>
           <option value="S$">SGD (S$)</option>
         </select>
+        <button type="button" id="themeToggleBtn" class="et-theme-btn" aria-pressed="false" title="Toggle Evening Desk dark mode">&#9790; Dark</button>
       </div>
     </div>
   </header>
@@ -897,6 +1015,13 @@
         <div class="hero-kicker">Everyday Tally &middot; Pocket Ledger</div>
         <h1 class="hero-title">Quiet calculators for everyday numbers.</h1>
         <p class="hero-sub">Four interactive desks below, plus ten focused single-purpose tools. Everything computes locally in your browser—no accounts, no pop-ups.</p>
+        <div class="quick-jump" id="quickJump">
+          <div class="quick-jump-wrap">
+            <input id="calcSearch" type="search" class="quick-jump-input" placeholder="Jump to any calculator… (mortgage, tip, BMI, age)" autocomplete="off" aria-label="Jump to a calculator" aria-expanded="false" aria-controls="calcSearchList" />
+            <kbd class="quick-jump-kbd" aria-hidden="true">/</kbd>
+          </div>
+          <ul id="calcSearchList" class="quick-jump-results hidden" role="listbox" aria-label="Matching calculators"></ul>
+        </div>
       </div>
       <div class="colophon-box" aria-label="Site facts">
         <div class="colophon-cell">
@@ -927,6 +1052,7 @@
             </div>
             <div class="head-actions">
               <button type="button" id="resetCompoundBtn" class="reset-btn">Reset</button>
+              <button type="button" id="shareCompoundBtn" class="copy-btn">Copy link</button>
               <button type="button" id="copyCompoundBtn" class="copy-btn">Copy summary</button>
             </div>
           </div>
@@ -995,6 +1121,7 @@
             </div>
             <div class="head-actions">
               <button type="button" id="resetLoanBtn" class="reset-btn">Reset</button>
+              <button type="button" id="shareLoanBtn" class="copy-btn">Copy link</button>
               <button type="button" id="copyLoanBtn" class="copy-btn">Copy summary</button>
             </div>
           </div>
@@ -1050,6 +1177,7 @@
             </div>
             <div class="head-actions">
               <button type="button" id="resetPercentBtn" class="reset-btn">Reset</button>
+              <button type="button" id="sharePercentBtn" class="copy-btn">Copy link</button>
             </div>
           </div>
 
@@ -1130,6 +1258,7 @@
             </div>
             <div class="head-actions">
               <button type="button" id="resetAdBtn" class="reset-btn">Reset</button>
+              <button type="button" id="shareAdBtn" class="copy-btn">Copy link</button>
               <button type="button" id="copyAdBtn" class="copy-btn">Copy summary</button>
             </div>
           </div>
@@ -1410,6 +1539,25 @@
     const ALLOWED_TABS = ['compound', 'loan', 'percent', 'adsense'];
     const ALLOWED_CURRENCIES = ['$', 'RM ', '€', '£', 'S$'];
     const CURRENCY_KEY = 'et_currency';
+    const CURRENCY_TO_CODE = { '$': 'USD', 'RM ': 'MYR', '€': 'EUR', '£': 'GBP', 'S$': 'SGD' };
+    const CODE_TO_CURRENCY = { USD: '$', MYR: 'RM ', EUR: '€', GBP: '£', SGD: 'S$' };
+
+    const CALC_CATALOG = [
+      { title: 'Compound Interest', tag: '01', desc: 'Savings growth & chart', tab: 'compound', keywords: 'compound interest savings investment growth chart rule of 72' },
+      { title: 'Loan & Mortgage', tag: '02', desc: 'Monthly repayment & interest', tab: 'loan', keywords: 'loan mortgage home car monthly payment amortization interest' },
+      { title: 'Discount & Percentage', tag: '03', desc: 'Sale price, tax & % change', tab: 'percent', keywords: 'discount percent percentage sale tax change ratio' },
+      { title: 'Ad Revenue Estimator', tag: '04', desc: 'Monthly pageviews & RPM', tab: 'adsense', keywords: 'adsense ad revenue rpm pageviews blog earnings' },
+      { title: 'Savings Goal', tag: 'FIN', desc: 'Monthly deposit to target', href: 'savings-goal.html', keywords: 'savings goal target monthly deposit emergency fund' },
+      { title: 'Freelance Rate', tag: 'RATE', desc: 'Hourly & day rate', href: 'freelance-rate.html', keywords: 'freelance hourly day rate consulting tax income' },
+      { title: 'ROI & CAGR', tag: 'ROI', desc: 'Total return & annualized', href: 'roi-calculator.html', keywords: 'roi cagr return investment profit loss annualized' },
+      { title: 'Extra Loan Payment', tag: 'LOAN', desc: 'Interest & months saved', href: 'loan-payoff.html', keywords: 'extra loan payment payoff early mortgage interest saved' },
+      { title: 'Standard Calculator', tag: 'MATH', desc: 'Keyboard keypad & tape', href: 'calculator.html', keywords: 'standard basic calculator keypad math tape history' },
+      { title: 'Unit Converter', tag: 'CONV', desc: 'Length, weight, temp, speed', href: 'unit-converter.html', keywords: 'unit converter metric imperial length weight temperature speed volume km miles kg lbs' },
+      { title: 'Age Calculator', tag: 'DATE', desc: 'Exact age & next birthday', href: 'age-calculator.html', keywords: 'age birthday years months days born countdown' },
+      { title: 'Date Difference', tag: 'DATE', desc: 'Calendar & business days', href: 'date-difference.html', keywords: 'date difference days weeks business days workdays between dates' },
+      { title: 'Tip & Bill Split', tag: 'TIP', desc: 'Group total & tip presets', href: 'tip-calculator.html', keywords: 'tip bill split restaurant gratuity group dinner' },
+      { title: 'BMI Calculator', tag: 'HLTH', desc: 'Metric & imperial scale', href: 'bmi-calculator.html', keywords: 'bmi body mass index weight height health scale' }
+    ];
 
     const DEFAULTS = {
       compound: { ciPrincipal: 10000, ciMonthly: 500, ciRate: 7, ciYears: 15 },
@@ -1475,15 +1623,15 @@
       window.__t = setTimeout(() => el.classList.remove('show'), 2000);
     }
 
-    function copyText(text) {
+    function copyText(text, toastMsg = 'Copied to clipboard') {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard')).catch(() => fallbackCopy(text));
+        navigator.clipboard.writeText(text).then(() => showToast(toastMsg)).catch(() => fallbackCopy(text, toastMsg));
       } else {
-        fallbackCopy(text);
+        fallbackCopy(text, toastMsg);
       }
     }
 
-    function fallbackCopy(text) {
+    function fallbackCopy(text, toastMsg = 'Copied to clipboard') {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
@@ -1492,11 +1640,115 @@
       ta.select();
       try {
         document.execCommand('copy');
-        showToast('Copied to clipboard');
+        showToast(toastMsg);
       } catch (e) {
         showToast('Could not copy automatically');
       }
       document.body.removeChild(ta);
+    }
+
+    function getChartTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        return {
+          contrib: '#6b655c',
+          accent: '#52b788',
+          warm: '#f59e0b',
+          legend: '#b8b2a6',
+          tick: '#a8a296',
+          grid: '#33302a',
+          border: '#201e1b'
+        };
+      }
+      return {
+        contrib: '#c8c1b4',
+        accent: '#1b4332',
+        warm: '#b45309',
+        legend: '#57534e',
+        tick: '#78716c',
+        grid: '#ece8df',
+        border: '#ffffff'
+      };
+    }
+
+    function buildShareUrl(tab) {
+      const base = (window.location.origin && window.location.origin !== 'null')
+        ? window.location.origin + window.location.pathname
+        : 'https://everydaytally.org/';
+      const params = new URLSearchParams();
+      params.set('c', CURRENCY_TO_CODE[state.currency] || 'USD');
+      if (tab === 'compound') {
+        params.set('p', document.getElementById('ciPrincipal').value);
+        params.set('m', document.getElementById('ciMonthly').value);
+        params.set('r', document.getElementById('ciRate').value);
+        params.set('y', document.getElementById('ciYears').value);
+      } else if (tab === 'loan') {
+        params.set('amt', document.getElementById('lnAmount').value);
+        params.set('r', document.getElementById('lnRate').value);
+        params.set('y', document.getElementById('lnYears').value);
+      } else if (tab === 'percent') {
+        params.set('pr', document.getElementById('pcPrice').value);
+        params.set('d', document.getElementById('pcDiscount').value);
+        params.set('t', document.getElementById('pcTax').value);
+        params.set('f', document.getElementById('pcFrom').value);
+        params.set('to', document.getElementById('pcTo').value);
+        params.set('x', document.getElementById('pcX').value);
+        params.set('y', document.getElementById('pcY').value);
+      } else if (tab === 'adsense') {
+        params.set('v', document.getElementById('adViews').value);
+        params.set('rpm', document.getElementById('adRpm').value);
+      }
+      return `${base}?${params.toString()}#${tab}`;
+    }
+
+    function setNumericParam(params, key, elId, minVal, maxVal) {
+      if (!params.has(key)) return false;
+      const n = parseFloat(params.get(key));
+      if (!Number.isFinite(n)) return false;
+      let clamped = n;
+      if (typeof minVal === 'number') clamped = Math.max(minVal, clamped);
+      if (typeof maxVal === 'number') clamped = Math.min(maxVal, clamped);
+      document.getElementById(elId).value = clamped;
+      return true;
+    }
+
+    function hydrateFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      if (![...params.keys()].length) return null;
+      const code = (params.get('c') || '').toUpperCase();
+      if (CODE_TO_CURRENCY[code]) {
+        state.currency = CODE_TO_CURRENCY[code];
+      }
+      const hashTab = window.location.hash.slice(1);
+      let target = ALLOWED_TABS.includes(hashTab) ? hashTab : null;
+      if (!target) {
+        if (params.has('amt')) target = 'loan';
+        else if (params.has('v') || params.has('rpm')) target = 'adsense';
+        else if (params.has('pr') || params.has('d') || params.has('f')) target = 'percent';
+        else if (params.has('p') || params.has('m')) target = 'compound';
+      }
+      if (target === 'compound') {
+        setNumericParam(params, 'p', 'ciPrincipal', 0);
+        setNumericParam(params, 'm', 'ciMonthly', 0);
+        setNumericParam(params, 'r', 'ciRate', 0, 20);
+        setNumericParam(params, 'y', 'ciYears', 1, 50);
+      } else if (target === 'loan') {
+        setNumericParam(params, 'amt', 'lnAmount', 0);
+        setNumericParam(params, 'r', 'lnRate', 0, 40);
+        setNumericParam(params, 'y', 'lnYears', 1, 50);
+      } else if (target === 'percent') {
+        setNumericParam(params, 'pr', 'pcPrice', 0);
+        setNumericParam(params, 'd', 'pcDiscount', 0, 100);
+        setNumericParam(params, 't', 'pcTax', 0, 50);
+        setNumericParam(params, 'f', 'pcFrom');
+        setNumericParam(params, 'to', 'pcTo');
+        setNumericParam(params, 'x', 'pcX');
+        setNumericParam(params, 'y', 'pcY');
+      } else if (target === 'adsense') {
+        setNumericParam(params, 'v', 'adViews', 0);
+        setNumericParam(params, 'rpm', 'adRpm', 0.5, 45);
+      }
+      return target;
     }
 
     function setTab(tab, updateHash = true) {
@@ -1568,21 +1820,22 @@
 
       const ctx = document.getElementById('compoundChart').getContext('2d');
       if (compoundChart) compoundChart.destroy();
+      const ct = getChartTheme();
       const chartMono = { family: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace', size: 11 };
       compoundChart = new Chart(ctx, {
         type: 'bar',
         data: {
           labels,
           datasets: [
-            { label: 'Contributions', data: contrib, backgroundColor: '#c8c1b4', borderRadius: 2 },
-            { label: 'Interest', data: interest, backgroundColor: '#1b4332', borderRadius: 2 }
+            { label: 'Contributions', data: contrib, backgroundColor: ct.contrib, borderRadius: 2 },
+            { label: 'Interest', data: interest, backgroundColor: ct.accent, borderRadius: 2 }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: { position: 'bottom', labels: { boxWidth: 12, color: '#57534e', font: chartMono } },
+            legend: { position: 'bottom', labels: { boxWidth: 12, color: ct.legend, font: chartMono } },
             tooltip: {
               titleFont: chartMono,
               bodyFont: chartMono,
@@ -1590,11 +1843,11 @@
             }
           },
           scales: {
-            x: { stacked: true, grid: { display: false }, ticks: { color: '#78716c', maxTicksLimit: 10, font: chartMono } },
+            x: { stacked: true, grid: { display: false }, ticks: { color: ct.tick, maxTicksLimit: 10, font: chartMono } },
             y: {
               stacked: true,
-              grid: { color: '#ece8df' },
-              ticks: { color: '#78716c', font: chartMono, callback: v => state.currency + (v >= 1000 ? (v / 1000).toFixed(0) + 'k' : v) }
+              grid: { color: ct.grid },
+              ticks: { color: ct.tick, font: chartMono, callback: v => state.currency + (v >= 1000 ? (v / 1000).toFixed(0) + 'k' : v) }
             }
           }
         }
@@ -1618,6 +1871,7 @@
 
       const ctx = document.getElementById('loanChart').getContext('2d');
       if (loanChart) loanChart.destroy();
+      const lt = getChartTheme();
       const loanMono = { family: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace', size: 11 };
       loanChart = new Chart(ctx, {
         type: 'doughnut',
@@ -1625,9 +1879,9 @@
           labels: ['Principal', 'Total Interest'],
           datasets: [{
             data: [Math.round(P), Math.round(totalInterest)],
-            backgroundColor: ['#1b4332', '#b45309'],
+            backgroundColor: [lt.accent, lt.warm],
             borderWidth: 2,
-            borderColor: '#ffffff'
+            borderColor: lt.border
           }]
         },
         options: {
@@ -1635,7 +1889,7 @@
           maintainAspectRatio: false,
           cutout: '64%',
           plugins: {
-            legend: { position: 'bottom', labels: { boxWidth: 12, color: '#57534e', font: loanMono } },
+            legend: { position: 'bottom', labels: { boxWidth: 12, color: lt.legend, font: loanMono } },
             tooltip: {
               titleFont: loanMono,
               bodyFont: loanMono,
@@ -1716,6 +1970,7 @@
       document.getElementById('yearNow').textContent = new Date().getFullYear();
 
       loadSavedCurrency();
+      const urlTab = hydrateFromUrl();
       const currencySelect = document.getElementById('currencySelect');
       currencySelect.value = state.currency;
       syncCurrencyPrefixes();
@@ -1779,6 +2034,141 @@
       document.getElementById('resetPercentBtn').addEventListener('click', () => resetGroup('percent'));
       document.getElementById('resetAdBtn').addEventListener('click', () => resetGroup('adsense'));
 
+      document.getElementById('shareCompoundBtn').addEventListener('click', () => copyText(buildShareUrl('compound'), 'Scenario link copied'));
+      document.getElementById('shareLoanBtn').addEventListener('click', () => copyText(buildShareUrl('loan'), 'Scenario link copied'));
+      document.getElementById('sharePercentBtn').addEventListener('click', () => copyText(buildShareUrl('percent'), 'Scenario link copied'));
+      document.getElementById('shareAdBtn').addEventListener('click', () => copyText(buildShareUrl('adsense'), 'Scenario link copied'));
+
+      window.addEventListener('et-theme-change', () => {
+        updateCompound();
+        updateLoan();
+      });
+
+      // Quick-jump calculator search
+      const searchInput = document.getElementById('calcSearch');
+      const searchList = document.getElementById('calcSearchList');
+      const quickJumpBox = document.getElementById('quickJump');
+      let searchMatches = [];
+      let searchIndex = -1;
+
+      function closeSearch() {
+        searchList.classList.add('hidden');
+        searchInput.setAttribute('aria-expanded', 'false');
+        searchIndex = -1;
+      }
+
+      function activateItem(item) {
+        if (!item) return;
+        closeSearch();
+        searchInput.value = '';
+        if (item.tab) {
+          setTab(item.tab);
+          const targetEl = document.getElementById('panel-' + item.tab);
+          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (item.href) {
+          window.location.href = item.href;
+        }
+      }
+
+      function highlightSearchItem() {
+        const items = searchList.querySelectorAll('.quick-jump-item');
+        items.forEach((el, idx) => {
+          el.classList.toggle('is-active', idx === searchIndex);
+          el.setAttribute('aria-selected', idx === searchIndex ? 'true' : 'false');
+        });
+        if (searchIndex >= 0 && items[searchIndex]) {
+          items[searchIndex].scrollIntoView({ block: 'nearest' });
+        }
+      }
+
+      function renderSearch(query) {
+        const q = query.trim().toLowerCase();
+        searchMatches = q
+          ? CALC_CATALOG.filter(item => (`${item.title} ${item.tag} ${item.desc} ${item.keywords}`).toLowerCase().includes(q))
+          : CALC_CATALOG.slice();
+        while (searchList.firstChild) searchList.removeChild(searchList.firstChild);
+        if (!searchMatches.length) {
+          const empty = document.createElement('li');
+          empty.className = 'quick-jump-empty';
+          empty.textContent = 'No matching calculators';
+          searchList.appendChild(empty);
+          searchIndex = -1;
+        } else {
+          searchMatches.forEach((item, idx) => {
+            const li = document.createElement('li');
+            li.className = 'quick-jump-item';
+            li.setAttribute('role', 'option');
+            li.setAttribute('aria-selected', 'false');
+
+            const left = document.createElement('span');
+            left.className = 'quick-jump-left';
+            const tag = document.createElement('span');
+            tag.className = 'quick-jump-tag';
+            tag.textContent = item.tag;
+            const title = document.createElement('span');
+            title.className = 'quick-jump-title';
+            title.textContent = item.title;
+            left.appendChild(tag);
+            left.appendChild(title);
+
+            const meta = document.createElement('span');
+            meta.className = 'quick-jump-meta';
+            meta.textContent = item.desc;
+
+            li.appendChild(left);
+            li.appendChild(meta);
+            li.addEventListener('mouseenter', () => {
+              searchIndex = idx;
+              highlightSearchItem();
+            });
+            li.addEventListener('click', () => activateItem(item));
+            searchList.appendChild(li);
+          });
+          searchIndex = 0;
+          highlightSearchItem();
+        }
+        searchList.classList.remove('hidden');
+        searchInput.setAttribute('aria-expanded', 'true');
+      }
+
+      searchInput.addEventListener('focus', () => renderSearch(searchInput.value));
+      searchInput.addEventListener('input', () => renderSearch(searchInput.value));
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (searchMatches.length) {
+            searchIndex = (searchIndex + 1) % searchMatches.length;
+            highlightSearchItem();
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (searchMatches.length) {
+            searchIndex = (searchIndex - 1 + searchMatches.length) % searchMatches.length;
+            highlightSearchItem();
+          }
+        } else if (e.key === 'Enter') {
+          if (searchIndex >= 0 && searchMatches[searchIndex]) {
+            e.preventDefault();
+            activateItem(searchMatches[searchIndex]);
+          }
+        } else if (e.key === 'Escape') {
+          closeSearch();
+          searchInput.blur();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!quickJumpBox.contains(e.target)) closeSearch();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        e.preventDefault();
+        searchInput.focus();
+      });
+
       document.getElementById('copyCompoundBtn').addEventListener('click', () => {
         copyText(`Compound Interest — Final balance: ${document.getElementById('ciTotalOut').textContent} (Put in: ${document.getElementById('ciContribOut').textContent}, Interest: ${document.getElementById('ciInterestOut').textContent})`);
       });
@@ -1796,8 +2186,9 @@
       });
 
       const initialHash = window.location.hash.slice(1);
-      if (ALLOWED_TABS.includes(initialHash)) {
-        setTab(initialHash, false);
+      const startTab = urlTab || (ALLOWED_TABS.includes(initialHash) ? initialHash : null);
+      if (startTab) {
+        setTab(startTab, false);
       } else {
         updateCompound();
         updateLoan();

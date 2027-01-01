@@ -96,6 +96,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8639192798723707" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="styles.css" />
+  <script src="theme.js"></script>
 </head>
 <body>
     <header class="et-masthead">
@@ -105,13 +106,16 @@
         <span class="et-brand-name">everyday<span>tally</span>.</span>
         <span class="et-brand-note">Simple tools for everyday numbers</span>
       </a>
-      <select id="currencySelect" class="currency-select" aria-label="Currency">
-        <option value="$">USD ($)</option>
-        <option value="RM ">MYR (RM)</option>
-        <option value="€">EUR (€)</option>
-        <option value="£">GBP (£)</option>
-        <option value="S$">SGD (S$)</option>
-      </select>
+      <div class="et-masthead-actions">
+        <select id="currencySelect" class="currency-select" aria-label="Currency">
+          <option value="$">USD ($)</option>
+          <option value="RM ">MYR (RM)</option>
+          <option value="€">EUR (€)</option>
+          <option value="£">GBP (£)</option>
+          <option value="S$">SGD (S$)</option>
+        </select>
+        <button type="button" id="themeToggleBtn" class="et-theme-btn" aria-pressed="false" title="Toggle Evening Desk dark mode">&#9790; Dark</button>
+      </div>
     </div>
   </header>
 
@@ -138,7 +142,10 @@
           <h1 class="panel-title">ROI &amp; Annualized Return Calculator</h1>
           <p class="panel-sub">Compare two investments fairly by seeing both total profit percentage and yearly CAGR.</p>
         </div>
-        <button type="button" id="copyBtn" class="copy-btn">Copy summary</button>
+        <div class="et-head-actions">
+          <button type="button" id="shareBtn" class="copy-btn">Copy link</button>
+          <button type="button" id="copyBtn" class="copy-btn">Copy summary</button>
+        </div>
       </div>
       
       <div class="grid-3">
@@ -151,6 +158,20 @@
         <div class="result-cell"><div class="result-label">Net Profit / Loss</div><div id="roiProfit" class="result-val">$0</div></div>
         <div class="result-cell warm"><div class="result-label">Annualized (CAGR)</div><div id="roiCagr" class="result-val">0%</div></div>
       </div>
+      <div class="et-breakdown" aria-label="Capital vs gain or loss breakdown">
+        <div class="et-bar-head">
+          <span class="et-bar-title">Return Breakdown</span>
+          <span id="roiBarNote" class="et-bar-note">Original capital vs. return</span>
+        </div>
+        <div class="et-bar-track">
+          <div id="roiBarBase" class="et-bar-seg et-seg--stone" style="width:60%"></div>
+          <div id="roiBarDelta" class="et-bar-seg et-seg--accent" style="width:40%"></div>
+        </div>
+        <div class="et-bar-legend">
+          <span class="et-legend-item"><span class="et-dot et-dot--stone"></span><span id="roiLblBase">Invested</span> <span id="roiPctBase" class="et-legend-val">0%</span></span>
+          <span class="et-legend-item"><span id="roiDotDelta" class="et-dot et-dot--accent"></span><span id="roiLblDelta">Profit</span> <span id="roiPctDelta" class="et-legend-val">0%</span></span>
+        </div>
+      </div>
       <div class="formula-note">Formulas: <code>ROI = (Final − Invested) ÷ Invested × 100</code> and <code>CAGR = (Final ÷ Invested)^(1/Years) − 1</code>.</div>
     
       <section class="notes-section" aria-label="Frequently asked questions">
@@ -159,7 +180,7 @@
       <details class="faq-item" open><summary>Why does annualized return (CAGR) matter more than total ROI?</summary><p>A 50% total gain sounds impressive, yet earning 50% over 1 year is far stronger than earning 50% over 10 years (which is only about 4.1% per year). CAGR puts different time horizons on an apples-to-apples scale.</p></details>
       <details class="faq-item"><summary>Can I enter a loss?</summary><p>Yes. If the final value is lower than the amount invested, both Net Profit and ROI will show negative values.</p></details>
     
-        <details class="faq-item"><summary>Comparing a lump sum vs. monthly deposits?</summary><p>Project recurring monthly investing on our <a href="/" style="color:#1b4332;font-weight:600;">Compound Interest Calculator</a>, or work backward with the <a href="savings-goal.html" style="color:#1b4332;font-weight:600;">Savings Goal Calculator</a>.</p></details>
+        <details class="faq-item"><summary>Comparing a lump sum vs. monthly deposits?</summary><p>Project recurring monthly investing on our <a href="/" style="color:var(--accent);font-weight:600;">Compound Interest Calculator</a>, or work backward with the <a href="savings-goal.html" style="color:var(--accent);font-weight:600;">Savings Goal Calculator</a>.</p></details>
         </section>
     </section>
   </main>
@@ -178,7 +199,11 @@
   <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
 
   <script>
+    const CUR_KEY = 'et_currency';
+    const CUR_TO_CODE = { '$': 'USD', 'RM ': 'MYR', '€': 'EUR', '£': 'GBP', 'S$': 'SGD' };
+    const CODE_TO_CUR = { USD: '$', MYR: 'RM ', EUR: '€', GBP: '£', SGD: 'S$' };
     let cur = '$';
+    try { const s = localStorage.getItem(CUR_KEY); if (s && CUR_TO_CODE[s]) cur = s; } catch (e) {}
     function fmt(num, dec = 0) {
       if (!Number.isFinite(num)) num = 0;
       return (num < 0 ? '−' : '') + cur + Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
@@ -190,29 +215,68 @@
       clearTimeout(window.__t);
       window.__t = setTimeout(() => el.classList.remove('show'), 2000);
     }
-    function copyText(text) {
+    function copyText(text, msg = 'Copied to clipboard') {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard')).catch(() => fallbackCopy(text));
-      } else fallbackCopy(text);
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else fallbackCopy(text, msg);
     }
-    function fallbackCopy(text) {
+    function fallbackCopy(text, msg = 'Copied to clipboard') {
       const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); showToast('Copied to clipboard'); } catch (e) { showToast('Select text manually'); }
+      try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('Select text manually'); }
       document.body.removeChild(ta);
     }
+    function setParam(p, k, id, min, max) {
+      if (!p.has(k)) return;
+      let v = parseFloat(p.get(k));
+      if (!Number.isFinite(v)) return;
+      if (typeof min === 'number') v = Math.max(min, v);
+      if (typeof max === 'number') v = Math.min(max, v);
+      document.getElementById(id).value = v;
+    }
+    (function hydrate() {
+      const p = new URLSearchParams(window.location.search);
+      const code = (p.get('c') || '').toUpperCase();
+      if (CODE_TO_CUR[code]) cur = CODE_TO_CUR[code];
+      setParam(p, 'in', 'roiInit', 0);
+      setParam(p, 'fn', 'roiFinal', 0);
+      setParam(p, 'y', 'roiYears', 0.1, 100);
+    })();
     document.getElementById('yearNow').textContent = new Date().getFullYear();
-    document.getElementById('currencySelect').addEventListener('change', (e) => { cur = e.target.value; calc(); });
+    const curSel = document.getElementById('currencySelect');
+    curSel.value = cur;
+    curSel.addEventListener('change', (e) => {
+      cur = e.target.value;
+      try { localStorage.setItem(CUR_KEY, cur); } catch (err) {}
+      calc();
+    });
     
     function calc() {
       const init = Math.max(0, parseFloat(document.getElementById('roiInit').value) || 0);
       const fin = Math.max(0, parseFloat(document.getElementById('roiFinal').value) || 0);
       const years = Math.max(0.05, parseFloat(document.getElementById('roiYears').value) || 1);
       const profit = fin - init;
+      const barBase = document.getElementById('roiBarBase');
+      const barDelta = document.getElementById('roiBarDelta');
+      const dotDelta = document.getElementById('roiDotDelta');
+      const lblBase = document.getElementById('roiLblBase');
+      const lblDelta = document.getElementById('roiLblDelta');
+      const pctBase = document.getElementById('roiPctBase');
+      const pctDelta = document.getElementById('roiPctDelta');
+      const barNote = document.getElementById('roiBarNote');
       if (init === 0) {
         document.getElementById('roiPct').textContent = 'N/A';
         document.getElementById('roiProfit').textContent = fmt(profit, 0);
         document.getElementById('roiCagr').textContent = 'N/A';
+        barBase.style.width = '0%';
+        barDelta.style.width = fin > 0 ? '100%' : '0%';
+        barDelta.className = 'et-bar-seg et-seg--accent';
+        dotDelta.className = 'et-dot et-dot--accent';
+        lblBase.textContent = 'Invested';
+        lblDelta.textContent = 'Return';
+        pctBase.textContent = '0%';
+        pctDelta.textContent = fin > 0 ? '100%' : '0%';
+        barNote.textContent = 'Enter an initial amount above 0';
         return;
       }
       const roi = (profit / init) * 100;
@@ -220,8 +284,45 @@
       document.getElementById('roiPct').textContent = (roi >= 0 ? '+' : '') + roi.toFixed(2) + '%';
       document.getElementById('roiProfit').textContent = fmt(profit, 0);
       document.getElementById('roiCagr').textContent = (cagr >= 0 ? '+' : '') + cagr.toFixed(2) + '%/yr';
+      if (profit >= 0) {
+        const denom = fin > 0 ? fin : 1;
+        const pBase = (init / denom) * 100;
+        const pGain = (profit / denom) * 100;
+        barBase.style.width = pBase.toFixed(1) + '%';
+        barDelta.style.width = pGain.toFixed(1) + '%';
+        barDelta.className = 'et-bar-seg et-seg--accent';
+        dotDelta.className = 'et-dot et-dot--accent';
+        lblBase.textContent = 'Invested';
+        lblDelta.textContent = 'Profit';
+        pctBase.textContent = Math.round(pBase) + '%';
+        pctDelta.textContent = Math.round(pGain) + '%';
+        barNote.textContent = `${fmt(init, 0)} grew to ${fmt(fin, 0)}`;
+      } else {
+        const loss = Math.abs(profit);
+        const pLeft = (fin / init) * 100;
+        const pLoss = (loss / init) * 100;
+        barBase.style.width = pLeft.toFixed(1) + '%';
+        barDelta.style.width = pLoss.toFixed(1) + '%';
+        barDelta.className = 'et-bar-seg et-seg--danger';
+        dotDelta.className = 'et-dot et-dot--danger';
+        lblBase.textContent = 'Remaining';
+        lblDelta.textContent = 'Loss';
+        pctBase.textContent = Math.round(pLeft) + '%';
+        pctDelta.textContent = Math.round(pLoss) + '%';
+        barNote.textContent = `${fmt(loss, 0)} lost from ${fmt(init, 0)}`;
+      }
     }
     ['roiInit','roiFinal','roiYears'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+    document.getElementById('shareBtn').addEventListener('click', () => {
+      const base = (window.location.origin && window.location.origin !== 'null') ? window.location.origin + window.location.pathname : 'https://everydaytally.org/roi-calculator.html';
+      const p = new URLSearchParams({
+        in: document.getElementById('roiInit').value,
+        fn: document.getElementById('roiFinal').value,
+        y: document.getElementById('roiYears').value,
+        c: CUR_TO_CODE[cur] || 'USD'
+      });
+      copyText(`${base}?${p.toString()}`, 'Scenario link copied');
+    });
     document.getElementById('copyBtn').addEventListener('click', () => copyText(`ROI: ${document.getElementById('roiPct').textContent} | Profit: ${document.getElementById('roiProfit').textContent} | Annualized: ${document.getElementById('roiCagr').textContent}`));
     
     calc();
