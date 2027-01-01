@@ -1,12 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="google-site-verification" content="5unMwfFfhpNmuynWJIul8D0esvsNcZUxgCc_HeOCJAs" />
   <meta charset="UTF-8" />
+  <meta name="google-site-verification" content="5unMwfFfhpNmuynWJIul8D0esvsNcZUxgCc_HeOCJAs" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Online Calculators: Compound Interest, Loan & % — everydaytally.org</title>
+  <title>Free Online Calculators: Compound Interest, Loan &amp; % — everydaytally.org</title>
   <meta name="description" content="Fast, no-clutter calculators for compound interest, home loans, discounts, percentages, and website ad revenue. Runs locally in your browser." />
+  <link rel="canonical" href="https://everydaytally.org/" />
+  <meta property="og:title" content="Free Online Calculators: Compound Interest, Loan &amp; % — everydaytally.org" />
+  <meta property="og:description" content="Free, fast calculators for compound interest, home loans, discounts, percentages, and website ad revenue." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://everydaytally.org/" />
+  <meta property="og:image" content="https://everydaytally.org/og-image.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8639192798723707" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "everydaytally.org",
+    "url": "https://everydaytally.org/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Free browser-based calculators for compound interest, fixed-rate loans and mortgages, discounts and percentages, and display ad revenue estimates.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
   <style>
     :root {
       --bg: #f6f4ef;
@@ -27,6 +48,7 @@
       --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --shadow-paper: 0 1px 2px rgba(28, 25, 23, 0.05), 0 6px 18px rgba(28, 25, 23, 0.03);
     }
 
     * { box-sizing: border-box; }
@@ -34,15 +56,30 @@
     body {
       margin: 0;
       font-family: var(--sans);
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(28, 25, 23, 0.045) 1px, transparent 0);
+      background-size: 20px 20px;
       color: var(--ink);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Header / Masthead */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Masthead */
     .masthead {
       background: var(--surface);
+      border-top: 3px solid var(--accent);
       border-bottom: 1px solid var(--border);
     }
     .masthead-inner {
@@ -64,7 +101,7 @@
     }
     .brand-name {
       font-family: var(--serif);
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
@@ -72,6 +109,8 @@
     .brand-note {
       font-size: 0.82rem;
       color: var(--ink-faint);
+      padding-left: 10px;
+      border-left: 1px solid var(--border);
     }
     .header-controls {
       display: flex;
@@ -94,7 +133,7 @@
       outline-offset: 1px;
     }
 
-    /* Underline Tabs */
+    /* Numbered Ledger Tabs */
     .nav-bar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -104,7 +143,7 @@
       margin: 0 auto;
       padding: 0 20px;
       display: flex;
-      gap: 6px;
+      gap: 4px;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -122,21 +161,107 @@
       color: var(--ink-muted);
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
       transition: color 0.15s, border-color 0.15s;
     }
+    .tab-num {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--ink-faint);
+      letter-spacing: 0.02em;
+    }
     .tab-btn:hover { color: var(--ink); }
+    .tab-btn:hover .tab-num { color: var(--accent-mid); }
     .tab-btn[aria-selected="true"] {
       color: var(--accent);
       border-bottom-color: var(--accent);
       font-weight: 600;
+    }
+    .tab-btn[aria-selected="true"] .tab-num {
+      color: var(--warm);
     }
 
     /* Main Container */
     .container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 28px 20px 48px;
+      padding: 26px 20px 48px;
     }
+
+    /* Editorial Hero Strip */
+    .hero-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 3px double var(--border-strong);
+    }
+    .hero-copy {
+      max-width: 620px;
+    }
+    .hero-kicker {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .hero-sub {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+    .colophon-box {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-paper);
+      overflow: hidden;
+    }
+    .colophon-cell {
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .colophon-cell + .colophon-cell {
+      border-left: 1px solid var(--border);
+    }
+    .colophon-val {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .colophon-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-faint);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
     .layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 310px;
@@ -145,6 +270,8 @@
     }
     @media (max-width: 860px) {
       .layout { grid-template-columns: 1fr; }
+      .hero-title { font-size: 1.65rem; }
+      .colophon-box { width: 100%; grid-template-columns: repeat(3, 1fr); }
     }
 
     /* Cards & Typography */
@@ -153,6 +280,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 26px 28px;
+      box-shadow: var(--shadow-paper);
     }
     @media (max-width: 560px) {
       .panel { padding: 20px 18px; }
@@ -165,13 +293,13 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding-bottom: 18px;
+      padding-bottom: 16px;
       margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 3px double var(--border-strong);
     }
     .panel-title {
       font-family: var(--serif);
-      font-size: 1.55rem;
+      font-size: 1.48rem;
       font-weight: 700;
       margin: 0;
       line-height: 1.25;
@@ -181,6 +309,12 @@
       font-size: 0.9rem;
       color: var(--ink-muted);
       margin: 4px 0 0;
+    }
+    .head-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
     }
     .copy-btn {
       font-family: var(--sans);
@@ -196,6 +330,22 @@
     .copy-btn:hover {
       border-color: var(--ink);
       color: var(--ink);
+    }
+    .reset-btn {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-faint);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .reset-btn:hover {
+      color: var(--ink);
+      border-color: var(--border);
+      background: var(--surface-soft);
     }
 
     /* Form Controls */
@@ -219,6 +369,8 @@
       color: var(--ink-muted);
       margin-bottom: 6px;
     }
+    .field-spaced { margin-bottom: 12px; }
+    .grid-tight { gap: 10px; }
     .label-row {
       display: flex;
       justify-content: space-between;
@@ -288,12 +440,8 @@
       .results-strip { grid-template-columns: 1fr; }
       .result-cell + .result-cell { border-left: none !important; border-top: 1px solid var(--border); }
     }
-    .result-cell {
-      padding: 15px 16px;
-    }
-    .result-cell + .result-cell {
-      border-left: 1px solid var(--border);
-    }
+    .result-cell { padding: 15px 16px; }
+    .result-cell + .result-cell { border-left: 1px solid var(--border); }
     .result-cell.highlight { background: var(--accent-soft); }
     .result-cell.warm { background: var(--warm-soft); }
     .result-label {
@@ -342,16 +490,19 @@
       margin-top: 12px;
       border-top: 1px solid var(--border);
     }
+    .inline-result-spaced { margin-bottom: 18px; }
+    .align-right { text-align: right; }
     .mono-big {
       font-family: var(--serif);
       font-size: 1.25rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
+    .mono-save { font-size: 1.05rem; }
     .text-pos { color: var(--accent); }
     .text-neg { color: var(--danger); }
 
-    /* Formula note & FAQ article */
+    /* Formula note */
     .formula-note {
       margin-top: 16px;
       padding: 12px 14px;
@@ -366,8 +517,113 @@
       color: var(--ink);
     }
 
+    /* Full Calculator Directory */
+    .directory-section {
+      margin-top: 26px;
+    }
+    .directory-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-paper);
+    }
+    @media (max-width: 560px) {
+      .directory-card { padding: 18px; }
+    }
+    .directory-head {
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 3px double var(--border-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .directory-head h2 {
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      margin: 0;
+    }
+    .directory-head span {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    @media (max-width: 640px) {
+      .dir-grid { grid-template-columns: 1fr; gap: 18px; }
+    }
+    .dir-group-title {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--warm);
+      margin: 0 0 8px;
+    }
+    .dir-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+    .dir-list li {
+      border-bottom: 1px dashed var(--border);
+    }
+    .dir-list li:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+    .dir-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 4px;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.14s, padding-left 0.14s;
+    }
+    .dir-link:hover {
+      background: var(--surface-soft);
+      padding-left: 8px;
+    }
+    .dir-title {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .dir-link:hover .dir-title { color: var(--ink); }
+    .dir-desc {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+    .dir-arrow {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--ink-faint);
+      flex-shrink: 0;
+      transition: transform 0.14s, color 0.14s;
+    }
+    .dir-link:hover .dir-arrow {
+      transform: translateX(3px);
+      color: var(--accent);
+    }
+
+    /* FAQ Notes Section */
     .notes-section {
-      margin-top: 24px;
+      margin-top: 26px;
       padding-top: 22px;
       border-top: 1px solid var(--border);
     }
@@ -410,6 +666,7 @@
       border-radius: var(--radius);
       padding: 20px;
       margin-bottom: 20px;
+      box-shadow: var(--shadow-paper);
     }
     .side-card h3 {
       font-family: var(--serif);
@@ -443,6 +700,17 @@
       text-underline-offset: 2px;
     }
     .example-btn:hover { color: var(--ink); }
+    .side-link {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .side-link:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
     .example-desc {
       display: block;
       color: var(--ink-muted);
@@ -452,11 +720,28 @@
     .side-note {
       font-size: 0.84rem;
       color: var(--ink-muted);
-      margin: 0;
+      margin: 0 0 12px;
       line-height: 1.55;
     }
+    .side-meta-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .side-meta-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+    .side-meta-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
 
-    /* Quiet AdSense containers (hidden until user enables Preview OR pastes real AdSense tags) */
+    /* Quiet AdSense containers */
     .ad-unit {
       display: none;
       text-align: center;
@@ -473,9 +758,7 @@
       flex-direction: column;
       gap: 3px;
     }
-    body.show-ad-guides .ad-unit {
-      display: flex;
-    }
+    body.show-ad-guides .ad-unit { display: flex; }
     .ad-top { min-height: 90px; margin-bottom: 22px; }
     .ad-mid { min-height: 96px; margin-top: 22px; }
     .ad-side { min-height: 250px; margin-bottom: 20px; }
@@ -504,89 +787,30 @@
       gap: 16px;
       align-items: center;
     }
-    .footer-links button {
-      background: none;
-      border: none;
-      padding: 0;
-      font-family: var(--sans);
-      font-size: 0.82rem;
+    .footer-links a {
       color: var(--ink-muted);
-      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.82rem;
     }
-    .footer-links button:hover {
+    .footer-links a:hover {
       color: var(--ink);
       text-decoration: underline;
       text-underline-offset: 2px;
     }
     .footer-links button.subtle-toggle {
-      color: var(--ink-faint);
-      font-size: 0.76rem;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(28, 25, 23, 0.48);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 50;
-    }
-    .modal-backdrop.hidden { display: none; }
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      max-width: 520px;
-      width: 100%;
-      padding: 24px 26px;
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-    .modal-head h3 {
-      font-family: var(--serif);
-      font-size: 1.25rem;
-      margin: 0;
-    }
-    .modal-close {
       background: none;
       border: none;
-      font-size: 1.3rem;
-      color: var(--ink-muted);
-      cursor: pointer;
-      line-height: 1;
-    }
-    .modal-body {
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-      line-height: 1.65;
-    }
-    .modal-body p { margin: 0 0 10px; }
-    .modal-body p:last-child { margin-bottom: 0; }
-    .modal-foot {
-      margin-top: 18px;
-      text-align: right;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: var(--radius);
-      padding: 8px 16px;
+      padding: 0;
       font-family: var(--sans);
-      font-size: 0.85rem;
-      font-weight: 500;
+      color: var(--ink-faint);
+      font-size: 0.76rem;
       cursor: pointer;
     }
-    .btn-primary:hover { background: var(--accent-mid); }
+    .footer-links button.subtle-toggle:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
 
     /* Toast */
     .toast {
@@ -609,37 +833,17 @@
       transform: translateY(0);
     }
   </style>
-  <link rel="canonical" href="https://everydaytally.org/" />
-  <meta property="og:title" content="Free Online Calculators: Compound Interest, Loan & % — everydaytally.org" />
-  <meta property="og:description" content="Free, fast calculators for compound interest, home loans, discounts, percentages, and website ad revenue." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://everydaytally.org/" />
-  <meta property="og:image" content="https://everydaytally.org/og-image.png" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "everydaytally.org",
-    "url": "https://everydaytally.org/",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "All",
-    "description": "Free browser-based calculators for compound interest, fixed-rate loans and mortgages, discounts and percentages, and display ad revenue estimates.",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-  }
-  </script>
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8639192798723707" crossorigin="anonymous"></script>  
 </head>
 <body>
 
   <header class="masthead">
     <div class="masthead-inner">
-      <a href="#top" id="homeLink" class="brand">
+      <a href="/" id="homeLink" class="brand">
         <span class="brand-name">everyday<span>tally</span>.</span>
         <span class="brand-note">Simple tools for everyday numbers</span>
       </a>
       <div class="header-controls">
-        <label for="currencySelect" class="sr-only" style="position:absolute;left:-9999px;">Currency</label>
+        <label for="currencySelect" class="sr-only">Currency</label>
         <select id="currencySelect" class="currency-select" aria-label="Currency">
           <option value="$">USD ($)</option>
           <option value="RM ">MYR (RM)</option>
@@ -653,10 +857,10 @@
 
   <nav class="nav-bar" aria-label="Calculator tools">
     <div class="nav-inner">
-      <button type="button" role="tab" aria-selected="true" data-tab="compound" class="tab-btn">Compound Interest</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="loan" class="tab-btn">Loan &amp; Mortgage</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="percent" class="tab-btn">Discount &amp; %</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="adsense" class="tab-btn">Ad Revenue</button>
+      <button type="button" role="tab" aria-selected="true" data-tab="compound" class="tab-btn"><span class="tab-num">01</span> Compound Interest</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="loan" class="tab-btn"><span class="tab-num">02</span> Loan &amp; Mortgage</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="percent" class="tab-btn"><span class="tab-num">03</span> Discount &amp; %</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="adsense" class="tab-btn"><span class="tab-num">04</span> Ad Revenue</button>
     </div>
   </nav>
 
@@ -667,6 +871,28 @@
       <span>Advertisement · Top Responsive (728 × 90)</span>
     </div>
 
+    <section class="hero-strip" aria-label="Overview">
+      <div class="hero-copy">
+        <div class="hero-kicker">Everyday Tally &middot; Pocket Ledger</div>
+        <h1 class="hero-title">Quiet calculators for everyday numbers.</h1>
+        <p class="hero-sub">Four interactive desks below, plus ten focused single-purpose tools. Everything computes locally in your browser—no accounts, no pop-ups.</p>
+      </div>
+      <div class="colophon-box" aria-label="Site facts">
+        <div class="colophon-cell">
+          <div class="colophon-val">11</div>
+          <div class="colophon-label">Tools</div>
+        </div>
+        <div class="colophon-cell">
+          <div class="colophon-val">0</div>
+          <div class="colophon-label">Trackers</div>
+        </div>
+        <div class="colophon-cell">
+          <div class="colophon-val">Local</div>
+          <div class="colophon-label">JS Math</div>
+        </div>
+      </div>
+    </section>
+
     <div class="layout">
       <!-- Primary Column -->
       <div>
@@ -675,10 +901,13 @@
         <section id="panel-compound" class="panel">
           <div class="panel-head">
             <div>
-              <h1 class="panel-title">Compound Interest Calculator</h1>
+              <h2 class="panel-title">Compound Interest Calculator</h2>
               <p class="panel-sub">See how regular monthly savings grow when interest compounds over time.</p>
             </div>
-            <button type="button" id="copyCompoundBtn" class="copy-btn">Copy summary</button>
+            <div class="head-actions">
+              <button type="button" id="resetCompoundBtn" class="reset-btn">Reset</button>
+              <button type="button" id="copyCompoundBtn" class="copy-btn">Copy summary</button>
+            </div>
           </div>
 
           <div class="grid-2">
@@ -737,7 +966,10 @@
               <h2 class="panel-title">Loan &amp; Mortgage Calculator</h2>
               <p class="panel-sub">Work out fixed monthly repayments and how much goes to interest over the full term.</p>
             </div>
-            <button type="button" id="copyLoanBtn" class="copy-btn">Copy summary</button>
+            <div class="head-actions">
+              <button type="button" id="resetLoanBtn" class="reset-btn">Reset</button>
+              <button type="button" id="copyLoanBtn" class="copy-btn">Copy summary</button>
+            </div>
           </div>
 
           <div class="grid-3">
@@ -786,16 +1018,19 @@
               <h2 class="panel-title">Discount &amp; Percentage Calculator</h2>
               <p class="panel-sub">Quick checks for sale prices, tax, percentage jumps, and everyday ratios.</p>
             </div>
+            <div class="head-actions">
+              <button type="button" id="resetPercentBtn" class="reset-btn">Reset</button>
+            </div>
           </div>
 
           <div class="grid-2">
             <div class="sub-box">
               <h3>Price after discount &amp; tax</h3>
-              <div class="field" style="margin-bottom:12px;">
+              <div class="field field-spaced">
                 <label for="pcPrice">Original price</label>
                 <input id="pcPrice" type="number" min="0" step="1" value="120" />
               </div>
-              <div class="grid-2" style="gap:10px;">
+              <div class="grid-2 grid-tight">
                 <div class="field">
                   <label for="pcDiscount">Discount (%)</label>
                   <input id="pcDiscount" type="number" min="0" max="100" step="1" value="25" />
@@ -810,16 +1045,16 @@
                   <div class="result-label">You pay</div>
                   <div id="pcFinalOut" class="mono-big">$0.00</div>
                 </div>
-                <div style="text-align:right;">
+                <div class="align-right">
                   <div class="result-label">Saved</div>
-                  <div id="pcSaveOut" class="mono-big text-pos" style="font-size:1.05rem;">$0.00</div>
+                  <div id="pcSaveOut" class="mono-big mono-save text-pos">$0.00</div>
                 </div>
               </div>
             </div>
 
             <div class="sub-box">
               <h3>Percentage change</h3>
-              <div class="grid-2" style="gap:10px;">
+              <div class="grid-2 grid-tight">
                 <div class="field">
                   <label for="pcFrom">From</label>
                   <input id="pcFrom" type="number" step="1" value="80" />
@@ -829,13 +1064,13 @@
                   <input id="pcTo" type="number" step="1" value="100" />
                 </div>
               </div>
-              <div class="inline-result" style="margin-bottom:18px;">
+              <div class="inline-result inline-result-spaced">
                 <span class="result-label">Change</span>
                 <span id="pcChangeOut" class="mono-big text-pos">+25.00%</span>
               </div>
 
               <h3>What is X% of Y?</h3>
-              <div class="grid-2" style="gap:10px;">
+              <div class="grid-2 grid-tight">
                 <div class="field">
                   <label for="pcX">Percent (%)</label>
                   <input id="pcX" type="number" step="1" value="15" />
@@ -860,7 +1095,10 @@
               <h2 class="panel-title">Website Ad Revenue Estimator</h2>
               <p class="panel-sub">Rough ballparks for display ad earnings based on monthly pageviews and RPM.</p>
             </div>
-            <button type="button" id="copyAdBtn" class="copy-btn">Copy summary</button>
+            <div class="head-actions">
+              <button type="button" id="resetAdBtn" class="reset-btn">Reset</button>
+              <button type="button" id="copyAdBtn" class="copy-btn">Copy summary</button>
+            </div>
           </div>
 
           <div class="grid-2">
@@ -907,6 +1145,118 @@
           <span>Advertisement · In-Content Responsive</span>
         </div>
 
+        <!-- Full Calculator Directory -->
+        <section id="directory" class="directory-section" aria-label="All standalone calculators">
+          <div class="directory-card">
+            <div class="directory-head">
+              <h2>All 10 standalone calculators</h2>
+              <span>Index &middot; Zero sign-up</span>
+            </div>
+            <div class="dir-grid">
+              <div>
+                <h3 class="dir-group-title">Money &amp; Planning</h3>
+                <ul class="dir-list">
+                  <li>
+                    <a href="savings-goal.html" class="dir-link">
+                      <span>
+                        <span class="dir-title">Savings Goal</span>
+                        <span class="dir-desc">Monthly deposit to hit a target</span>
+                      </span>
+                      <span class="dir-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="freelance-rate.html" class="dir-link">
+                      <span>
+                        <span class="dir-title">Freelance Rate</span>
+                        <span class="dir-desc">Hourly &amp; day rate after tax &amp; time off</span>
+                      </span>
+                      <span class="dir-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="roi-calculator.html" class="dir-link">
+                      <span>
+                        <span class="dir-title">ROI &amp; CAGR</span>
+                        <span class="dir-desc">Total return &amp; annualized growth</span>
+                      </span>
+                      <span class="dir-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="loan-payoff.html" class="dir-link">
+                      <span>
+                        <span class="dir-title">Extra Loan Payment</span>
+                        <span class="dir-desc">Interest &amp; months saved</span>
+                      </span>
+                      <span class="dir-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="dir-group-title">Everyday &amp; Converters</h3>
+                <ul class="dir-list">
+                  <li>
+                    <a href="calculator.html" class="dir-link">
+                      <span>
+                        <span class="dir-title">Standard Calculator</span>
+                        <span class="dir-desc">Keyboard keypad with tape history</span>
+                      </span>
+                      <span class="dir-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="unit-converter.html" class="dir-link">
+                      <span>
+                        <span class="dir-title">Unit Converter</span>
+                        <span class="dir-desc">Length, weight, temp, speed, volume</span>
+                      </span>
+                      <span class="dir-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="age-calculator.html" class="dir-link">
+                      <span>
+                        <span class="dir-title">Age Calculator</span>
+                        <span class="dir-desc">Exact age &amp; next birthday</span>
+                      </span>
+                      <span class="dir-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="date-difference.html" class="dir-link">
+                      <span>
+                        <span class="dir-title">Date Difference</span>
+                        <span class="dir-desc">Calendar &amp; business days</span>
+                      </span>
+                      <span class="dir-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="tip-calculator.html" class="dir-link">
+                      <span>
+                        <span class="dir-title">Tip &amp; Bill Split</span>
+                        <span class="dir-desc">Quick presets &amp; group split</span>
+                      </span>
+                      <span class="dir-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="bmi-calculator.html" class="dir-link">
+                      <span>
+                        <span class="dir-title">BMI Calculator</span>
+                        <span class="dir-desc">Metric &amp; imperial screening</span>
+                      </span>
+                      <span class="dir-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- Helpful Notes / FAQ -->
         <section class="notes-section" aria-label="Guides and frequently asked questions">
           <h2>Practical guides &amp; common questions</h2>
@@ -932,7 +1282,7 @@
           </details>
           <details class="faq-item">
             <summary>Are the numbers I type stored anywhere?</summary>
-            <p>No. Every calculation runs directly inside your browser using plain JavaScript. Nothing you type leaves your device.</p>
+            <p>No. Every calculation runs directly inside your browser using plain JavaScript. Only your preferred currency symbol is saved locally so you don't have to re-select it next time.</p>
           </details>
           <details class="faq-item">
             <summary>Does switching the currency convert exchange rates?</summary>
@@ -971,13 +1321,39 @@
         </div>
 
         <div class="side-card">
-          <h3>About this site</h3>
-          <p class="side-note">
-            Built to be quick on mobile and free of pop-ups or sign-up walls. Bookmark whichever tab you use most—everything updates live as you type.
-          </p>
+          <h3>Popular standalone tools</h3>
+          <ul class="example-list">
+            <li>
+              <a href="savings-goal.html" class="side-link">Savings Goal Calculator</a>
+              <span class="example-desc">Work back from your target balance</span>
+            </li>
+            <li>
+              <a href="freelance-rate.html" class="side-link">Freelance Rate Calculator</a>
+              <span class="example-desc">Price hourly &amp; day rates realistically</span>
+            </li>
+            <li>
+              <a href="loan-payoff.html" class="side-link">Extra Loan Payment</a>
+              <span class="example-desc">See interest shaved off by extra payments</span>
+            </li>
+            <li>
+              <a href="unit-converter.html" class="side-link">Unit Converter</a>
+              <span class="example-desc">Fast two-way metric &amp; imperial math</span>
+            </li>
+          </ul>
         </div>
 
-    <div class="side-card"><h3>More calculators</h3><ul class="example-list"><li><a href="savings-goal.html" style="font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px;">Savings Goal Calculator</a></li><li><a href="freelance-rate.html" style="font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px;">Freelance Rate Calculator</a></li><li><a href="roi-calculator.html" style="font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px;">ROI &amp; CAGR Calculator</a></li><li><a href="loan-payoff.html" style="font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px;">Extra Loan Payment Calculator</a></li><li><a href="calculator.html" style="font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px;">Basic Calculator</a></li><li><a href="age-calculator.html" style="font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px;">Age Calculator</a></li><li><a href="unit-converter.html" style="font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px;">Unit Converter</a></li><li><a href="bmi-calculator.html" style="font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px;">BMI Calculator</a></li><li><a href="tip-calculator.html" style="font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px;">Tip &amp; Bill Split Calculator</a></li><li><a href="date-difference.html" style="font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px;">Date Difference Calculator</a></li></ul></div>
+        <div class="side-card">
+          <h3>Desk notes</h3>
+          <p class="side-note">
+            Built to be quick on mobile and free of pop-ups or sign-up walls. Bookmark any tab URL (like <code>#loan</code>) to jump straight back to that desk.
+          </p>
+          <div class="side-meta-links">
+            <a href="#directory">Browse all 10 tools &darr;</a>
+            <a href="about.html">About</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
       </aside>
     </div>
   </main>
@@ -994,24 +1370,21 @@
     </div>
   </footer>
 
-  <!-- Modal -->
-  <div id="infoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="modalTitle">About</h3>
-        <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close">&times;</button>
-      </div>
-      <div id="modalBody" class="modal-body"></div>
-      <div class="modal-foot">
-        <button type="button" id="okModalBtn" class="btn-primary">Done</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
 
   <script>
+    const ALLOWED_TABS = ['compound', 'loan', 'percent', 'adsense'];
+    const ALLOWED_CURRENCIES = ['$', 'RM ', '€', '£', 'S$'];
+    const CURRENCY_KEY = 'et_currency';
+
+    const DEFAULTS = {
+      compound: { ciPrincipal: 10000, ciMonthly: 500, ciRate: 7, ciYears: 15 },
+      loan: { lnAmount: 350000, lnRate: 4.5, lnYears: 30 },
+      percent: { pcPrice: 120, pcDiscount: 25, pcTax: 6, pcFrom: 80, pcTo: 100, pcX: 15, pcY: 240 },
+      adsense: { adViews: 50000, adRpm: 10 }
+    };
+
     const state = {
       currency: '$',
       showAdGuides: false,
@@ -1020,6 +1393,27 @@
 
     let compoundChart = null;
     let loanChart = null;
+
+    function loadSavedCurrency() {
+      try {
+        const saved = localStorage.getItem(CURRENCY_KEY);
+        if (saved && ALLOWED_CURRENCIES.includes(saved)) {
+          state.currency = saved;
+        }
+      } catch (e) {
+        // Ignore storage errors in restricted/private contexts
+      }
+    }
+
+    function saveCurrency(cur) {
+      try {
+        if (ALLOWED_CURRENCIES.includes(cur)) {
+          localStorage.setItem(CURRENCY_KEY, cur);
+        }
+      } catch (e) {
+        // Ignore storage errors in restricted/private contexts
+      }
+    }
 
     function fmt(num, decimals = 0) {
       if (!Number.isFinite(num)) num = 0;
@@ -1062,7 +1456,8 @@
       document.body.removeChild(ta);
     }
 
-    function setTab(tab) {
+    function setTab(tab, updateHash = true) {
+      if (!ALLOWED_TABS.includes(tab)) tab = 'compound';
       state.activeTab = tab;
       document.querySelectorAll('.tab-btn').forEach(b => {
         b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false');
@@ -1070,10 +1465,30 @@
       document.querySelectorAll('.panel').forEach(p => {
         p.classList.toggle('hidden', p.id !== 'panel-' + tab);
       });
+      if (updateHash && window.location.hash !== '#' + tab) {
+        try {
+          history.replaceState(null, '', '#' + tab);
+        } catch (e) {
+          // Ignore history restriction on file:// origins
+        }
+      }
       if (tab === 'compound') updateCompound();
       if (tab === 'loan') updateLoan();
       if (tab === 'percent') updatePercent();
       if (tab === 'adsense') updateAdSense();
+    }
+
+    function resetGroup(group) {
+      const values = DEFAULTS[group];
+      if (!values) return;
+      Object.keys(values).forEach(id => {
+        document.getElementById(id).value = values[id];
+      });
+      if (group === 'compound') updateCompound();
+      if (group === 'loan') updateLoan();
+      if (group === 'percent') updatePercent();
+      if (group === 'adsense') updateAdSense();
+      showToast('Defaults restored');
     }
 
     function updateCompound() {
@@ -1244,47 +1659,36 @@
       showToast('Example loaded');
     }
 
-    const modalInfo = {
-      about: {
-        title: 'About everydaytally.org',
-        html: '<p>everydaytally.org is a small collection of fast, straightforward calculators for personal finance, shopping math, and estimating website ad revenue.</p><p>Everything runs locally in your browser without accounts, pop-ups, or tracking bloat.</p>'
-      },
-      privacy: {
-        title: 'Privacy Policy',
-        html: '<p><strong>Calculator inputs:</strong> All figures you enter are processed client-side in your browser and are never transmitted to any server.</p><p><strong>Cookies &amp; advertising:</strong> If third-party advertising (such as Google AdSense) is enabled on this site, ad vendors may use cookies to serve ads based on your prior visits to this and other websites. You can manage or opt out of personalized ads anytime in Google Ads Settings.</p>'
-      },
-      contact: {
-        title: 'Contact',
-        html: '<p>Spotted a bug or want another calculator added? Reach out via the repository issues page on GitHub at <strong>github.com/Godlancelot/calcpocket</strong>.</p>'
-      }
-    };
-
-    function openModal(key) {
-      const m = modalInfo[key];
-      if (!m) return;
-      document.getElementById('modalTitle').textContent = m.title;
-      document.getElementById('modalBody').innerHTML = m.html;
-      document.getElementById('infoModal').classList.remove('hidden');
-    }
-
-    function closeModal() {
-      document.getElementById('infoModal').classList.add('hidden');
-    }
-
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+      loadSavedCurrency();
+      const currencySelect = document.getElementById('currencySelect');
+      currencySelect.value = state.currency;
 
       document.getElementById('homeLink').addEventListener('click', (e) => {
         e.preventDefault();
         setTab('compound');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => setTab(btn.dataset.tab));
       });
 
-      document.getElementById('currencySelect').addEventListener('change', (e) => {
-        state.currency = e.target.value;
+      window.addEventListener('hashchange', () => {
+        const hashTab = window.location.hash.slice(1);
+        if (ALLOWED_TABS.includes(hashTab)) {
+          setTab(hashTab, false);
+        }
+      });
+
+      currencySelect.addEventListener('change', (e) => {
+        const nextCur = e.target.value;
+        if (ALLOWED_CURRENCIES.includes(nextCur)) {
+          state.currency = nextCur;
+          saveCurrency(nextCur);
+        }
         updateCompound();
         updateLoan();
         updatePercent();
@@ -1315,6 +1719,11 @@
         btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
       });
 
+      document.getElementById('resetCompoundBtn').addEventListener('click', () => resetGroup('compound'));
+      document.getElementById('resetLoanBtn').addEventListener('click', () => resetGroup('loan'));
+      document.getElementById('resetPercentBtn').addEventListener('click', () => resetGroup('percent'));
+      document.getElementById('resetAdBtn').addEventListener('click', () => resetGroup('adsense'));
+
       document.getElementById('copyCompoundBtn').addEventListener('click', () => {
         copyText(`Compound Interest — Final balance: ${document.getElementById('ciTotalOut').textContent} (Put in: ${document.getElementById('ciContribOut').textContent}, Interest: ${document.getElementById('ciInterestOut').textContent})`);
       });
@@ -1331,19 +1740,15 @@
         document.getElementById('toggleAdGuidesBtn').textContent = state.showAdGuides ? 'Hide ad slots' : 'Show ad slots';
       });
 
-      document.querySelectorAll('[data-modal]').forEach(btn => {
-        btn.addEventListener('click', () => openModal(btn.dataset.modal));
-      });
-      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
-      document.getElementById('okModalBtn').addEventListener('click', closeModal);
-      document.getElementById('infoModal').addEventListener('click', (e) => {
-        if (e.target.id === 'infoModal') closeModal();
-      });
-
-      updateCompound();
-      updateLoan();
-      updatePercent();
-      updateAdSense();
+      const initialHash = window.location.hash.slice(1);
+      if (ALLOWED_TABS.includes(initialHash)) {
+        setTab(initialHash, false);
+      } else {
+        updateCompound();
+        updateLoan();
+        updatePercent();
+        updateAdSense();
+      }
     });
   </script>
 </body>
