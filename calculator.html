@@ -83,11 +83,12 @@
     .footer-inner a { color: var(--ink-muted); text-decoration: none; }
     .footer-inner a:hover { text-decoration: underline; }
   </style>
+  <meta property="og:image" content="https://everydaytally.org/og-image.png" />
 </head>
 <body>
   <header class="masthead">
     <div class="masthead-inner">
-      <a href="index.html" class="brand">
+      <a href="/" class="brand">
         <span class="brand-name">everyday<span>tally</span>.</span>
         <span class="brand-note">Simple tools for everyday numbers</span>
       </a>
@@ -96,7 +97,7 @@
 
   <nav class="nav-bar" aria-label="Calculators">
     <div class="nav-inner">
-      <a href="index.html" class="nav-link">Home &amp; Core Tools</a>
+      <a href="/" class="nav-link">Home &amp; Core Tools</a>
       <a href="calculator.html" class="nav-link active">Basic Calculator</a>
       <a href="savings-goal.html" class="nav-link">Savings Goal</a>
       <a href="freelance-rate.html" class="nav-link">Freelance Rate</a>
@@ -170,14 +171,15 @@
     <div class="footer-inner">
       <div>&copy; <span id="yearNow"></span> everydaytally.org</div>
       <div class="footer-links">
-        <a href="index.html">Home &amp; Core Tools</a>
+        <a href="/">Home &amp; Core Tools</a>
         <a href="savings-goal.html">Savings Goal</a>
         <a href="freelance-rate.html">Freelance Rate</a>
         <a href="roi-calculator.html">ROI Calculator</a>
         <a href="loan-payoff.html">Extra Loan Payment</a>
       </div>
     </div>
-  </footer>
+    <div style="margin-top:6px;font-size:0.8rem;"><a href="about.html">About</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="contact.html">Contact</a></div>
+</footer>
 
   <script>
     document.getElementById('yearNow').textContent = new Date().getFullYear();
