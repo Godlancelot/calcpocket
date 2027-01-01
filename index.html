@@ -13,6 +13,9 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://everydaytally.org/" />
   <meta property="og:image" content="https://everydaytally.org/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#1b4332" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8639192798723707" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -26,6 +29,34 @@
     "operatingSystem": "All",
     "description": "Free browser-based calculators for compound interest, fixed-rate loans and mortgages, discounts and percentages, and display ad revenue estimates.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does the Rule of 72 relate to compound interest?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Divide 72 by your expected annual return to estimate how many years it takes to double a lump sum. At 7% per year, money roughly doubles in 10.3 years (72 ÷ 7)—before adding any new monthly contributions." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is my real savings or loan number slightly different from a bank quote?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Banks sometimes compound interest daily or annually rather than monthly, and mortgages frequently bundle stamp duty, fire insurance, or legal fees into the upfront cost." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does so much of a 30-year mortgage go to interest early on?",
+        "acceptedAnswer": { "@type": "Answer", "text": "With a fixed-rate amortizing loan, interest is charged on the remaining balance. Early in the term the balance is largest, so interest takes a bigger slice; over time more of each payment reduces principal." }
+      },
+      {
+        "@type": "Question",
+        "name": "Are the numbers I type stored anywhere?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Every calculation runs directly inside your browser using plain JavaScript. Only your preferred currency symbol and theme choice are saved locally." }
+      }
+    ]
   }
   </script>
   <style>
@@ -1014,7 +1045,7 @@
       <div class="hero-copy">
         <div class="hero-kicker">Everyday Tally &middot; Pocket Ledger</div>
         <h1 class="hero-title">Quiet calculators for everyday numbers.</h1>
-        <p class="hero-sub">Four interactive desks below, plus ten focused single-purpose tools. Everything computes locally in your browser—no accounts, no pop-ups.</p>
+        <p class="hero-sub">Four interactive desks below, plus fourteen focused single-purpose tools. Everything computes locally in your browser—no accounts, no pop-ups.</p>
         <div class="quick-jump" id="quickJump">
           <div class="quick-jump-wrap">
             <input id="calcSearch" type="search" class="quick-jump-input" placeholder="Jump to any calculator… (mortgage, tip, BMI, age)" autocomplete="off" aria-label="Jump to a calculator" aria-expanded="false" aria-controls="calcSearchList" />
@@ -1025,7 +1056,7 @@
       </div>
       <div class="colophon-box" aria-label="Site facts">
         <div class="colophon-cell">
-          <div class="colophon-val">11</div>
+          <div class="colophon-val">15</div>
           <div class="colophon-label">Tools</div>
         </div>
         <div class="colophon-cell">
@@ -1107,6 +1138,22 @@
             <canvas id="compoundChart"></canvas>
           </div>
 
+          <details class="et-ledger">
+            <summary class="et-ledger-summary">Year-by-year growth schedule</summary>
+            <div class="et-ledger-bar">
+              <span>Annual ending balances (monthly compounding)</span>
+              <button type="button" id="csvCompoundBtn" class="copy-btn">Download CSV</button>
+            </div>
+            <div class="et-ledger-wrap">
+              <table class="et-ledger-table">
+                <thead>
+                  <tr><th>Year</th><th>Total Put In</th><th>Interest Earned</th><th>End Balance</th></tr>
+                </thead>
+                <tbody id="ciLedgerBody"></tbody>
+              </table>
+            </div>
+          </details>
+
           <div class="formula-note">
             Calculated using monthly compounding: each month adds interest on the running balance, then adds your monthly contribution. Taxes and fund fees aren't deducted.
           </div>
@@ -1162,6 +1209,22 @@
           <div class="chart-box">
             <canvas id="loanChart"></canvas>
           </div>
+
+          <details class="et-ledger">
+            <summary class="et-ledger-summary">Year-by-year amortization schedule</summary>
+            <div class="et-ledger-bar">
+              <span>Principal vs. interest paid each year</span>
+              <button type="button" id="csvLoanBtn" class="copy-btn">Download CSV</button>
+            </div>
+            <div class="et-ledger-wrap">
+              <table class="et-ledger-table">
+                <thead>
+                  <tr><th>Year</th><th>Principal Paid</th><th>Interest Paid</th><th>Balance Left</th></tr>
+                </thead>
+                <tbody id="lnLedgerBody"></tbody>
+              </table>
+            </div>
+          </details>
 
           <div class="formula-note">
             Standard fixed-rate amortizing payment: <code>M = P · [r(1+r)ⁿ] / [(1+r)ⁿ − 1]</code>. Excludes property tax, insurance, or early-repayment fees.
@@ -1311,7 +1374,7 @@
         <section id="directory" class="directory-section" aria-label="All standalone calculators">
           <div class="directory-card">
             <div class="directory-head">
-              <h2>All 10 standalone calculators</h2>
+              <h2>All 14 standalone calculators</h2>
               <span>Index &middot; Zero sign-up</span>
             </div>
             <div class="dir-grid">
@@ -1332,6 +1395,24 @@
                       <span>
                         <span class="dir-title-row"><span class="dir-tag">RATE</span><span class="dir-title">Freelance Rate</span></span>
                         <span class="dir-desc">Hourly &amp; day rate after tax &amp; time off</span>
+                      </span>
+                      <span class="dir-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="salary-to-hourly.html" class="dir-link">
+                      <span>
+                        <span class="dir-title-row"><span class="dir-tag">PAY</span><span class="dir-title">Salary ↔ Hourly</span></span>
+                        <span class="dir-desc">Annual, monthly, day &amp; hourly pay</span>
+                      </span>
+                      <span class="dir-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="epf-calculator.html" class="dir-link">
+                      <span>
+                        <span class="dir-title-row"><span class="dir-tag">EPF</span><span class="dir-title">EPF Dividend (KWSP)</span></span>
+                        <span class="dir-desc">Projected balance &amp; 75/15/10 split</span>
                       </span>
                       <span class="dir-arrow" aria-hidden="true">&rarr;</span>
                     </a>
@@ -1409,6 +1490,24 @@
                       <span>
                         <span class="dir-title-row"><span class="dir-tag">HLTH</span><span class="dir-title">BMI Calculator</span></span>
                         <span class="dir-desc">Metric &amp; imperial screening</span>
+                      </span>
+                      <span class="dir-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="fuel-cost.html" class="dir-link">
+                      <span>
+                        <span class="dir-title-row"><span class="dir-tag">TRIP</span><span class="dir-title">Fuel Cost &amp; Trip</span></span>
+                        <span class="dir-desc">L/100km, km/L, MPG &amp; split</span>
+                      </span>
+                      <span class="dir-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="grade-calculator.html" class="dir-link">
+                      <span>
+                        <span class="dir-title-row"><span class="dir-tag">EDU</span><span class="dir-title">Grade &amp; GPA</span></span>
+                        <span class="dir-desc">Weighted score &amp; final exam</span>
                       </span>
                       <span class="dir-arrow" aria-hidden="true">&rarr;</span>
                     </a>
@@ -1510,7 +1609,7 @@
             Built to be quick on mobile and free of pop-ups or sign-up walls. Bookmark any tab URL (like <code>#loan</code>) to jump straight back to that desk.
           </p>
           <div class="side-meta-links">
-            <a href="#directory">Browse all 10 tools &darr;</a>
+            <a href="#directory">Browse all 14 tools &darr;</a>
             <a href="about.html">About</a>
             <a href="privacy.html">Privacy</a>
             <a href="contact.html">Contact</a>
@@ -1549,9 +1648,13 @@
       { title: 'Ad Revenue Estimator', tag: '04', desc: 'Monthly pageviews & RPM', tab: 'adsense', keywords: 'adsense ad revenue rpm pageviews blog earnings' },
       { title: 'Savings Goal', tag: 'FIN', desc: 'Monthly deposit to target', href: 'savings-goal.html', keywords: 'savings goal target monthly deposit emergency fund' },
       { title: 'Freelance Rate', tag: 'RATE', desc: 'Hourly & day rate', href: 'freelance-rate.html', keywords: 'freelance hourly day rate consulting tax income' },
+      { title: 'Salary ↔ Hourly', tag: 'PAY', desc: 'Annual, monthly & hourly pay', href: 'salary-to-hourly.html', keywords: 'salary hourly wage annual monthly biweekly daily paycheck' },
+      { title: 'EPF Dividend (KWSP)', tag: 'EPF', desc: 'Malaysia retirement & dividends', href: 'epf-calculator.html', keywords: 'epf kwsp malaysia dividend retirement persaraan sejahtera fleksibel' },
       { title: 'ROI & CAGR', tag: 'ROI', desc: 'Total return & annualized', href: 'roi-calculator.html', keywords: 'roi cagr return investment profit loss annualized' },
       { title: 'Extra Loan Payment', tag: 'LOAN', desc: 'Interest & months saved', href: 'loan-payoff.html', keywords: 'extra loan payment payoff early mortgage interest saved' },
       { title: 'Standard Calculator', tag: 'MATH', desc: 'Keyboard keypad & tape', href: 'calculator.html', keywords: 'standard basic calculator keypad math tape history' },
+      { title: 'Fuel Cost & Trip', tag: 'TRIP', desc: 'Petrol cost & split', href: 'fuel-cost.html', keywords: 'fuel petrol gas road trip mpg kml l/100km mileage cost split' },
+      { title: 'Grade & GPA', tag: 'EDU', desc: 'Weighted score & final exam', href: 'grade-calculator.html', keywords: 'grade gpa final exam weighted course score average student' },
       { title: 'Unit Converter', tag: 'CONV', desc: 'Length, weight, temp, speed', href: 'unit-converter.html', keywords: 'unit converter metric imperial length weight temperature speed volume km miles kg lbs' },
       { title: 'Age Calculator', tag: 'DATE', desc: 'Exact age & next birthday', href: 'age-calculator.html', keywords: 'age birthday years months days born countdown' },
       { title: 'Date Difference', tag: 'DATE', desc: 'Calendar & business days', href: 'date-difference.html', keywords: 'date difference days weeks business days workdays between dates' },
@@ -1574,6 +1677,43 @@
 
     let compoundChart = null;
     let loanChart = null;
+    let lastCompoundRows = [];
+    let lastLoanRows = [];
+
+    function renderLedgerTable(tbodyId, rows, colClasses) {
+      const tbody = document.getElementById(tbodyId);
+      if (!tbody) return;
+      while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+      rows.forEach(row => {
+        const tr = document.createElement('tr');
+        row.forEach((cellText, idx) => {
+          const td = document.createElement('td');
+          if (colClasses && colClasses[idx]) td.className = colClasses[idx];
+          td.textContent = cellText;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function downloadCsv(filename, headers, rows) {
+      const esc = (v) => {
+        const s = String(v);
+        return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      const lines = [headers.map(esc).join(',')];
+      rows.forEach(r => lines.push(r.map(esc).join(',')));
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+      showToast('CSV downloaded');
+    }
 
     function loadSavedCurrency() {
       try {
@@ -1818,6 +1958,18 @@
       document.getElementById('ciContribOut').textContent = fmt(finalContrib, 0);
       document.getElementById('ciInterestOut').textContent = fmt(finalInterest, 0);
 
+      lastCompoundRows = labels.map((lbl, idx) => ({
+        year: idx,
+        contrib: contrib[idx],
+        interest: interest[idx],
+        total: contrib[idx] + interest[idx]
+      }));
+      renderLedgerTable(
+        'ciLedgerBody',
+        lastCompoundRows.map(r => [`Year ${r.year}`, fmt(r.contrib, 0), fmt(r.interest, 0), fmt(r.total, 0)]),
+        ['', '', 'et-col-warm', 'et-col-accent']
+      );
+
       const ctx = document.getElementById('compoundChart').getContext('2d');
       if (compoundChart) compoundChart.destroy();
       const ct = getChartTheme();
@@ -1868,6 +2020,33 @@
       document.getElementById('lnMonthlyOut').textContent = fmt(monthly, 2);
       document.getElementById('lnTotalOut').textContent = fmt(totalPaid, 0);
       document.getElementById('lnInterestOut').textContent = fmt(totalInterest, 0);
+
+      // Build yearly amortization schedule
+      lastLoanRows = [];
+      let remBal = P;
+      for (let y = 1; y <= years; y++) {
+        let yrPrin = 0;
+        let yrInt = 0;
+        for (let m = 0; m < 12; m++) {
+          if (remBal <= 0.005) break;
+          const mInt = r === 0 ? 0 : remBal * r;
+          const mPrin = Math.min(remBal, Math.max(0, monthly - mInt));
+          yrInt += mInt;
+          yrPrin += mPrin;
+          remBal = Math.max(0, remBal - mPrin);
+        }
+        lastLoanRows.push({
+          year: y,
+          principal: Math.round(yrPrin),
+          interest: Math.round(yrInt),
+          balance: Math.round(remBal)
+        });
+      }
+      renderLedgerTable(
+        'lnLedgerBody',
+        lastLoanRows.map(row => [`Year ${row.year}`, fmt(row.principal, 0), fmt(row.interest, 0), fmt(row.balance, 0)]),
+        ['', 'et-col-accent', 'et-col-warm', '']
+      );
 
       const ctx = document.getElementById('loanChart').getContext('2d');
       if (loanChart) loanChart.destroy();
@@ -2177,6 +2356,21 @@
       });
       document.getElementById('copyAdBtn').addEventListener('click', () => {
         copyText(`Ad Revenue Estimate — ${document.getElementById('adMonthlyOut').textContent}/month (${document.getElementById('adYearlyOut').textContent}/year)`);
+      });
+
+      document.getElementById('csvCompoundBtn').addEventListener('click', () => {
+        downloadCsv(
+          'compound-interest-schedule.csv',
+          ['Year', 'Total Put In', 'Interest Earned', 'End Balance'],
+          lastCompoundRows.map(r => [r.year, r.contrib, r.interest, r.total])
+        );
+      });
+      document.getElementById('csvLoanBtn').addEventListener('click', () => {
+        downloadCsv(
+          'loan-amortization-schedule.csv',
+          ['Year', 'Principal Paid', 'Interest Paid', 'Balance Left'],
+          lastLoanRows.map(r => [r.year, r.principal, r.interest, r.balance])
+        );
       });
 
       document.getElementById('toggleAdGuidesBtn').addEventListener('click', () => {

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google-site-verification" content="5unMwfFfhpNmuynWJIul8D0esvsNcZUxgCc_HeOCJAs" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fuel Cost &amp; Trip Calculator (L/100km, km/L, MPG) — everydaytally.org</title>
+  <meta name="description" content="Calculate road-trip fuel cost, liters or gallons needed, cost per km/mile, and split cost per passenger. Supports L/100km, km/L, and US MPG." />
+  <link rel="canonical" href="https://everydaytally.org/fuel-cost.html" />
+  <meta property="og:title" content="Fuel Cost &amp; Trip Calculator — everydaytally.org" />
+  <meta property="og:description" content="Estimate gas or petrol trip costs using L/100km, km/L, or MPG—with round-trip and passenger split." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://everydaytally.org/fuel-cost.html" />
+  <meta property="og:image" content="https://everydaytally.org/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#1b4332" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8639192798723707" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Fuel Cost & Trip Calculator",
+    "url": "https://everydaytally.org/fuel-cost.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "description": "Calculate road-trip fuel cost, total fuel needed, cost per km/mile, and split per passenger using L/100km, km/L, or US MPG.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I calculate fuel cost for a road trip?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Convert your trip distance and vehicle fuel economy into the same unit to find liters (or gallons) required, then multiply by the fuel price per liter (or gallon)." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between L/100km, km/L, and MPG?",
+        "acceptedAnswer": { "@type": "Answer", "text": "L/100km measures fuel used per 100 km (lower is better). km/L and US MPG measure distance driven per unit of fuel (higher is better)." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f4ef; --surface: #ffffff; --surface-soft: #faf9f6;
+      --ink: #1c1917; --ink-muted: #57534e; --ink-faint: #78716c;
+      --border: #dfdad0; --border-strong: #c8c1b4;
+      --accent: #1b4332; --accent-mid: #2d6a4f; --accent-soft: #edf3ef;
+      --warm: #b45309; --warm-soft: #fcf4ea; --danger: #9f1239;
+      --radius: 6px;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    .container { max-width: 900px; margin: 0 auto; padding: 28px 20px 48px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 28px; }
+    @media (max-width: 560px) { .panel { padding: 20px 18px; } }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .panel-title { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; margin: 0; line-height: 1.25; }
+    .panel-sub { font-size: 0.92rem; color: var(--ink-muted); margin: 4px 0 0; }
+    .copy-btn { font-family: var(--sans); font-size: 0.8rem; font-weight: 500; color: var(--ink-muted); background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 6px 12px; cursor: pointer; }
+    .copy-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 620px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 6px; }
+    .pair { display: grid; grid-template-columns: minmax(0, 1fr) 115px; gap: 8px; }
+    input[type="number"], select { width: 100%; font-family: var(--mono); font-size: 1rem; color: var(--ink); background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 9px 12px; font-variant-numeric: tabular-nums; }
+    select { font-family: var(--sans); font-size: 0.9rem; cursor: pointer; padding: 9px 8px; }
+    input[type="number"]:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--surface); }
+    .check-row { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; font-size: 0.9rem; font-weight: 500; color: var(--ink); cursor: pointer; }
+    .check-row input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+    @media (max-width: 620px) { .check-row { margin-top: 4px; } }
+    .results-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 22px 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface-soft); }
+    @media (max-width: 560px) { .results-strip { grid-template-columns: 1fr; } .result-cell + .result-cell { border-left: none !important; border-top: 1px solid var(--border); } }
+    .result-cell { padding: 15px 16px; }
+    .result-cell + .result-cell { border-left: 1px solid var(--border); }
+    .result-cell.highlight { background: var(--accent-soft); }
+    .result-cell.warm { background: var(--warm-soft); }
+    .result-label { font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); }
+    .result-val { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-top: 4px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .result-cell.highlight .result-val { color: var(--accent); }
+    .result-cell.warm .result-val { color: var(--warm); }
+    .formula-note { margin-top: 16px; padding: 12px 14px; background: var(--surface-soft); border-left: 3px solid var(--border-strong); font-size: 0.84rem; color: var(--ink-muted); }
+    .notes-section { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); }
+    .notes-section h2 { font-family: var(--serif); font-size: 1.25rem; margin: 0 0 12px; }
+    .notes-section a { color: var(--accent); font-weight: 600; }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item summary { font-weight: 600; font-size: 0.92rem; cursor: pointer; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::before { content: "+ "; font-family: var(--mono); color: var(--accent); font-weight: 700; }
+    .faq-item[open] summary::before { content: "− "; }
+    .faq-item p { margin: 8px 0 0; font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: var(--ink); color: #fff; font-size: 0.82rem; padding: 10px 15px; border-radius: var(--radius); opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity 0.18s, transform 0.18s; z-index: 60; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="theme.js"></script>
+</head>
+<body>
+  <header class="et-masthead">
+    <div class="et-masthead-inner">
+      <a href="/" class="et-brand">
+        <span class="brand-mark" aria-hidden="true">e.</span>
+        <span class="et-brand-name">everyday<span>tally</span>.</span>
+        <span class="et-brand-note">Simple tools for everyday numbers</span>
+      </a>
+      <div class="et-masthead-actions">
+        <select id="currencySelect" class="currency-select" aria-label="Currency">
+          <option value="$">USD ($)</option>
+          <option value="RM ">MYR (RM)</option>
+          <option value="€">EUR (€)</option>
+          <option value="£">GBP (£)</option>
+          <option value="S$">SGD (S$)</option>
+        </select>
+        <button type="button" id="themeToggleBtn" class="et-theme-btn" aria-pressed="false" title="Toggle Evening Desk dark mode">&#9790; Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="et-nav" aria-label="Calculators">
+    <div class="et-nav-inner">
+      <a href="/" class="et-nav-link">Home &amp; Core Tools</a>
+      <a href="savings-goal.html" class="et-nav-link">Savings Goal</a>
+      <a href="freelance-rate.html" class="et-nav-link">Freelance Rate</a>
+      <a href="salary-to-hourly.html" class="et-nav-link">Salary ↔ Hourly</a>
+      <a href="epf-calculator.html" class="et-nav-link">EPF Dividend</a>
+      <a href="roi-calculator.html" class="et-nav-link">ROI Calculator</a>
+      <a href="loan-payoff.html" class="et-nav-link">Extra Loan Payment</a>
+      <a href="calculator.html" class="et-nav-link">Standard Calculator</a>
+      <a href="fuel-cost.html" class="et-nav-link active">Fuel Cost</a>
+      <a href="grade-calculator.html" class="et-nav-link">Grade &amp; GPA</a>
+      <a href="age-calculator.html" class="et-nav-link">Age</a>
+      <a href="unit-converter.html" class="et-nav-link">Unit Converter</a>
+      <a href="bmi-calculator.html" class="et-nav-link">BMI</a>
+      <a href="tip-calculator.html" class="et-nav-link">Tip</a>
+      <a href="date-difference.html" class="et-nav-link">Date Difference</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h1 class="panel-title">Fuel Cost &amp; Trip Calculator</h1>
+          <p class="panel-sub">Estimate petrol or gas costs, fuel volume needed, and per-person split for any drive.</p>
+        </div>
+        <div class="et-head-actions">
+          <button type="button" id="shareBtn" class="copy-btn">Copy link</button>
+          <button type="button" id="copyBtn" class="copy-btn">Copy summary</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="fcDist">Trip distance (one-way)</label>
+          <div class="pair">
+            <input id="fcDist" type="number" min="0" step="10" value="300" />
+            <select id="fcDistUnit" aria-label="Distance unit">
+              <option value="km" selected>km</option>
+              <option value="mi">miles</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fcEff">Fuel efficiency</label>
+          <div class="pair">
+            <input id="fcEff" type="number" min="0.1" step="0.1" value="7.5" />
+            <select id="fcEffUnit" aria-label="Efficiency unit">
+              <option value="l100" selected>L / 100km</option>
+              <option value="kml">km / L</option>
+              <option value="mpg">US MPG</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px;">
+        <div class="field">
+          <label for="fcPrice">Fuel price</label>
+          <div class="pair">
+            <input id="fcPrice" type="number" min="0" step="0.05" value="2.05" />
+            <select id="fcPriceUnit" aria-label="Price unit">
+              <option value="liter" selected>per L</option>
+              <option value="gallon">per gal</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fcPeople">People splitting</label>
+          <input id="fcPeople" type="number" min="1" max="50" step="1" value="1" />
+        </div>
+        <div class="field">
+          <label class="check-row"><input id="fcRoundTrip" type="checkbox" /> Round trip (×2)</label>
+        </div>
+      </div>
+
+      <div class="results-strip">
+        <div class="result-cell highlight"><div class="result-label">Total Fuel Cost</div><div id="fcTotal" class="result-val">RM 0.00</div></div>
+        <div class="result-cell"><div class="result-label">Fuel Needed</div><div id="fcFuel" class="result-val">0.0 L</div></div>
+        <div class="result-cell warm"><div class="result-label">Cost Per Person</div><div id="fcPerPerson" class="result-val">RM 0.00</div></div>
+      </div>
+
+      <div class="et-breakdown" aria-label="Trip cost share breakdown">
+        <div class="et-bar-head">
+          <span class="et-bar-title">Cost Split</span>
+          <span id="fcBarNote" class="et-bar-note">Solo one-way trip</span>
+        </div>
+        <div class="et-bar-track">
+          <div id="fcBarPrimary" class="et-bar-seg et-seg--accent" style="width:100%"></div>
+          <div id="fcBarOther" class="et-bar-seg et-seg--stone" style="width:0%"></div>
+        </div>
+        <div class="et-bar-legend">
+          <span class="et-legend-item"><span class="et-dot et-dot--accent"></span><span id="fcLblPrimary">Your share</span> <span id="fcPctPrimary" class="et-legend-val">100%</span></span>
+          <span class="et-legend-item"><span id="fcDotOther" class="et-dot et-dot--stone"></span><span id="fcLblOther">Companions</span> <span id="fcPctOther" class="et-legend-val">0%</span></span>
+        </div>
+      </div>
+
+      <div class="formula-note" id="fcUnitNote">Cost per km: $0.00</div>
+
+      <section class="notes-section" aria-label="Frequently asked questions">
+        <h2>How it works &amp; common questions</h2>
+        <details class="faq-item" open><summary>Example: 300 km drive at 7.5 L/100km</summary><p>A 300 km trip consumes 22.5 liters (5.94 US gal). At RM 2.05/L (RON95), fuel costs RM 46.13 one-way—or RM 92.25 round-trip. Split between 4 friends, that's RM 23.06 each.</p></details>
+        <details class="faq-item"><summary>What is the difference between L/100km, km/L, and MPG?</summary><p><strong>L/100km</strong> measures fuel burned per 100 km (lower is better). <strong>km/L</strong> and <strong>US MPG</strong> measure distance traveled per liter or US gallon (higher is better). This tool converts units automatically using 1 mile = 1.60934 km and 1 US gallon = 3.78541 L.</p></details>
+        <details class="faq-item"><summary>Need to split dinner or convert distances?</summary><p>Try the <a href="tip-calculator.html">Tip &amp; Bill Split Calculator</a> or the <a href="unit-converter.html">Unit Converter</a> for quick km ↔ miles conversions.</p></details>
+      </section>
+    </section>
+  </main>
+
+  <footer class="et-footer">
+    <div class="et-footer-inner">
+      <div>&copy; <span id="yearNow">2027</span> everydaytally.org</div>
+      <div class="et-footer-links">
+        <a href="/">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+  <script>
+    const KM_PER_MI = 1.609344;
+    const L_PER_GAL = 3.785411784;
+    const CUR_KEY = 'et_currency';
+    const CUR_TO_CODE = { '$': 'USD', 'RM ': 'MYR', '€': 'EUR', '£': 'GBP', 'S$': 'SGD' };
+    const CODE_TO_CUR = { USD: '$', MYR: 'RM ', EUR: '€', GBP: '£', SGD: 'S$' };
+    let cur = '$';
+    try { const s = localStorage.getItem(CUR_KEY); if (s && CUR_TO_CODE[s]) cur = s; } catch (e) {}
+    function fmt(num, dec = 2) {
+      if (!Number.isFinite(num)) num = 0;
+      return (num < 0 ? '−' : '') + cur + Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+    function copyText(text, msg = 'Copied to clipboard') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else fallbackCopy(text, msg);
+    }
+    function fallbackCopy(text, msg = 'Copied to clipboard') {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('Select text manually'); }
+      document.body.removeChild(ta);
+    }
+    function setParam(p, k, id, min, max) {
+      if (!p.has(k)) return;
+      let v = parseFloat(p.get(k));
+      if (!Number.isFinite(v)) return;
+      if (typeof min === 'number') v = Math.max(min, v);
+      if (typeof max === 'number') v = Math.min(max, v);
+      document.getElementById(id).value = v;
+    }
+    (function hydrate() {
+      const p = new URLSearchParams(window.location.search);
+      const code = (p.get('c') || '').toUpperCase();
+      if (CODE_TO_CUR[code]) cur = CODE_TO_CUR[code];
+      if (['km', 'mi'].includes(p.get('du'))) document.getElementById('fcDistUnit').value = p.get('du');
+      if (['l100', 'kml', 'mpg'].includes(p.get('eu'))) document.getElementById('fcEffUnit').value = p.get('eu');
+      if (['liter', 'gallon'].includes(p.get('pu'))) document.getElementById('fcPriceUnit').value = p.get('pu');
+      if (p.get('rt') === '1') document.getElementById('fcRoundTrip').checked = true;
+      setParam(p, 'd', 'fcDist', 0);
+      setParam(p, 'e', 'fcEff', 0.1);
+      setParam(p, 'pr', 'fcPrice', 0);
+      setParam(p, 'p', 'fcPeople', 1, 50);
+    })();
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+    const curSel = document.getElementById('currencySelect');
+    curSel.value = cur;
+    curSel.addEventListener('change', (e) => {
+      cur = e.target.value;
+      try { localStorage.setItem(CUR_KEY, cur); } catch (err) {}
+      calc();
+    });
+
+    function calc() {
+      const distRaw = Math.max(0, parseFloat(document.getElementById('fcDist').value) || 0);
+      const distUnit = document.getElementById('fcDistUnit').value;
+      const eff = Math.max(0.01, parseFloat(document.getElementById('fcEff').value) || 0.01);
+      const effUnit = document.getElementById('fcEffUnit').value;
+      const price = Math.max(0, parseFloat(document.getElementById('fcPrice').value) || 0);
+      const priceUnit = document.getElementById('fcPriceUnit').value;
+      const people = Math.max(1, Math.floor(parseFloat(document.getElementById('fcPeople').value) || 1));
+      const roundTrip = document.getElementById('fcRoundTrip').checked;
+
+      const distKm = (distUnit === 'mi' ? distRaw * KM_PER_MI : distRaw) * (roundTrip ? 2 : 1);
+      const distMi = distKm / KM_PER_MI;
+
+      let liters = 0;
+      if (effUnit === 'l100') liters = (distKm / 100) * eff;
+      else if (effUnit === 'kml') liters = distKm / eff;
+      else if (effUnit === 'mpg') liters = (distMi / eff) * L_PER_GAL;
+
+      const gallons = liters / L_PER_GAL;
+      const pricePerL = priceUnit === 'gallon' ? price / L_PER_GAL : price;
+      const total = liters * pricePerL;
+      const perPerson = total / people;
+
+      document.getElementById('fcTotal').textContent = fmt(total, 2);
+      document.getElementById('fcFuel').textContent = `${liters.toFixed(1)} L`;
+      document.getElementById('fcPerPerson').textContent = fmt(perPerson, 2);
+
+      const perKm = distKm > 0 ? total / distKm : 0;
+      const perMi = distMi > 0 ? total / distMi : 0;
+      document.getElementById('fcUnitNote').textContent = `Total distance: ${distKm.toFixed(0)} km (${distMi.toFixed(0)} mi) · Volume: ${liters.toFixed(1)} L (${gallons.toFixed(2)} US gal) · ${fmt(perKm, 3)}/km (${fmt(perMi, 3)}/mi).`;
+
+      const barPrimary = document.getElementById('fcBarPrimary');
+      const barOther = document.getElementById('fcBarOther');
+      const dotOther = document.getElementById('fcDotOther');
+      const lblPrimary = document.getElementById('fcLblPrimary');
+      const lblOther = document.getElementById('fcLblOther');
+      const pctPrimary = document.getElementById('fcPctPrimary');
+      const pctOther = document.getElementById('fcPctOther');
+      const barNote = document.getElementById('fcBarNote');
+
+      if (people > 1) {
+        const pMine = (1 / people) * 100;
+        const pRest = 100 - pMine;
+        barPrimary.style.width = pMine.toFixed(1) + '%';
+        barOther.style.width = pRest.toFixed(1) + '%';
+        barOther.className = 'et-bar-seg et-seg--stone';
+        dotOther.className = 'et-dot et-dot--stone';
+        lblPrimary.textContent = 'Your share';
+        lblOther.textContent = `${people - 1} companion${people > 2 ? 's' : ''}`;
+        pctPrimary.textContent = Math.round(pMine) + '%';
+        pctOther.textContent = Math.round(pRest) + '%';
+        barNote.textContent = `Split evenly across ${people} people`;
+      } else if (roundTrip) {
+        barPrimary.style.width = '50%';
+        barOther.style.width = '50%';
+        barOther.className = 'et-bar-seg et-seg--warm';
+        dotOther.className = 'et-dot et-dot--warm';
+        lblPrimary.textContent = 'Outbound';
+        lblOther.textContent = 'Return leg';
+        pctPrimary.textContent = '50%';
+        pctOther.textContent = '50%';
+        barNote.textContent = `${fmt(total / 2, 2)} each way`;
+      } else {
+        barPrimary.style.width = '100%';
+        barOther.style.width = '0%';
+        barOther.className = 'et-bar-seg et-seg--stone';
+        dotOther.className = 'et-dot et-dot--stone';
+        lblPrimary.textContent = 'Solo trip';
+        lblOther.textContent = 'Companions';
+        pctPrimary.textContent = '100%';
+        pctOther.textContent = '0%';
+        barNote.textContent = 'Solo one-way drive';
+      }
+    }
+
+    ['fcDist', 'fcDistUnit', 'fcEff', 'fcEffUnit', 'fcPrice', 'fcPriceUnit', 'fcPeople', 'fcRoundTrip'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', calc);
+      document.getElementById(id).addEventListener('change', calc);
+    });
+    document.getElementById('shareBtn').addEventListener('click', () => {
+      const base = (window.location.origin && window.location.origin !== 'null') ? window.location.origin + window.location.pathname : 'https://everydaytally.org/fuel-cost.html';
+      const p = new URLSearchParams({
+        d: document.getElementById('fcDist').value,
+        du: document.getElementById('fcDistUnit').value,
+        e: document.getElementById('fcEff').value,
+        eu: document.getElementById('fcEffUnit').value,
+        pr: document.getElementById('fcPrice').value,
+        pu: document.getElementById('fcPriceUnit').value,
+        p: document.getElementById('fcPeople').value,
+        rt: document.getElementById('fcRoundTrip').checked ? '1' : '0',
+        c: CUR_TO_CODE[cur] || 'USD'
+      });
+      copyText(`${base}?${p.toString()}`, 'Scenario link copied');
+    });
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      copyText(`Fuel Trip Estimate: ${document.getElementById('fcTotal').textContent} total | ${document.getElementById('fcFuel').textContent} fuel | ${document.getElementById('fcPerPerson').textContent}/person`);
+    });
+    calc();
+  </script>
+</body>
+</html>

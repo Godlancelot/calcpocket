@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google-site-verification" content="5unMwfFfhpNmuynWJIul8D0esvsNcZUxgCc_HeOCJAs" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malaysia EPF Dividend Calculator (KWSP Projection) — everydaytally.org</title>
+  <meta name="description" content="Estimate your Malaysia EPF (KWSP) retirement balance from current savings, monthly salary, employee/employer rates, and annual dividend rate." />
+  <link rel="canonical" href="https://everydaytally.org/epf-calculator.html" />
+  <meta property="og:title" content="Malaysia EPF Dividend Calculator (KWSP) — everydaytally.org" />
+  <meta property="og:description" content="Project your EPF / KWSP savings with compounded dividends and Akaun Persaraan, Sejahtera &amp; Fleksibel split." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://everydaytally.org/epf-calculator.html" />
+  <meta property="og:image" content="https://everydaytally.org/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#1b4332" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8639192798723707" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Malaysia EPF Dividend Calculator",
+    "url": "https://everydaytally.org/epf-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Project Malaysia EPF (KWSP) savings, total contributions, compounded annual dividends, and 75/15/10 account allocation.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "MYR" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are the typical EPF contribution rates in Malaysia?",
+        "acceptedAnswer": { "@type": "Answer", "text": "For employees under age 60, standard employee contribution is 11% of monthly salary. Employers contribute 13% for monthly salaries of RM 5,000 and below, or 12% above RM 5,000." }
+      },
+      {
+        "@type": "Question",
+        "name": "How are new EPF contributions split across the three accounts?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Since KWSP's restructuring in May 2024, new contributions split 75% to Akaun Persaraan (Account 1), 15% to Akaun Sejahtera (Account 2), and 10% to Akaun Fleksibel (Account 3)." }
+      },
+      {
+        "@type": "Question",
+        "name": "What dividend rate should I assume?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Historical EPF Simpanan Konvensional dividends have often ranged between 5.0% and 6.3%. Using 5.5% to 5.8% gives a realistic long-term planning baseline." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f4ef; --surface: #ffffff; --surface-soft: #faf9f6;
+      --ink: #1c1917; --ink-muted: #57534e; --ink-faint: #78716c;
+      --border: #dfdad0; --border-strong: #c8c1b4;
+      --accent: #1b4332; --accent-mid: #2d6a4f; --accent-soft: #edf3ef;
+      --warm: #b45309; --warm-soft: #fcf4ea; --danger: #9f1239;
+      --radius: 6px;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    .container { max-width: 900px; margin: 0 auto; padding: 28px 20px 48px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 28px; }
+    @media (max-width: 560px) { .panel { padding: 20px 18px; } }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .panel-title { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; margin: 0; line-height: 1.25; }
+    .panel-sub { font-size: 0.92rem; color: var(--ink-muted); margin: 4px 0 0; }
+    .copy-btn { font-family: var(--sans); font-size: 0.8rem; font-weight: 500; color: var(--ink-muted); background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 6px 12px; cursor: pointer; }
+    .copy-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 620px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 6px; }
+    input[type="number"] { width: 100%; font-family: var(--mono); font-size: 1rem; color: var(--ink); background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 9px 12px; font-variant-numeric: tabular-nums; }
+    input[type="number"]:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--surface); }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .preset-chip { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--border); border-radius: 4px; padding: 3px 8px; cursor: pointer; }
+    .preset-chip:hover { border-color: var(--accent); }
+    .results-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 22px 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface-soft); }
+    @media (max-width: 560px) { .results-strip { grid-template-columns: 1fr; } .result-cell + .result-cell { border-left: none !important; border-top: 1px solid var(--border); } }
+    .result-cell { padding: 15px 16px; }
+    .result-cell + .result-cell { border-left: 1px solid var(--border); }
+    .result-cell.highlight { background: var(--accent-soft); }
+    .result-cell.warm { background: var(--warm-soft); }
+    .result-label { font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); }
+    .result-val { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-top: 4px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .result-cell.highlight .result-val { color: var(--accent); }
+    .result-cell.warm .result-val { color: var(--warm); }
+    .formula-note { margin-top: 16px; padding: 12px 14px; background: var(--surface-soft); border-left: 3px solid var(--border-strong); font-size: 0.84rem; color: var(--ink-muted); }
+    .notes-section { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); }
+    .notes-section h2 { font-family: var(--serif); font-size: 1.25rem; margin: 0 0 12px; }
+    .notes-section a { color: var(--accent); font-weight: 600; }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item summary { font-weight: 600; font-size: 0.92rem; cursor: pointer; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::before { content: "+ "; font-family: var(--mono); color: var(--accent); font-weight: 700; }
+    .faq-item[open] summary::before { content: "− "; }
+    .faq-item p { margin: 8px 0 0; font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: var(--ink); color: #fff; font-size: 0.82rem; padding: 10px 15px; border-radius: var(--radius); opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity 0.18s, transform 0.18s; z-index: 60; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="theme.js"></script>
+</head>
+<body>
+  <header class="et-masthead">
+    <div class="et-masthead-inner">
+      <a href="/" class="et-brand">
+        <span class="brand-mark" aria-hidden="true">e.</span>
+        <span class="et-brand-name">everyday<span>tally</span>.</span>
+        <span class="et-brand-note">Simple tools for everyday numbers</span>
+      </a>
+      <div class="et-masthead-actions">
+        <select id="currencySelect" class="currency-select" aria-label="Currency">
+          <option value="RM " selected>MYR (RM)</option>
+          <option value="$">USD ($)</option>
+          <option value="€">EUR (€)</option>
+          <option value="£">GBP (£)</option>
+          <option value="S$">SGD (S$)</option>
+        </select>
+        <button type="button" id="themeToggleBtn" class="et-theme-btn" aria-pressed="false" title="Toggle Evening Desk dark mode">&#9790; Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="et-nav" aria-label="Calculators">
+    <div class="et-nav-inner">
+      <a href="/" class="et-nav-link">Home &amp; Core Tools</a>
+      <a href="savings-goal.html" class="et-nav-link">Savings Goal</a>
+      <a href="freelance-rate.html" class="et-nav-link">Freelance Rate</a>
+      <a href="salary-to-hourly.html" class="et-nav-link">Salary ↔ Hourly</a>
+      <a href="epf-calculator.html" class="et-nav-link active">EPF Dividend</a>
+      <a href="roi-calculator.html" class="et-nav-link">ROI Calculator</a>
+      <a href="loan-payoff.html" class="et-nav-link">Extra Loan Payment</a>
+      <a href="calculator.html" class="et-nav-link">Standard Calculator</a>
+      <a href="fuel-cost.html" class="et-nav-link">Fuel Cost</a>
+      <a href="grade-calculator.html" class="et-nav-link">Grade &amp; GPA</a>
+      <a href="age-calculator.html" class="et-nav-link">Age</a>
+      <a href="unit-converter.html" class="et-nav-link">Unit Converter</a>
+      <a href="bmi-calculator.html" class="et-nav-link">BMI</a>
+      <a href="tip-calculator.html" class="et-nav-link">Tip</a>
+      <a href="date-difference.html" class="et-nav-link">Date Difference</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h1 class="panel-title">Malaysia EPF Dividend Calculator</h1>
+          <p class="panel-sub">Project your KWSP retirement savings with compounded annual dividends and 75/15/10 account split.</p>
+        </div>
+        <div class="et-head-actions">
+          <button type="button" id="shareBtn" class="copy-btn">Copy link</button>
+          <button type="button" id="copyBtn" class="copy-btn">Copy summary</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field"><label for="epfBalance">Current EPF balance</label><input id="epfBalance" type="number" min="0" step="1000" value="50000" /></div>
+        <div class="field"><label for="epfSalary">Monthly gross salary</label><input id="epfSalary" type="number" min="0" step="100" value="4500" /></div>
+      </div>
+      <div class="grid-3" style="margin-top:16px;">
+        <div class="field"><label for="epfEmpRate">Employee rate (%)</label><input id="epfEmpRate" type="number" min="0" max="30" step="0.5" value="11" /></div>
+        <div class="field"><label for="epfErRate">Employer rate (%)</label><input id="epfErRate" type="number" min="0" max="30" step="0.5" value="13" /></div>
+        <div class="field"><label for="epfYears">Years to grow</label><input id="epfYears" type="number" min="1" max="45" step="1" value="20" /></div>
+      </div>
+      <div class="field" style="margin-top:16px; max-width:340px;">
+        <label for="epfDiv">Estimated annual dividend (%)</label>
+        <input id="epfDiv" type="number" min="0" max="15" step="0.1" value="5.8" />
+        <div class="preset-row">
+          <button type="button" class="preset-chip" data-div="5.5">5.5%</button>
+          <button type="button" class="preset-chip" data-div="5.8">5.8%</button>
+          <button type="button" class="preset-chip" data-div="6.0">6.0%</button>
+          <button type="button" class="preset-chip" data-div="6.3">6.3%</button>
+        </div>
+      </div>
+
+      <div class="results-strip">
+        <div class="result-cell highlight"><div class="result-label">Projected Balance</div><div id="epfTotal" class="result-val">RM 0</div></div>
+        <div class="result-cell"><div class="result-label">New Contributions</div><div id="epfContrib" class="result-val">RM 0</div></div>
+        <div class="result-cell warm"><div class="result-label">Estimated Dividends</div><div id="epfDividends" class="result-val">RM 0</div></div>
+      </div>
+
+      <div class="et-breakdown" aria-label="Projected EPF composition">
+        <div class="et-bar-head">
+          <span class="et-bar-title">Balance Composition</span>
+          <span id="epfBarNote" class="et-bar-note">Starting + contributions + dividends</span>
+        </div>
+        <div class="et-bar-track">
+          <div id="epfBarStart" class="et-bar-seg et-seg--stone" style="width:20%"></div>
+          <div id="epfBarContrib" class="et-bar-seg et-seg--accent" style="width:40%"></div>
+          <div id="epfBarDiv" class="et-bar-seg et-seg--warm" style="width:40%"></div>
+        </div>
+        <div class="et-bar-legend">
+          <span class="et-legend-item"><span class="et-dot et-dot--stone"></span>Starting <span id="epfPctStart" class="et-legend-val">0%</span></span>
+          <span class="et-legend-item"><span class="et-dot et-dot--accent"></span>Contributions <span id="epfPctContrib" class="et-legend-val">0%</span></span>
+          <span class="et-legend-item"><span class="et-dot et-dot--warm"></span>Dividends <span id="epfPctDiv" class="et-legend-val">0%</span></span>
+        </div>
+      </div>
+
+      <div class="formula-note" id="epfSplitNote">Monthly combined contribution: RM 0</div>
+
+      <section class="notes-section" aria-label="Frequently asked questions">
+        <h2>How it works &amp; common questions</h2>
+        <details class="faq-item" open><summary>Standard KWSP contribution rates</summary><p>For employees under 60 earning RM 5,000 or less, standard statutory rates are <strong>11% employee + 13% employer</strong>. Above RM 5,000, the employer minimum is generally 12%.</p></details>
+        <details class="faq-item"><summary>Akaun Persaraan, Sejahtera &amp; Fleksibel split</summary><p>Under KWSP's current three-account structure, new monthly contributions are allocated <strong>75% Persaraan</strong> (retirement), <strong>15% Sejahtera</strong> (housing/education/health), and <strong>10% Fleksibel</strong> (anytime withdrawal).</p></details>
+        <details class="faq-item"><summary>Assumption note</summary><p>This estimator compounds dividends annually on the opening balance plus prorated monthly contributions (average ~0.5 year weighting). Actual KWSP dividends are credited daily on opening/monthly balances and exclude salary increments or withdrawals. Compare general investing on the <a href="/#compound">Compound Interest Desk</a>.</p></details>
+      </section>
+    </section>
+  </main>
+
+  <footer class="et-footer">
+    <div class="et-footer-inner">
+      <div>&copy; <span id="yearNow">2027</span> everydaytally.org</div>
+      <div class="et-footer-links">
+        <a href="/">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+  <script>
+    const CUR_KEY = 'et_currency';
+    const CUR_TO_CODE = { '$': 'USD', 'RM ': 'MYR', '€': 'EUR', '£': 'GBP', 'S$': 'SGD' };
+    const CODE_TO_CUR = { USD: '$', MYR: 'RM ', EUR: '€', GBP: '£', SGD: 'S$' };
+    let cur = 'RM ';
+    function fmt(num, dec = 0) {
+      if (!Number.isFinite(num)) num = 0;
+      return (num < 0 ? '−' : '') + cur + Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+    function copyText(text, msg = 'Copied to clipboard') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else fallbackCopy(text, msg);
+    }
+    function fallbackCopy(text, msg = 'Copied to clipboard') {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('Select text manually'); }
+      document.body.removeChild(ta);
+    }
+    function setParam(p, k, id, min, max) {
+      if (!p.has(k)) return;
+      let v = parseFloat(p.get(k));
+      if (!Number.isFinite(v)) return;
+      if (typeof min === 'number') v = Math.max(min, v);
+      if (typeof max === 'number') v = Math.min(max, v);
+      document.getElementById(id).value = v;
+    }
+    (function hydrate() {
+      const p = new URLSearchParams(window.location.search);
+      const code = (p.get('c') || '').toUpperCase();
+      if (CODE_TO_CUR[code]) cur = CODE_TO_CUR[code];
+      setParam(p, 'b', 'epfBalance', 0);
+      setParam(p, 's', 'epfSalary', 0);
+      setParam(p, 'em', 'epfEmpRate', 0, 30);
+      setParam(p, 'er', 'epfErRate', 0, 30);
+      setParam(p, 'd', 'epfDiv', 0, 15);
+      setParam(p, 'y', 'epfYears', 1, 45);
+    })();
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+    const curSel = document.getElementById('currencySelect');
+    curSel.value = cur;
+    curSel.addEventListener('change', (e) => {
+      cur = e.target.value;
+      try { localStorage.setItem(CUR_KEY, cur); } catch (err) {}
+      calc();
+    });
+
+    function calc() {
+      const start = Math.max(0, parseFloat(document.getElementById('epfBalance').value) || 0);
+      const salary = Math.max(0, parseFloat(document.getElementById('epfSalary').value) || 0);
+      const empR = Math.max(0, Math.min(30, parseFloat(document.getElementById('epfEmpRate').value) || 0)) / 100;
+      const erR = Math.max(0, Math.min(30, parseFloat(document.getElementById('epfErRate').value) || 0)) / 100;
+      const divR = Math.max(0, Math.min(15, parseFloat(document.getElementById('epfDiv').value) || 0)) / 100;
+      const years = Math.max(1, Math.min(45, Math.round(parseFloat(document.getElementById('epfYears').value) || 1)));
+
+      const monthlyContrib = salary * (empR + erR);
+      const annualContrib = monthlyContrib * 12;
+
+      let bal = start;
+      let totalContrib = 0;
+      for (let y = 0; y < years; y++) {
+        const yearDiv = (bal + annualContrib * 0.5) * divR;
+        bal += annualContrib + yearDiv;
+        totalContrib += annualContrib;
+      }
+      const totalDiv = Math.max(0, bal - start - totalContrib);
+
+      document.getElementById('epfTotal').textContent = fmt(bal, 0);
+      document.getElementById('epfContrib').textContent = fmt(totalContrib, 0);
+      document.getElementById('epfDividends').textContent = fmt(totalDiv, 0);
+
+      const denom = bal > 0 ? bal : 1;
+      const pStart = bal > 0 ? (start / denom) * 100 : 0;
+      const pContrib = bal > 0 ? (totalContrib / denom) * 100 : 0;
+      const pDiv = bal > 0 ? (totalDiv / denom) * 100 : 0;
+      document.getElementById('epfBarStart').style.width = pStart.toFixed(1) + '%';
+      document.getElementById('epfBarContrib').style.width = pContrib.toFixed(1) + '%';
+      document.getElementById('epfBarDiv').style.width = pDiv.toFixed(1) + '%';
+      document.getElementById('epfPctStart').textContent = Math.round(pStart) + '%';
+      document.getElementById('epfPctContrib').textContent = Math.round(pContrib) + '%';
+      document.getElementById('epfPctDiv').textContent = Math.round(pDiv) + '%';
+      document.getElementById('epfBarNote').textContent = `After ${years} year${years === 1 ? '' : 's'} at ${(divR * 100).toFixed(1)}% dividend`;
+
+      const acc1 = monthlyContrib * 0.75;
+      const acc2 = monthlyContrib * 0.15;
+      const acc3 = monthlyContrib * 0.10;
+      document.getElementById('epfSplitNote').textContent = `Monthly contribution: ${fmt(monthlyContrib, 0)}/mo — Persaraan (75%): ${fmt(acc1, 0)} · Sejahtera (15%): ${fmt(acc2, 0)} · Fleksibel (10%): ${fmt(acc3, 0)}.`;
+    }
+
+    ['epfBalance', 'epfSalary', 'epfEmpRate', 'epfErRate', 'epfDiv', 'epfYears'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', calc);
+    });
+    document.querySelectorAll('.preset-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('epfDiv').value = btn.dataset.div;
+        calc();
+      });
+    });
+    document.getElementById('shareBtn').addEventListener('click', () => {
+      const base = (window.location.origin && window.location.origin !== 'null') ? window.location.origin + window.location.pathname : 'https://everydaytally.org/epf-calculator.html';
+      const p = new URLSearchParams({
+        b: document.getElementById('epfBalance').value,
+        s: document.getElementById('epfSalary').value,
+        em: document.getElementById('epfEmpRate').value,
+        er: document.getElementById('epfErRate').value,
+        d: document.getElementById('epfDiv').value,
+        y: document.getElementById('epfYears').value,
+        c: CUR_TO_CODE[cur] || 'MYR'
+      });
+      copyText(`${base}?${p.toString()}`, 'Scenario link copied');
+    });
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      copyText(`EPF Projection — Balance: ${document.getElementById('epfTotal').textContent} (New contributions: ${document.getElementById('epfContrib').textContent}, Dividends: ${document.getElementById('epfDividends').textContent})`);
+    });
+    calc();
+  </script>
+</body>
+</html>

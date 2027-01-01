@@ -1,0 +1,18 @@
+{
+  "name": "everydaytally.org — Everyday Calculators",
+  "short_name": "Everyday Tally",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#1b4332",
+  "description": "Fast, offline-ready everyday calculators for finance, units, dates, and math.",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

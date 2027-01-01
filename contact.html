@@ -65,6 +65,9 @@
     .footer-inner a { color: var(--ink-muted); text-decoration: none; }
     .footer-inner a:hover { text-decoration: underline; }
   </style>
+    <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#1b4332" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="styles.css" />
   <script src="theme.js"></script>
 </head>
@@ -81,13 +84,17 @@
   </header>
 
   <nav class="et-nav" aria-label="Calculators">
-    <div class="et-nav-inner">
+        <div class="et-nav-inner">
       <a href="/" class="et-nav-link">Home &amp; Core Tools</a>
       <a href="savings-goal.html" class="et-nav-link">Savings Goal</a>
       <a href="freelance-rate.html" class="et-nav-link">Freelance Rate</a>
+      <a href="salary-to-hourly.html" class="et-nav-link">Salary ↔ Hourly</a>
+      <a href="epf-calculator.html" class="et-nav-link">EPF Dividend</a>
       <a href="roi-calculator.html" class="et-nav-link">ROI Calculator</a>
       <a href="loan-payoff.html" class="et-nav-link">Extra Loan Payment</a>
       <a href="calculator.html" class="et-nav-link">Standard Calculator</a>
+      <a href="fuel-cost.html" class="et-nav-link">Fuel Cost</a>
+      <a href="grade-calculator.html" class="et-nav-link">Grade &amp; GPA</a>
       <a href="age-calculator.html" class="et-nav-link">Age</a>
       <a href="unit-converter.html" class="et-nav-link">Unit Converter</a>
       <a href="bmi-calculator.html" class="et-nav-link">BMI</a>
@@ -101,8 +108,14 @@
       <h1>Contact</h1>
       <p class="lead">Spotted a math edge case, a broken layout, or want a new calculator added? Let us know.</p>
 
+      <h2>Direct Email</h2>
+      <p>For questions, feedback, privacy inquiries, or partnership notes, email us directly:</p>
+      <div class="contact-card">
+        <a href="mailto:hello@everydaytally.org">hello@everydaytally.org</a>
+      </div>
+
       <h2>Bug Reports &amp; Calculator Requests</h2>
-      <p>The fastest way to reach the maintainer is through our public GitHub issue tracker:</p>
+      <p>Prefer tracking publicly? You can also open an issue on GitHub:</p>
       <div class="contact-card">
         <a href="https://github.com/Godlancelot/calcpocket/issues" target="_blank" rel="noopener">github.com/Godlancelot/calcpocket/issues</a>
       </div>

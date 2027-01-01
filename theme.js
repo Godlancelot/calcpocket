@@ -18,6 +18,13 @@
     return 'light';
   }
 
+  function syncThemeMeta(theme) {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'dark' ? '#161513' : '#1b4332');
+    }
+  }
+
   function syncButton(theme) {
     var btn = document.getElementById('themeToggleBtn');
     if (!btn) return;
@@ -30,6 +37,7 @@
   function setTheme(next, persist) {
     var theme = next === 'dark' ? 'dark' : 'light';
     root.setAttribute('data-theme', theme);
+    syncThemeMeta(theme);
     if (persist) {
       try {
         localStorage.setItem(THEME_KEY, theme);
@@ -63,10 +71,20 @@
   };
 
   document.addEventListener('DOMContentLoaded', function () {
-    syncButton(getTheme());
+    var current = getTheme();
+    syncThemeMeta(current);
+    syncButton(current);
     var btn = document.getElementById('themeToggleBtn');
     if (btn) {
       btn.addEventListener('click', toggleTheme);
     }
   });
+
+  if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {
+        // Silently ignore registration issues
+      });
+    });
+  }
 })();

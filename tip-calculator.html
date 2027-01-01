@@ -46,6 +46,62 @@ input[type=number],select{width:100%;padding:10px 12px;border:1px solid var(--bo
 footer{text-align:center;font-size:13px;color:var(--muted);margin-top:24px}
 </style>
   <meta property="og:image" content="https://everydaytally.org/og-image.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#1b4332" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://everydaytally.org/tip-calculator.html" />
+  <meta property="og:title" content="Tip &amp; Bill Split Calculator: Fast Group Total — everydaytally.org" />
+  <meta property="og:description" content="Calculate tip amount, total bill, and exact per-person split in seconds with multi-currency support." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://everydaytally.org/tip-calculator.html" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Tip & Bill Split Calculator",
+  "url": "https://everydaytally.org/tip-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "description": "Calculate tip amount, total bill, and exact per-person split in seconds with multi-currency support.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is the tip calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The total tip is the bill amount multiplied by your selected tip percentage. The grand total adds the tip to the original bill, then divides evenly by the number of people splitting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which currencies are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can format results in USD, MYR, EUR, GBP, or SGD. Currency selection changes the display symbol only and does not convert exchange rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I tip before or after tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Etiquette varies by region. In many places people tip on the pre-tax subtotal, while group bills often use the final total shown on the receipt for simplicity."
+      }
+    }
+  ]
+}
+  </script>
   <link rel="stylesheet" href="styles.css" />
   <script src="theme.js"></script>
 </head>
@@ -62,13 +118,17 @@ footer{text-align:center;font-size:13px;color:var(--muted);margin-top:24px}
   </header>
 
   <nav class="et-nav" aria-label="Calculators">
-    <div class="et-nav-inner">
+        <div class="et-nav-inner">
       <a href="/" class="et-nav-link">Home &amp; Core Tools</a>
       <a href="savings-goal.html" class="et-nav-link">Savings Goal</a>
       <a href="freelance-rate.html" class="et-nav-link">Freelance Rate</a>
+      <a href="salary-to-hourly.html" class="et-nav-link">Salary ↔ Hourly</a>
+      <a href="epf-calculator.html" class="et-nav-link">EPF Dividend</a>
       <a href="roi-calculator.html" class="et-nav-link">ROI Calculator</a>
       <a href="loan-payoff.html" class="et-nav-link">Extra Loan Payment</a>
       <a href="calculator.html" class="et-nav-link">Standard Calculator</a>
+      <a href="fuel-cost.html" class="et-nav-link">Fuel Cost</a>
+      <a href="grade-calculator.html" class="et-nav-link">Grade &amp; GPA</a>
       <a href="age-calculator.html" class="et-nav-link">Age</a>
       <a href="unit-converter.html" class="et-nav-link">Unit Converter</a>
       <a href="bmi-calculator.html" class="et-nav-link">BMI</a>
