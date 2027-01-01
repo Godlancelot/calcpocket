@@ -211,23 +211,34 @@
     }
   </style>
   <meta property="og:image" content="https://everydaytally.org/og-image.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
-    <div class="nav-wrap">
-      <a class="brand" href="/">everydaytally.org</a>
-      <nav aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="calculator.html">Calculator</a>
-        <a href="age-calculator.html">Age</a>
-        <a href="savings-goal.html">Savings Goal</a>
-        <a href="freelance-rate.html">Freelance Rate</a>
-        <a href="roi-calculator.html">ROI</a>
-        <a href="loan-payoff.html">Loan Payoff</a>
-        <a href="unit-converter.html" class="active">Unit Converter</a>
-      </nav>
+    <header class="et-masthead">
+    <div class="et-masthead-inner">
+      <a href="/" class="et-brand">
+        <span class="brand-mark" aria-hidden="true">e.</span>
+        <span class="et-brand-name">everyday<span>tally</span>.</span>
+        <span class="et-brand-note">Simple tools for everyday numbers</span>
+      </a>
     </div>
   </header>
+
+  <nav class="et-nav" aria-label="Calculators">
+    <div class="et-nav-inner">
+      <a href="/" class="et-nav-link">Home &amp; Core Tools</a>
+      <a href="savings-goal.html" class="et-nav-link">Savings Goal</a>
+      <a href="freelance-rate.html" class="et-nav-link">Freelance Rate</a>
+      <a href="roi-calculator.html" class="et-nav-link">ROI Calculator</a>
+      <a href="loan-payoff.html" class="et-nav-link">Extra Loan Payment</a>
+      <a href="calculator.html" class="et-nav-link">Standard Calculator</a>
+      <a href="age-calculator.html" class="et-nav-link">Age</a>
+      <a href="unit-converter.html" class="et-nav-link active">Unit Converter</a>
+      <a href="bmi-calculator.html" class="et-nav-link">BMI</a>
+      <a href="tip-calculator.html" class="et-nav-link">Tip</a>
+      <a href="date-difference.html" class="et-nav-link">Date Difference</a>
+    </div>
+  </nav>
 
   <main>
     <h1>Unit Converter</h1>
@@ -280,10 +291,17 @@
     </section>
   </main>
 
-  <footer>
-    &copy; everydaytally.org &middot; Simple, fast everyday calculators.
-    <div style="margin-top:6px;font-size:0.8rem;"><a href="about.html">About</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="contact.html">Contact</a></div>
-</footer>
+    <footer class="et-footer">
+    <div class="et-footer-inner">
+      <div>&copy; <span id="yearNow">2027</span> everydaytally.org</div>
+      <div class="et-footer-links">
+        <a href="/">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
     const CATEGORIES = {

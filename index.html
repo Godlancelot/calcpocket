@@ -14,6 +14,7 @@
   <meta property="og:url" content="https://everydaytally.org/" />
   <meta property="og:image" content="https://everydaytally.org/og-image.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8639192798723707" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script type="application/ld+json">
@@ -587,17 +588,36 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 10px 4px;
+      padding: 10px 4px 10px 6px;
+      border-left: 2px solid transparent;
       text-decoration: none;
       color: inherit;
-      transition: background 0.14s, padding-left 0.14s;
+      transition: background 0.14s, padding-left 0.14s, border-color 0.14s;
     }
     .dir-link:hover {
       background: var(--surface-soft);
-      padding-left: 8px;
+      border-left-color: var(--accent);
+      padding-left: 10px;
+    }
+    .dir-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .dir-tag {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #d4e3d8;
+      border-radius: 3px;
+      padding: 1px 5px;
+      line-height: 1.3;
     }
     .dir-title {
-      display: block;
       font-size: 0.9rem;
       font-weight: 600;
       color: var(--accent);
@@ -836,11 +856,12 @@
 </head>
 <body>
 
-  <header class="masthead">
-    <div class="masthead-inner">
-      <a href="/" id="homeLink" class="brand">
-        <span class="brand-name">everyday<span>tally</span>.</span>
-        <span class="brand-note">Simple tools for everyday numbers</span>
+  <header class="et-masthead">
+    <div class="et-masthead-inner">
+      <a href="/" id="homeLink" class="et-brand">
+        <span class="brand-mark" aria-hidden="true">e.</span>
+        <span class="et-brand-name">everyday<span>tally</span>.</span>
+        <span class="et-brand-note">Simple tools for everyday numbers</span>
       </a>
       <div class="header-controls">
         <label for="currencySelect" class="sr-only">Currency</label>
@@ -913,11 +934,17 @@
           <div class="grid-2">
             <div class="field">
               <label for="ciPrincipal">Starting amount</label>
-              <input id="ciPrincipal" type="number" min="0" step="100" value="10000" />
+              <div class="input-wrap">
+                <span class="input-prefix" data-cur-prefix>$</span>
+                <input id="ciPrincipal" type="number" min="0" step="100" value="10000" />
+              </div>
             </div>
             <div class="field">
               <label for="ciMonthly">Added every month</label>
-              <input id="ciMonthly" type="number" min="0" step="50" value="500" />
+              <div class="input-wrap">
+                <span class="input-prefix" data-cur-prefix>$</span>
+                <input id="ciMonthly" type="number" min="0" step="50" value="500" />
+              </div>
             </div>
             <div class="field">
               <div class="label-row">
@@ -975,7 +1002,10 @@
           <div class="grid-3">
             <div class="field">
               <label for="lnAmount">Loan amount</label>
-              <input id="lnAmount" type="number" min="0" step="1000" value="350000" />
+              <div class="input-wrap">
+                <span class="input-prefix" data-cur-prefix>$</span>
+                <input id="lnAmount" type="number" min="0" step="1000" value="350000" />
+              </div>
             </div>
             <div class="field">
               <label for="lnRate">Interest rate (% / yr)</label>
@@ -1028,7 +1058,10 @@
               <h3>Price after discount &amp; tax</h3>
               <div class="field field-spaced">
                 <label for="pcPrice">Original price</label>
-                <input id="pcPrice" type="number" min="0" step="1" value="120" />
+                <div class="input-wrap">
+                  <span class="input-prefix" data-cur-prefix>$</span>
+                  <input id="pcPrice" type="number" min="0" step="1" value="120" />
+                </div>
               </div>
               <div class="grid-2 grid-tight">
                 <div class="field">
@@ -1159,7 +1192,7 @@
                   <li>
                     <a href="savings-goal.html" class="dir-link">
                       <span>
-                        <span class="dir-title">Savings Goal</span>
+                        <span class="dir-title-row"><span class="dir-tag">FIN</span><span class="dir-title">Savings Goal</span></span>
                         <span class="dir-desc">Monthly deposit to hit a target</span>
                       </span>
                       <span class="dir-arrow" aria-hidden="true">&rarr;</span>
@@ -1168,7 +1201,7 @@
                   <li>
                     <a href="freelance-rate.html" class="dir-link">
                       <span>
-                        <span class="dir-title">Freelance Rate</span>
+                        <span class="dir-title-row"><span class="dir-tag">RATE</span><span class="dir-title">Freelance Rate</span></span>
                         <span class="dir-desc">Hourly &amp; day rate after tax &amp; time off</span>
                       </span>
                       <span class="dir-arrow" aria-hidden="true">&rarr;</span>
@@ -1177,7 +1210,7 @@
                   <li>
                     <a href="roi-calculator.html" class="dir-link">
                       <span>
-                        <span class="dir-title">ROI &amp; CAGR</span>
+                        <span class="dir-title-row"><span class="dir-tag">ROI</span><span class="dir-title">ROI &amp; CAGR</span></span>
                         <span class="dir-desc">Total return &amp; annualized growth</span>
                       </span>
                       <span class="dir-arrow" aria-hidden="true">&rarr;</span>
@@ -1186,7 +1219,7 @@
                   <li>
                     <a href="loan-payoff.html" class="dir-link">
                       <span>
-                        <span class="dir-title">Extra Loan Payment</span>
+                        <span class="dir-title-row"><span class="dir-tag">LOAN</span><span class="dir-title">Extra Loan Payment</span></span>
                         <span class="dir-desc">Interest &amp; months saved</span>
                       </span>
                       <span class="dir-arrow" aria-hidden="true">&rarr;</span>
@@ -1200,7 +1233,7 @@
                   <li>
                     <a href="calculator.html" class="dir-link">
                       <span>
-                        <span class="dir-title">Standard Calculator</span>
+                        <span class="dir-title-row"><span class="dir-tag">MATH</span><span class="dir-title">Standard Calculator</span></span>
                         <span class="dir-desc">Keyboard keypad with tape history</span>
                       </span>
                       <span class="dir-arrow" aria-hidden="true">&rarr;</span>
@@ -1209,7 +1242,7 @@
                   <li>
                     <a href="unit-converter.html" class="dir-link">
                       <span>
-                        <span class="dir-title">Unit Converter</span>
+                        <span class="dir-title-row"><span class="dir-tag">CONV</span><span class="dir-title">Unit Converter</span></span>
                         <span class="dir-desc">Length, weight, temp, speed, volume</span>
                       </span>
                       <span class="dir-arrow" aria-hidden="true">&rarr;</span>
@@ -1218,7 +1251,7 @@
                   <li>
                     <a href="age-calculator.html" class="dir-link">
                       <span>
-                        <span class="dir-title">Age Calculator</span>
+                        <span class="dir-title-row"><span class="dir-tag">DATE</span><span class="dir-title">Age Calculator</span></span>
                         <span class="dir-desc">Exact age &amp; next birthday</span>
                       </span>
                       <span class="dir-arrow" aria-hidden="true">&rarr;</span>
@@ -1227,7 +1260,7 @@
                   <li>
                     <a href="date-difference.html" class="dir-link">
                       <span>
-                        <span class="dir-title">Date Difference</span>
+                        <span class="dir-title-row"><span class="dir-tag">DATE</span><span class="dir-title">Date Difference</span></span>
                         <span class="dir-desc">Calendar &amp; business days</span>
                       </span>
                       <span class="dir-arrow" aria-hidden="true">&rarr;</span>
@@ -1236,7 +1269,7 @@
                   <li>
                     <a href="tip-calculator.html" class="dir-link">
                       <span>
-                        <span class="dir-title">Tip &amp; Bill Split</span>
+                        <span class="dir-title-row"><span class="dir-tag">TIP</span><span class="dir-title">Tip &amp; Bill Split</span></span>
                         <span class="dir-desc">Quick presets &amp; group split</span>
                       </span>
                       <span class="dir-arrow" aria-hidden="true">&rarr;</span>
@@ -1245,7 +1278,7 @@
                   <li>
                     <a href="bmi-calculator.html" class="dir-link">
                       <span>
-                        <span class="dir-title">BMI Calculator</span>
+                        <span class="dir-title-row"><span class="dir-tag">HLTH</span><span class="dir-title">BMI Calculator</span></span>
                         <span class="dir-desc">Metric &amp; imperial screening</span>
                       </span>
                       <span class="dir-arrow" aria-hidden="true">&rarr;</span>
@@ -1358,10 +1391,10 @@
     </div>
   </main>
 
-  <footer class="footer">
-    <div class="footer-inner">
+  <footer class="et-footer">
+    <div class="et-footer-inner">
       <div>© <span id="yearNow"></span> everydaytally.org</div>
-      <div class="footer-links">
+      <div class="et-footer-links">
         <a href="about.html">About</a>
         <a href="privacy.html">Privacy</a>
         <a href="contact.html">Contact</a>
@@ -1413,6 +1446,16 @@
       } catch (e) {
         // Ignore storage errors in restricted/private contexts
       }
+    }
+
+    function syncCurrencyPrefixes() {
+      const sym = state.currency.trim();
+      const wide = sym.length > 1;
+      document.querySelectorAll('[data-cur-prefix]').forEach(el => {
+        el.textContent = sym;
+        const wrap = el.closest('.input-wrap');
+        if (wrap) wrap.classList.toggle('input-wrap--wide', wide);
+      });
     }
 
     function fmt(num, decimals = 0) {
@@ -1525,12 +1568,13 @@
 
       const ctx = document.getElementById('compoundChart').getContext('2d');
       if (compoundChart) compoundChart.destroy();
+      const chartMono = { family: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace', size: 11 };
       compoundChart = new Chart(ctx, {
         type: 'bar',
         data: {
           labels,
           datasets: [
-            { label: 'Contributions', data: contrib, backgroundColor: '#9ca3af', borderRadius: 2 },
+            { label: 'Contributions', data: contrib, backgroundColor: '#c8c1b4', borderRadius: 2 },
             { label: 'Interest', data: interest, backgroundColor: '#1b4332', borderRadius: 2 }
           ]
         },
@@ -1538,15 +1582,19 @@
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: { position: 'bottom', labels: { boxWidth: 12, color: '#57534e' } },
-            tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmt(c.parsed.y, 0)}` } }
+            legend: { position: 'bottom', labels: { boxWidth: 12, color: '#57534e', font: chartMono } },
+            tooltip: {
+              titleFont: chartMono,
+              bodyFont: chartMono,
+              callbacks: { label: c => `${c.dataset.label}: ${fmt(c.parsed.y, 0)}` }
+            }
           },
           scales: {
-            x: { stacked: true, grid: { display: false }, ticks: { color: '#78716c', maxTicksLimit: 10 } },
+            x: { stacked: true, grid: { display: false }, ticks: { color: '#78716c', maxTicksLimit: 10, font: chartMono } },
             y: {
               stacked: true,
               grid: { color: '#ece8df' },
-              ticks: { color: '#78716c', callback: v => state.currency + (v >= 1000 ? (v / 1000).toFixed(0) + 'k' : v) }
+              ticks: { color: '#78716c', font: chartMono, callback: v => state.currency + (v >= 1000 ? (v / 1000).toFixed(0) + 'k' : v) }
             }
           }
         }
@@ -1570,6 +1618,7 @@
 
       const ctx = document.getElementById('loanChart').getContext('2d');
       if (loanChart) loanChart.destroy();
+      const loanMono = { family: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace', size: 11 };
       loanChart = new Chart(ctx, {
         type: 'doughnut',
         data: {
@@ -1586,8 +1635,12 @@
           maintainAspectRatio: false,
           cutout: '64%',
           plugins: {
-            legend: { position: 'bottom', labels: { boxWidth: 12, color: '#57534e' } },
-            tooltip: { callbacks: { label: c => `${c.label}: ${fmt(c.parsed, 0)}` } }
+            legend: { position: 'bottom', labels: { boxWidth: 12, color: '#57534e', font: loanMono } },
+            tooltip: {
+              titleFont: loanMono,
+              bodyFont: loanMono,
+              callbacks: { label: c => `${c.label}: ${fmt(c.parsed, 0)}` }
+            }
           }
         }
       });
@@ -1665,6 +1718,7 @@
       loadSavedCurrency();
       const currencySelect = document.getElementById('currencySelect');
       currencySelect.value = state.currency;
+      syncCurrencyPrefixes();
 
       document.getElementById('homeLink').addEventListener('click', (e) => {
         e.preventDefault();
@@ -1688,6 +1742,7 @@
         if (ALLOWED_CURRENCIES.includes(nextCur)) {
           state.currency = nextCur;
           saveCurrency(nextCur);
+          syncCurrencyPrefixes();
         }
         updateCompound();
         updateLoan();

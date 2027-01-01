@@ -67,30 +67,32 @@
     .footer-inner a { color: var(--ink-muted); text-decoration: none; }
     .footer-inner a:hover { text-decoration: underline; }
   </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="masthead">
-    <div class="masthead-inner">
-      <a href="/" class="brand">
-        <span class="brand-name">everyday<span>tally</span>.</span>
-        <span class="brand-note">Simple tools for everyday numbers</span>
+    <header class="et-masthead">
+    <div class="et-masthead-inner">
+      <a href="/" class="et-brand">
+        <span class="brand-mark" aria-hidden="true">e.</span>
+        <span class="et-brand-name">everyday<span>tally</span>.</span>
+        <span class="et-brand-note">Simple tools for everyday numbers</span>
       </a>
     </div>
   </header>
 
-  <nav class="nav-bar" aria-label="Calculators">
-    <div class="nav-inner">
-      <a href="/" class="nav-link">Home &amp; Core Tools</a>
-      <a href="savings-goal.html" class="nav-link">Savings Goal</a>
-      <a href="freelance-rate.html" class="nav-link">Freelance Rate</a>
-      <a href="roi-calculator.html" class="nav-link">ROI Calculator</a>
-      <a href="loan-payoff.html" class="nav-link">Extra Loan Payment</a>
-      <a href="calculator.html" class="nav-link">Standard Calculator</a>
-      <a href="age-calculator.html" class="nav-link">Age</a>
-      <a href="unit-converter.html" class="nav-link">Unit Converter</a>
-      <a href="bmi-calculator.html" class="nav-link">BMI</a>
-      <a href="tip-calculator.html" class="nav-link">Tip</a>
-      <a href="date-difference.html" class="nav-link">Date Difference</a>
+  <nav class="et-nav" aria-label="Calculators">
+    <div class="et-nav-inner">
+      <a href="/" class="et-nav-link">Home &amp; Core Tools</a>
+      <a href="savings-goal.html" class="et-nav-link">Savings Goal</a>
+      <a href="freelance-rate.html" class="et-nav-link">Freelance Rate</a>
+      <a href="roi-calculator.html" class="et-nav-link">ROI Calculator</a>
+      <a href="loan-payoff.html" class="et-nav-link">Extra Loan Payment</a>
+      <a href="calculator.html" class="et-nav-link">Standard Calculator</a>
+      <a href="age-calculator.html" class="et-nav-link">Age</a>
+      <a href="unit-converter.html" class="et-nav-link">Unit Converter</a>
+      <a href="bmi-calculator.html" class="et-nav-link">BMI</a>
+      <a href="tip-calculator.html" class="et-nav-link">Tip</a>
+      <a href="date-difference.html" class="et-nav-link">Date Difference</a>
     </div>
   </nav>
 
@@ -118,10 +120,10 @@
     </article>
   </main>
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <div>&copy; 2027 everydaytally.org &middot; Fast, private everyday calculators.</div>
-      <div class="footer-links">
+    <footer class="et-footer">
+    <div class="et-footer-inner">
+      <div>&copy; <span id="yearNow">2027</span> everydaytally.org</div>
+      <div class="et-footer-links">
         <a href="/">Home</a>
         <a href="about.html">About</a>
         <a href="privacy.html">Privacy</a>
